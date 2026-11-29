@@ -219,6 +219,7 @@ assert(insPage.indexOf('name="carrier"') >= 0 && insPage.indexOf('maxlength="80"
 assert(insPage.indexOf('placeholder="e.g. Aetna, Blue Shield, UnitedHealthcare"') >= 0, "provider placeholder");
 assert(!/<select[^>]*name="carrier"/.test(insPage), "carrier is not a select");
 assert(insPage.indexOf("For Aetna PPO we can check") < 0, "form does not say only Aetna can be checked");
+assert(insPage.indexOf("We can often check coverage right away from the plan name.") >= 0, "form intro explains the check");
 assert(insGs.indexOf("UrlFetchApp.fetch(STEDI_ELIGIBILITY_URL") >= 0, "uses the project eligibility url");
 assert(insGs.indexOf("stediPayerId_") >= 0, "maps the typed provider");
 assert(insGs.indexOf("payerId: payerId") >= 0, "2026 payer field");
