@@ -960,6 +960,16 @@ def pretty_date(iso):
     return d.strftime("%B ") + str(d.day) + d.strftime(", %Y")
 
 
+def document_title(title, limit=60):
+    """The browser title stays within a usual search length, and does not stop mid-word."""
+    if len(title) <= limit:
+        return title
+    if title[limit:limit + 1].isspace():
+        return title[:limit]
+    trimmed = title[:limit].rsplit(" ", 1)[0].rstrip(" :,-")
+    return trimmed or title[:limit]
+
+
 OUT = {}
 
 
@@ -1587,7 +1597,7 @@ def blog_posts():
               "wordCount": len(_re.sub(r"<[^>]+>", " ", p["body"]).split()),
               "author": person_ld(),
               "publisher": {"@id": f"{SITE}/#business"}, "image": img_abs or OG_IMAGE}
-        OUT[f"post/{p['slug']}.html"] = page(url, p["title"][:60], p["desc"], main,
+        OUT[f"post/{p['slug']}.html"] = page(url, document_title(p["title"]), p["desc"], main,
             ld=[business_ld(), ld, breadcrumb_ld([("Home", "/"), ("Blog", "/blog"), (p["title"], url)])],
             og_type="article", og_image=img_abs, current="/blog")
 
