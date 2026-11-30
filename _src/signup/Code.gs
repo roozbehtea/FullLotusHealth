@@ -1,4 +1,7 @@
 /**
+ * Earlier signup script. Deploy _src/apps-script/newsletter-signup.gs instead
+ * (the sheet named "Website Email Signup"). This copy also emails the first-visit offer.
+ *
  * Full Lotus Health: email signup endpoint.
  * Saves one email per row to the "Signups" sheet of the spreadsheet this script is attached to.
  * Stores only: date added, email, and where the signup came from. No health details.
