@@ -355,7 +355,7 @@ def money(n):
 
 
 def person_ld():
-    """The practitioner: license, board certification and education, so search engines and AI tools can verify him."""
+    """The practitioner. Credentials are only those the site already states (no M.S., no NCCAOM ID)."""
     return {
         "@type": "Person",
         "@id": f"{SITE}/#roozbeh",
@@ -371,67 +371,136 @@ def person_ld():
              "name": "Licensed Acupuncturist, California Acupuncture Board, license #17220",
              "recognizedBy": {"@type": "Organization", "name": "California Acupuncture Board"}},
             {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification",
-             "name": "NCCAOM Board-Certified Diplomate, ID #848037",
+             "name": "NCCAOM Board-Certified Diplomate",
              "recognizedBy": {"@type": "Organization", "name": "NCCAOM"}},
             {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree",
-             "name": "M.A., Traditional Chinese Medicine, Yo San University (2015)"},
+             "name": "M.A. in Traditional Chinese Medicine, Yo San University (2015)"},
         ],
         "knowsAbout": ["Acupuncture", "Chinese herbal medicine", "Chinese medicine dermatology", "Microneedling",
                        "Nanoneedling", "Cosmetic acupuncture", "Chinese tea"],
     }
 
 
-def business_ld():
-    offers = []
-    for s in SERVICES:
+# Priced clinical services for the clinic catalog. Cosmetic acupuncture is omitted:
+# /cosmetic-acupuncture-burbank does not show its fee. Tea stays on the tea pages.
+CATALOG_SLUGS = (
+    "acupuncture-initial-treatment",
+    "acupuncture-repeat-treatment",
+    "initial-consultation-online",
+    "repeat-consultation-online",
+    "medical-microneedling-session",
+    "facial-nano-needling",
+)
+
+
+def service_page_url(s, url=None):
+    return url or (SITE + service_path(s["slug"]))
+
+
+def offer_nodes(s, url=None):
+    """Offers whose prices and durations are the ones printed on that service's page."""
+    page = service_page_url(s, url)
+    book = BOOKS.get(s.get("slug")) or BOOK or f"{SITE}/book-online"
+    service = {"@id": page + "#service"}
+    offers = [{
+        "@type": "Offer",
+        "@id": page + "#offer",
+        "name": s["name"],
+        "price": money(s["price"]),
+        "priceCurrency": "USD",
+        "url": book,
+        "itemOffered": {"@type": "Service", "@id": page + "#service", "name": s["name"], "url": page},
+    }]
+    if s.get("minutes"):
+        offers[0]["description"] = f"{s['minutes']} minutes"
+    pk = PACKAGES.get(s.get("slug"))
+    if pk:
         offers.append({
             "@type": "Offer",
-            "itemOffered": {"@type": "Service", "name": s["name"], "url": SITE + service_path(s["slug"])},
+            "@id": page + "#series",
+            "name": pk["name"] + " (5 sessions)",
+            "price": money(pk["price"]),
+            "priceCurrency": "USD",
+            "url": book,
+            "itemOffered": service,
         })
-    return {
-        "@context": "https://schema.org",
-        "@type": ["MedicalClinic", "HealthAndBeautyBusiness", "LocalBusiness"],
+    if s.get("slug") == ACU_PACK_SLUG:
+        offers.append({
+            "@type": "Offer",
+            "@id": page + "#package",
+            "name": ACU_PACK["name"],
+            "description": f"{ACU_PACK['visits']} follow-up visits",
+            "price": money(ACU_PACK["price"]),
+            "priceCurrency": "USD",
+            "url": f"{SITE}/book/{ACU_PACK_SLUG}",
+            "itemOffered": service,
+        })
+    return offers
+
+
+def business_ld():
+    """One clinic graph: MedicalBusiness/MedicalClinic, the practitioner, and the priced catalog."""
+    offers = []
+    for slug in CATALOG_SLUGS:
+        offers.extend(offer_nodes(BY_SLUG[slug]))
+    business = {
+        "@type": ["MedicalBusiness", "MedicalClinic"],
         "@id": f"{SITE}/#business",
         "name": NAME,
         "url": SITE + "/",
         "slogan": "The calmest hour of your week.",
         "foundingDate": "2016-10",
-        "description": "Acupuncture and Chinese herbal medicine clinic in Burbank, CA, run by one licensed acupuncturist and focused on skin: microneedling, nanoneedling, and cosmetic acupuncture. Also offers acupuncture, herbal medicine, cupping, moxibustion, and tea ceremony.",
+        "description": (
+            "Acupuncture and Chinese medicine clinic in Burbank, CA, run by one licensed acupuncturist. "
+            "Offers acupuncture, Chinese herbal medicine, microneedling, nanoneedling, cosmetic acupuncture, "
+            "cupping, moxibustion, and tea ceremony. Hours: " + HOURS
+        ),
+        # schema.org's MedicalSpecialty enumeration has no acupuncture value.
+        "medicalSpecialty": "Acupuncture",
         "sameAs": [GOOGLE_REVIEWS, YELP],
         "telephone": PHONE_TEL,
         "email": EMAIL,
         "image": f"{SITE}/assets/logo-seal.png",
         "logo": f"{SITE}/assets/logo-seal.png",
-        "priceRange": "$35-$500",
         "address": {"@type": "PostalAddress", "streetAddress": ADDR["street"], "addressLocality": ADDR["city"],
                     "addressRegion": ADDR["region"], "postalCode": ADDR["zip"], "addressCountry": "US"},
         "geo": {"@type": "GeoCoordinates", "latitude": 34.1929, "longitude": -118.3247},
         "hasMap": MAPS,
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "description": HOURS,
+        },
         "areaServed": [{"@type": "City", "name": "Burbank"}, {"@type": "City", "name": "Glendale"}] + [{"@type": "Place", "name": c} for c in NEARBY[1:]],
-        "founder": person_ld(),
+        "founder": {"@id": f"{SITE}/#roozbeh"},
         "employee": {"@id": f"{SITE}/#roozbeh"},
         "knowsAbout": ["Cosmetic acupuncture", "Microneedling", "Nanoneedling", "Acupuncture", "Chinese herbal medicine", "Chinese medicine for skin conditions", "Cupping", "Moxibustion", "Chinese tea ceremony"],
-        "makesOffer": offers,
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "@id": f"{SITE}/#services",
+            "name": "Services",
+            "itemListElement": offers,
+        },
+        "makesOffer": [{"@id": o["@id"]} for o in offers],
     }
+    return {"@context": "https://schema.org", "@graph": [business, person_ld()]}
 
 
 def service_ld(s, url=None, desc=None, priced=True):
+    page = url or (SITE + service_path(s["slug"]) if s.get("slug") else None)
     d = {
         "@context": "https://schema.org", "@type": "Service",
-        "name": s["name"], "description": desc or s["meta"],
-        "url": url or SITE + service_path(s["slug"]),
+        "name": s["name"], "description": desc or s.get("meta") or s["name"],
         "provider": {"@id": f"{SITE}/#business"},
         "areaServed": {"@type": "City", "name": "Burbank"},
     }
-    if priced:
-        d["offers"] = {"@type": "Offer", "price": money(s["price"]), "priceCurrency": "USD", "url": BOOKS.get(s.get("slug")) or BOOK or f"{SITE}/book-online"}
-        pk = PACKAGES.get(s.get("slug"))
-        if pk:
-            d["offers"] = [d["offers"], {"@type": "Offer", "name": pk["name"] + " (5 sessions)", "price": money(pk["price"]),
-                                         "priceCurrency": "USD", "url": BOOKS.get(s.get("slug")) or BOOK or f"{SITE}/book-online"}]
-        if s.get("slug") == ACU_PACK_SLUG:
-            d["offers"] = [d["offers"], {"@type": "Offer", "name": ACU_PACK["name"], "price": money(ACU_PACK["price"]),
-                                         "priceCurrency": "USD", "url": f"{SITE}/book/{ACU_PACK_SLUG}"}]
+    if page:
+        d["url"] = page
+        if s.get("slug"):
+            d["@id"] = page + "#service"
+    # The public cosmetic page does not show a fee, so it stays unpriced.
+    if priced and s.get("slug") and s["slug"] != "full-lotus-lift" and s.get("price") is not None:
+        offs = offer_nodes(s, page)
+        d["offers"] = offs if len(offs) > 1 else offs[0]
     return d
 
 
@@ -1585,7 +1654,7 @@ def blog_posts():
               "datePublished": p["date"], "dateModified": p["date"], "mainEntityOfPage": SITE + url,
               "url": SITE + url, "inLanguage": "en-US", "isPartOf": {"@id": f"{SITE}/blog#blog"},
               "wordCount": len(_re.sub(r"<[^>]+>", " ", p["body"]).split()),
-              "author": person_ld(),
+              "author": {"@id": f"{SITE}/#roozbeh"},
               "publisher": {"@id": f"{SITE}/#business"}, "image": img_abs or OG_IMAGE}
         OUT[f"post/{p['slug']}.html"] = page(url, p["title"][:60], p["desc"], main,
             ld=[business_ld(), ld, breadcrumb_ld([("Home", "/"), ("Blog", "/blog"), (p["title"], url)])],
@@ -1600,6 +1669,14 @@ def feed():
         f"<pubDate>{datetime.date.fromisoformat(p['date']).strftime('%a, %d %b %Y')} 12:00:00 GMT</pubDate><description>{e(p['desc'])}</description></item>"
         for p in POSTS)
     OUT["feed.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{NAME} blog</title><link>{SITE}/blog</link><description>Notes on acupuncture, Chinese herbal medicine, skin, and tea.</description><language>en-us</language>{items}</channel></rss>\n'
+
+
+# The requested title is 66 characters. The comma keeps every carrier and stays under 65.
+INS_TITLE = "Aetna, Cigna, Anthem, Blue Shield & UHC PPO Acupuncture, Burbank"
+INS_META = (
+    "Aetna, Cigna, Anthem, Blue Shield and UHC PPO acupuncture in Burbank: check your benefits online. "
+    "Pay at booking; reimbursed up to the treatment amount."
+)
 
 
 def insurance():
@@ -1726,8 +1803,8 @@ def insurance():
 """ + cta("Ask about your plan, or book a visit", "Text us to request a benefits check, or choose a time. New patients, please complete the intake form before the first visit.", "Book a visit", extra=f' <a class="btn ghost" href="/new-patients">New patient form</a>', tone="l")
     OUT["insurance.html"] = page(
         "/insurance",
-        "Acupuncture Insurance in Burbank | PPO Plans | Full Lotus Health",
-        "Acupuncture that takes PPO insurance in Burbank, including Aetna PPO. Pay at your visit; your plan may reimburse you. Eligibility is not a guarantee of payment.",
+        INS_TITLE,
+        INS_META,
         main,
         ld=[business_ld(), breadcrumb_ld([("Home", "/"), ("Insurance", "/insurance")]), faq_ld(faqs)],
         current="/insurance",
@@ -2311,20 +2388,9 @@ def ads_micro_page():
     svc = dict(mi)
     desc = "A 90-minute microneedling visit in Burbank with plant-based Chinese herbal skincare serums and red light therapy, from a licensed acupuncturist."
     ld_service = service_ld(svc, url=SITE + ADS_MICRO_PATH, desc=desc, priced=True)
-    # A short business record so the service provider id resolves. No condition list.
-    biz = {
-        "@context": "https://schema.org",
-        "@type": "HealthAndBeautyBusiness",
-        "@id": f"{SITE}/#business",
-        "name": NAME,
-        "url": SITE + "/",
-        "telephone": PHONE_TEL,
-        "image": f"{SITE}/assets/logo-seal.png",
-        "address": {"@type": "PostalAddress", "streetAddress": ADDR["street"], "addressLocality": ADDR["city"],
-                    "addressRegion": ADDR["region"], "postalCode": ADDR["zip"], "addressCountry": "US"},
-    }
+    # Same clinic graph as the rest of the site, so this page does not publish a second business type.
     # Do not publish the unconfirmed first-visit amount as a structured price.
-    return main, hero_preload, [biz, faq_ld(faqs), ld_service]
+    return main, hero_preload, [business_ld(), faq_ld(faqs), ld_service]
 
 
 def offer_landing():
@@ -2417,7 +2483,7 @@ def landing_pages():
       dict(path="/nanoneedling-burbank", file="nanoneedling-burbank.html", svc=na, tone="l",
            title="Nanoneedling in Burbank, CA from $350 | Full Lotus Health",
            meta="Nanoneedling in Burbank from a licensed acupuncturist: a gentle, no-downtime skin renewal session with herbal serums and red light therapy. 60 minutes, $350.",
-           h1="Nanoneedling in Burbank, CA", rich=lambda: nano_page(where),
+           h1="Nanoneedling in Burbank, CA", rich=lambda: nano_page(where), priced=True,
            more=[("/microneedling-burbank", "Microneedling in Burbank"), ("/cosmetic-acupuncture-burbank", "Cosmetic acupuncture in Burbank")]),
       dict(path="/cosmetic-acupuncture-burbank", file="cosmetic-acupuncture-burbank.html", svc=li, tone="n",
            title="Cosmetic Acupuncture Burbank: Facial Lift | Full Lotus Health",
@@ -2758,7 +2824,190 @@ def check_legacy_redirects():
         sys.exit("Legacy redirect check failed:\n" + "\n".join(problems))
 
 
+# schema.org types and properties this site emits. A property is allowed when any of a
+# node's types defines it. MedicalSpecialty has no acupuncture member, so the clinic
+# uses the text "Acupuncture" rather than an invented enum URL.
+_SCHEMA_PROPS = {
+    "MedicalBusiness": {"name", "url", "slogan", "foundingDate", "description", "sameAs", "telephone", "email",
+                        "image", "logo", "address", "geo", "hasMap", "openingHoursSpecification", "areaServed",
+                        "founder", "employee", "knowsAbout", "hasOfferCatalog", "makesOffer"},
+    "MedicalClinic": {"medicalSpecialty", "name", "url", "description", "address", "telephone", "logo", "image"},
+    "Person": {"name", "honorificSuffix", "jobTitle", "description", "worksFor", "alumniOf", "hasCredential", "knowsAbout"},
+    "EducationalOccupationalCredential": {"credentialCategory", "name", "recognizedBy"},
+    "CollegeOrUniversity": {"name"},
+    "Organization": {"name"},
+    "PostalAddress": {"streetAddress", "addressLocality", "addressRegion", "postalCode", "addressCountry"},
+    "GeoCoordinates": {"latitude", "longitude"},
+    "OpeningHoursSpecification": {"description"},
+    "City": {"name"},
+    "Place": {"name"},
+    "OfferCatalog": {"name", "itemListElement"},
+    "Offer": {"name", "description", "price", "priceCurrency", "url", "itemOffered"},
+    "Service": {"name", "description", "url", "provider", "areaServed", "offers"},
+    "FAQPage": {"mainEntity"},
+    "Question": {"name", "acceptedAnswer"},
+    "Answer": {"text"},
+    "BreadcrumbList": {"itemListElement"},
+    "ListItem": {"position", "name", "item"},
+    "Blog": {"url", "name", "inLanguage", "publisher", "blogPost"},
+    "BlogPosting": {"headline", "description", "datePublished", "dateModified", "mainEntityOfPage", "url",
+                    "inLanguage", "isPartOf", "wordCount", "author", "publisher", "image"},
+}
+_BANNED_KEYS = {"aggregateRating", "review", "ratingValue", "priceRange"}
+_BANNED_TYPES = {"Review", "AggregateRating", "HealthAndBeautyBusiness", "LocalBusiness", "Product"}
+
+
+def _ld_nodes(node, found):
+    if isinstance(node, dict):
+        found.append(node)
+        for value in node.values():
+            _ld_nodes(value, found)
+    elif isinstance(node, list):
+        for value in node:
+            _ld_nodes(value, found)
+
+
+def validate_structured_data():
+    """Every JSON-LD block must parse, and must use the schema.org types and properties above."""
+    problems = []
+    graphs = {}
+    for rel, content in OUT.items():
+        if not str(rel).endswith(".html"):
+            continue
+        blocks = _re.findall(r'<script type="application/ld\+json">(.*?)</script>', content)
+        businesses = []
+        for raw in blocks:
+            try:
+                data = json.loads(raw)
+            except json.JSONDecodeError as err:
+                problems.append(f"{rel}: JSON-LD did not parse ({err})")
+                continue
+            nodes = []
+            _ld_nodes(data, nodes)
+            for node in nodes:
+                for key in node:
+                    if key in _BANNED_KEYS:
+                        problems.append(f"{rel}: banned property {key}")
+                types = node.get("@type")
+                if not types:
+                    extra = set(node) - {"@id", "@context", "@graph"}
+                    if extra:
+                        problems.append(f"{rel}: node without @type has extra fields {sorted(extra)}")
+                    continue
+                if isinstance(types, str):
+                    types = [types]
+                for typ in types:
+                    if typ in _BANNED_TYPES or typ not in _SCHEMA_PROPS:
+                        problems.append(f"{rel}: {typ} is not a schema.org type this site may emit")
+                allowed = set().union(*(_SCHEMA_PROPS.get(typ, set()) for typ in types))
+                for key in node:
+                    if key.startswith("@"):
+                        continue
+                    if key not in allowed:
+                        problems.append(f"{rel}: {types} does not use property {key}")
+                blob = json.dumps(node)
+                if _re.search(r"\bDr\.", blob):
+                    problems.append(f"{rel}: schema uses Dr.")
+                if "848037" in blob or "M.S." in blob:
+                    problems.append(f"{rel}: schema includes a credential the site does not state")
+                if "MedicalBusiness" in types or "MedicalClinic" in types:
+                    businesses.append(types)
+            if rel.startswith("post/") and any(isinstance(n.get("@type"), str) and n.get("@type") == "FAQPage" or n.get("@type") == ["FAQPage"] for n in nodes):
+                problems.append(f"{rel}: blog post has FAQPage schema without a FAQ section")
+        if businesses:
+            if len(businesses) != 1:
+                problems.append(f"{rel}: {len(businesses)} business blocks")
+            elif businesses[0] != ["MedicalBusiness", "MedicalClinic"]:
+                problems.append(f"{rel}: business @type is {businesses[0]}")
+        if '"MedicalBusiness"' in content:
+            graphs[rel] = content
+    # The clinic graph is the same block on every page that carries it.
+    bodies = []
+    for rel, content in graphs.items():
+        raws = _re.findall(r'<script type="application/ld\+json">(.*?)</script>', content)
+        for raw in raws:
+            if '"MedicalBusiness"' in raw:
+                bodies.append(raw)
+                break
+    if not bodies:
+        problems.append("no clinic graph was emitted")
+    elif any(body != bodies[0] for body in bodies[1:]):
+        problems.append("clinic graph differs between pages")
+    home = json.loads(next(raw for raw in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', OUT["index.html"]) if "MedicalBusiness" in raw))
+    catalog = {}
+    for node in home["@graph"]:
+        if "hasOfferCatalog" in node:
+            for offer in node["hasOfferCatalog"]["itemListElement"]:
+                catalog[offer["name"]] = offer["price"]
+            person = next(n for n in home["@graph"] if n.get("@type") == "Person")
+            if not any("license #17220" in c.get("name", "") for c in person["hasCredential"]):
+                problems.append("person schema is missing the acupuncture license")
+            if node.get("founder", {}).get("@id") != person["@id"] or node.get("employee", {}).get("@id") != person["@id"]:
+                problems.append("person is not linked as founder and employee")
+            if "Acupuncture" not in node.get("description", "") or "Chinese medicine" not in node.get("description", ""):
+                problems.append("clinic description does not name acupuncture and Chinese medicine")
+            if node.get("medicalSpecialty") != "Acupuncture":
+                problems.append("medicalSpecialty is missing")
+            if node.get("openingHoursSpecification", {}).get("description") != HOURS:
+                problems.append("hours do not match the site")
+    expected = {
+        "Acupuncture: Initial Treatment": "180.00",
+        "Acupuncture: Repeat Treatment": "120.00",
+        "Acupuncture 5-visit package": "500.00",
+        "Initial Consultation (Online)": "180.00",
+        "Repeat Consultation (Online)": "180.00",
+        "Microneedling": "500.00",
+        "Five Element Rejuvenation™ series: Microneedling (5 sessions)": "2000.00",
+        "Nanoneedling": "350.00",
+        "Five Element Rejuvenation™ series: Nanoneedling (5 sessions)": "1400.00",
+    }
+    for name, price in expected.items():
+        if catalog.get(name) != price:
+            problems.append(f"catalog offer {name!r} is {catalog.get(name)!r}, expected {price}")
+    if any("Cosmetic" in name for name in catalog):
+        problems.append("cosmetic acupuncture is in the priced catalog")
+    cosmetic_ld = " ".join(_re.findall(r'<script type="application/ld\+json">(.*?)</script>', OUT["cosmetic-acupuncture-burbank.html"]))
+    if "250.00" in cosmetic_ld:
+        problems.append("cosmetic page JSON-LD includes 250.00")
+    cosmetic_service = None
+    for raw in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', OUT["cosmetic-acupuncture-burbank.html"]):
+        data = json.loads(raw)
+        if data.get("@type") == "Service" and data.get("name") == "Cosmetic Acupuncture":
+            cosmetic_service = data
+    if not cosmetic_service:
+        problems.append("cosmetic page is missing its unpriced Service")
+    elif "offers" in cosmetic_service or "price" in json.dumps(cosmetic_service):
+        problems.append("cosmetic page Service includes a price")
+    ins = OUT["insurance.html"]
+    esc_title, esc_meta = e(INS_TITLE), e(INS_META)
+    if f"<title>{esc_title}</title>" not in ins:
+        problems.append("insurance title was not written")
+    if f'name="description" content="{esc_meta}"' not in ins:
+        problems.append("insurance meta description was not written")
+    if f'property="og:title" content="{esc_title}"' not in ins or f'property="og:description" content="{esc_meta}"' not in ins:
+        problems.append("insurance Open Graph title or description does not match")
+    if len(INS_TITLE) > 65:
+        problems.append(f"insurance title is {len(INS_TITLE)} characters")
+    for word in ("free", "complimentary", "Dr."):
+        if word.lower() in INS_META.lower() or word.lower() in INS_TITLE.lower():
+            problems.append(f"insurance title or description uses {word}")
+    faq_raw = next(raw for raw in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', ins) if '"FAQPage"' in raw)
+    faq = json.loads(faq_raw)
+    visible = html.unescape(_re.sub(r"<[^>]+>", "", _re.search(r'<section class="faq".*?</section>', ins, _re.S).group(0)))
+    for q in faq["mainEntity"]:
+        if q["name"] not in visible:
+            problems.append(f"insurance FAQ question is not visible: {q['name']}")
+        answer = q["acceptedAnswer"]["text"]
+        if answer not in visible:
+            problems.append(f"insurance FAQ answer is not the visible text: {q['name']}")
+        if _re.search(r"\bfree\b|\bcomplimentary\b", answer, _re.I):
+            problems.append(f"insurance FAQ uses a banned word: {q['name']}")
+    if problems:
+        sys.exit("Structured data check failed:\n" + "\n".join(problems))
+
+
 check_legacy_redirects()
+validate_structured_data()
 
 for rel, content in OUT.items():
     p = ROOT / rel
