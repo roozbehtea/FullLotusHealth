@@ -36,7 +36,7 @@ LATE_FEE = 95
 NOTICE_HOURS = 24
 GOOGLE_REVIEWS = "https://www.google.com/maps/place/?q=place_id:" + PLACE_ID   # the clinic's Google listing
 GOOGLE_RATING = "5.0"
-# One label for every page, including the ads landing page. Change it here when the Google listing changes.
+# One label wherever the badge is shown. Tea pages do not show it. Change it here when the Google listing changes.
 GOOGLE_REVIEW_COUNT = "40+"
 YELP = "https://www.yelp.com/biz/full-lotus-health-burbank-2"   # the clinic's Yelp listing
 # Nearby areas, kept the same on every page and on the Google Business Profile.
@@ -2973,6 +2973,20 @@ def check_public_urls():
                     problems.append(f"{stub} canonical does not match {canon}")
         if rel.endswith(".html") and _re.search(r"\b(41|42) reviews\b", content):
             problems.append(f"{rel} has a stale review count")
+    # Owner: no Google review count or star badge on tea pages. Other pages keep it.
+    tea_pages = ["tea-ceremonies.html", "tea-sits.html"]
+    tea_pages += [f"service-page/{s['slug']}.html" for s in SERVICES if s["group"] == "tea"]
+    badge = google_reviews_phrase()
+    for rel in tea_pages:
+        page_html = OUT.get(rel, "")
+        if not page_html:
+            problems.append(f"missing tea page {rel}")
+        elif badge in page_html or 'class="stars"' in page_html or "rating-strip" in page_html:
+            problems.append(f"{rel} shows the Google review badge")
+    for rel in ("index.html", "treatments.html", "microneedling-burbank.html", "nanoneedling-burbank.html",
+                "microneedling-burbank-offer.html", "ten-years.html"):
+        if badge not in OUT.get(rel, ""):
+            problems.append(f"{rel} is missing the Google review badge")
     for rel in ("booking.html", "booking/index.html", "book/index.html"):
         page_html = OUT.get(rel, "")
         if f'url={SITE}/book-online"' not in page_html or f'rel="canonical" href="{SITE}/book-online"' not in page_html:
