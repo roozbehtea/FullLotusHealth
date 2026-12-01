@@ -6,9 +6,11 @@ Usage:  python3 _src/build.py            # preview build; missing links fall bac
 
 Edit _src/config.json (booking_url, intake_url), re-run, commit, push.
 Output pages are plain .html files in the repo root. GitHub Pages serves
-treatments.html at /treatments. It cannot send a 301, so a Wix address that
-now has its own page is an instant redirect (see LEGACY_REDIRECTS). The other
-old addresses still serve their pages.
+treatments.html at /treatments and cannot send a 301. A trailing slash
+(/treatments/) is a noindex stub that forwards to the canonical URL without
+the slash, and 404.html does the same if it is shown for a known path.
+/book and /booking forward to /book-online. A Wix address that now has its
+own page is an instant redirect (see LEGACY_REDIRECTS).
 """
 import json, sys, html, pathlib, datetime, struct
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -33,9 +35,19 @@ HOURS = "By appointment. Open times show in the booking calendar."
 LATE_FEE = 95
 NOTICE_HOURS = 24
 GOOGLE_REVIEWS = "https://www.google.com/maps/place/?q=place_id:" + PLACE_ID   # the clinic's Google listing
+GOOGLE_RATING = "5.0"
+# One label wherever the badge is shown. Tea pages do not show it. Change it here when the Google listing changes.
+GOOGLE_REVIEW_COUNT = "40+"
 YELP = "https://www.yelp.com/biz/full-lotus-health-burbank-2"   # the clinic's Yelp listing
 # Nearby areas, kept the same on every page and on the Google Business Profile.
 NEARBY = ("Glendale", "Montrose", "Toluca Lake", "North Hollywood", "Studio City")
+# Visible on the homepage and the acupuncture page. Media District is also in areaServed.
+LOCATION_LINE = ("The clinic is in northwest Burbank on Glenoaks, convenient to Toluca Lake, "
+                 "the Media District, and the Riverside Dr corridor, plus Glendale, North Hollywood, and Studio City.")
+TEA_CLINIC_NOTE = ("Tea here is part of the clinic's Chinese medicine practice. It is served to patients. "
+                   "This is not a tea shop or retail food service.")
+# Homepage description, also used for Open Graph and Twitter. Keep it under ~155 characters.
+HOME_META = "Acupuncture in Burbank, CA for pain, stress, sleep, and digestion, plus skin care, herbal medicine, and tea."
 NEARBY_TEXT = ", ".join(NEARBY[:-1]) + ", and " + NEARBY[-1]
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + "2116+N+Glenoaks+Blvd+Ste+3+Burbank+CA+91504" + "&query_place_id=" + PLACE_ID
 # A place_id-only embed URL draws a world map unless you send a Maps API key.
@@ -67,6 +79,10 @@ BOOK_EXTERNAL = bool(BOOK)
 
 def e(s):
     return html.escape(s, quote=True)
+
+
+def google_reviews_phrase():
+    return f"{GOOGLE_RATING} on Google &middot; {GOOGLE_REVIEW_COUNT} reviews"
 
 
 # ------------------------------------------------------------------ data
@@ -407,7 +423,8 @@ def business_ld():
                     "addressRegion": ADDR["region"], "postalCode": ADDR["zip"], "addressCountry": "US"},
         "geo": {"@type": "GeoCoordinates", "latitude": 34.1929, "longitude": -118.3247},
         "hasMap": MAPS,
-        "areaServed": [{"@type": "City", "name": "Burbank"}, {"@type": "City", "name": "Glendale"}] + [{"@type": "Place", "name": c} for c in NEARBY[1:]],
+        "areaServed": ([{"@type": "City", "name": "Burbank"}, {"@type": "City", "name": "Glendale"}]
+                       + [{"@type": "Place", "name": c} for c in list(NEARBY[1:]) + ["Media District"]]),
         "founder": person_ld(),
         "employee": {"@id": f"{SITE}/#roozbeh"},
         "knowsAbout": ["Cosmetic acupuncture", "Microneedling", "Nanoneedling", "Acupuncture", "Chinese herbal medicine", "Chinese medicine for skin conditions", "Cupping", "Moxibustion", "Chinese tea ceremony"],
@@ -651,7 +668,7 @@ gtag('config', '{e(GA_ID)}', {{ page_location: gaUrl.href }});
 """
 
 
-def page(path, title, meta, main, ld=None, current=None, noindex=False, og_type="website", og_image=None, focus=False, canonical=None, book_slug=None, footer_map=True, head_extra="", chrome=None):
+def page(path, title, meta, main, ld=None, current=None, noindex=False, og_type="website", og_image=None, focus=False, canonical=None, book_slug=None, footer_map=True, head_extra="", chrome=None, head_first=""):
     canon = canonical or (SITE + (path if path != "/" else "/"))
     current = current or path   # pages that don't name a menu item still light up their own link
     nav_items = []
@@ -723,7 +740,7 @@ def page(path, title, meta, main, ld=None, current=None, noindex=False, og_type=
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{ga_tag()}<title>{e(title)}</title>
+{head_first}{ga_tag()}<title>{e(title)}</title>
 <meta name="description" content="{e(meta)}">
 {robots}<link rel="canonical" href="{canon}">
 <meta property="og:site_name" content="{NAME}">
@@ -786,7 +803,7 @@ def page(path, title, meta, main, ld=None, current=None, noindex=False, og_type=
         </ul>
       </div>
     </div>
-    <p class="legal">{NAME}</p>
+    <p class="legal">{NAME} · <a href="/privacy"{' aria-current="page"' if path == "/privacy" else ""}>Privacy</a></p>
   </div>
 </footer>
 {chat_widget()}
@@ -804,7 +821,7 @@ def hero(title, lede, crumbs=None, tone="c", cta_html="", cls="", deco=""):
 
 
 def rating_strip():
-    return f'<section class="rating-strip" aria-label="Google reviews"><div class="wrap"><p class="pb-rating"><span class="stars" role="img" aria-label="Rated 5.0 out of 5">{STAR * 5}</span><a href="{GOOGLE_REVIEWS}" rel="noopener">5.0 on Google &middot; 40+ reviews</a></p></div></section>'
+    return f'<section class="rating-strip" aria-label="Google reviews"><div class="wrap"><p class="pb-rating"><span class="stars" role="img" aria-label="Rated {GOOGLE_RATING} out of 5">{STAR * 5}</span><a href="{GOOGLE_REVIEWS}" rel="noopener">{google_reviews_phrase()}</a></p></div></section>'
 
 
 def contact_block():
@@ -859,6 +876,24 @@ def srcset(name, sizes="(min-width: 52rem) 45vw, 100vw"):
     if not found:
         return ""
     return ' srcset="' + ", ".join(f"/assets/photos/{name}-{w}.webp {w}w" for w in sorted(found)) + f'" sizes="{sizes}"'
+
+
+def hero_preload(name, sizes, prefer=640):
+    """Early fetch for the homepage hero. imagesrcset matches the img so the browser picks one file."""
+    raw = srcset(name, sizes)
+    if 'srcset="' not in raw:
+        return ""
+    srcset_val = raw.split('srcset="', 1)[1].split('"', 1)[0]
+    href = ""
+    for part in srcset_val.split(","):
+        url = part.strip().split(" ")[0]
+        if url.endswith(f"-{prefer}.webp"):
+            href = url
+            break
+    if not href:
+        href = srcset_val.split(",")[0].strip().split(" ")[0]
+    return (f'<link rel="preload" as="image" href="{href}" imagesrcset="{srcset_val}" '
+            f'imagesizes="{sizes}" fetchpriority="high">\n')
 
 
 def _webp_size(path):
@@ -1008,12 +1043,14 @@ def signup_band(source):
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="source" value="{source}">
     <p class="gmsg" role="status" aria-live="polite"></p>
+    <p class="fine">We use your email for the newsletter. <a href="/privacy">Privacy policy</a>.</p>
   </form>
 </div>
 <script src="/assets/signup.js" defer></script></section>"""
 
 
 def home():
+    hero_sizes = "(min-width: 56rem) 58vw, 100vw"
     ways = []
     for title, hub, line, links in HOME_WAYS:
         ls = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in links)
@@ -1022,12 +1059,13 @@ def home():
     main = f"""
 <section class="home-hero" aria-labelledby="home-h1">
   <div class="hh-grid">
-    <figure class="hh-photo"><img src="/assets/photos/hero.jpg"{srcset("hero", "(min-width: 56rem) 58vw, 100vw")} width="1504" height="1128" alt="The tea room at Full Lotus Health: tatami mats, a low tea table set for tea, floor cushions, lantern lamps and a Buddhist thangka on the wall" fetchpriority="high"></figure>
+    <figure class="hh-photo"><img src="/assets/photos/hero.jpg"{srcset("hero", hero_sizes)} width="1504" height="1128" alt="{e(TEA_ALT)}" fetchpriority="high"></figure>
     <div class="hh-panel">
       <div class="band" aria-hidden="true"></div>
-      <p class="eyebrow">Full Lotus Health &middot; Burbank</p>
+      <p class="eyebrow">Acupuncture in Burbank</p>
       <h1 id="home-h1">The calmest hour of your week</h1>
-      <p class="lede">Acupuncture and skin treatments in Burbank: unhurried visits with one licensed acupuncturist, often ending with tea.</p>
+      <p class="lede">For pain, stress, sleep, and digestion, with one licensed acupuncturist. Skin care and herbal medicine too, and many visits end with tea.</p>
+      <p class="where">{e(LOCATION_LINE)}</p>
       <div class="actions">{book_btn("Book a visit")}<a class="btn ghost" href="sms:{PHONE_TEL}">Text {PHONE_DISPLAY}</a></div>
     </div>
   </div>
@@ -1035,7 +1073,7 @@ def home():
 
 <section class="proof-bar" aria-label="What patients say about Full Lotus Health"><div class="wrap">
   <p class="pb-line">Trusted by hundreds of patients since 2016</p>
-  <p class="pb-rating"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><a href="{GOOGLE_REVIEWS}" rel="noopener">5.0 on Google &middot; 40+ reviews</a></p>
+  <p class="pb-rating"><span class="stars" role="img" aria-label="Rated {GOOGLE_RATING} out of 5">{STAR * 5}</span><a href="{GOOGLE_REVIEWS}" rel="noopener">{google_reviews_phrase()}</a></p>
 </div></section>
 
 <section class="sand" aria-labelledby="ways-h"><div class="wrap">
@@ -1076,8 +1114,8 @@ def home():
 {cta("Ready to feel like yourself again?", "Book online, or text us a question. New patients, please fill out the intake form before your first visit.", "Book now")}
 """
     OUT["index.html"] = page("/", "Acupuncture, Microneedling & Tea in Burbank | Full Lotus Health",
-        "Natural skin treatments in Burbank, CA: microneedling, nanoneedling and cosmetic acupuncture from a licensed acupuncturist, plus Chinese herbal medicine and tea.",
-        main, ld=[business_ld()], current="/", footer_map=False)
+        HOME_META,
+        main, ld=[business_ld()], current="/", footer_map=False, head_first=hero_preload("hero", hero_sizes))
 
 
 def treatments():
@@ -1167,6 +1205,7 @@ def acupuncture():
   <div class="band short" aria-hidden="true"></div>
   <h1>Acupuncture and Herbal Medicine in Burbank</h1>
   <p class="lede">Acupuncture in the clinic, and Chinese herbal medicine in person or by video. Find what you're dealing with below, or book now.</p>
+  <p class="where">{e(LOCATION_LINE)}</p>
   <div class="actions">{book_btn("Book in person")}<a class="btn ghost" href="{ONLINE_CONSULT}">Book an online consultation</a></div>
 </div></div>
 
@@ -1245,6 +1284,7 @@ def tea():
     main = hero("The sacred art of presence.",
         "Our tea ceremonies are designed to help you step into a meditative rhythm. By focusing on the intentional ritual of tea, we create a space to slow the breath, calm the nervous system, and return to whole-system harmony. This practice is open to anyone seeking stress relief and a moment of true inner balance.", tone="n", cta_html=book_btn("Book a seat"), cls="clouds", deco=cloud_field("a", "bottom")) + f"""
 <section><div class="wrap">
+  <p>{e(TEA_CLINIC_NOTE)}</p>
   <p>{book_btn("Book a seat")}</p>
   <ul class="rates" style="margin-top:2rem">
     <li><span class="name"><a href="/service-page/gong-fu-tea-ceremony">Gong Fu ceremony</a><span class="meta">60 min</span></span><p class="desc">Gong Fu ceremony is about making the perfect cup of tea. Every element of good tea, including water, teaware, tea, atmosphere, and heat, is controlled to create the perfect cup, an unattainable goal which we strive for each time.</p></li>
@@ -1288,6 +1328,7 @@ def tea_sits():
         "A tea sit is an opportunity to still and energize the mind in a beautiful setting drinking old growth, organic, and aged teas which are tonics for the mind and body. Each sit is an hour, with five seats, so reserve ahead.", tone="n", cls="clouds roomy", deco=cloud_field("a", "bottom"),
         cta_html=('<a class="btn" href="#teasits">See dates and reserve</a>' if TEASITS else f'<a class="btn" href="sms:{PHONE_TEL}">Text to reserve a seat</a>')) + f"""
 <section><div class="wrap">
+  <p>{e(TEA_CLINIC_NOTE)}</p>
   {body}
 </div></section>
 <section class="sand"><div class="wrap">
@@ -1334,6 +1375,7 @@ def book_online():
 <section><div class="wrap">
   <h1 class="sr-only">Book your visit</h1>
   {fallback}
+  <div class="notice book-pay"><p>Payment is taken when you book. The appointment is not confirmed until payment goes through.</p></div>
   {''.join(blocks)}
   <div class="bk-new"><div><h2 class="h3">First visit?</h2><p>Fill in the short intake form first, ideally before your appointment. It takes a few minutes.</p></div><a class="btn ghost" href="{e(INTAKE_HREF)}">New patient form</a></div>
   <div class="bk-new" style="margin-top:1rem"><div><h2 class="h3">Using PPO insurance?</h2><p>We accept PPO plans, including Aetna PPO. You pay out of pocket at the time of service, and you are reimbursed up to the amount of the treatment once insurance pays. Ask us to check your benefits. Eligibility is not a guarantee of payment.</p></div><a class="btn ghost" href="/insurance">Insurance</a></div>
@@ -1512,7 +1554,7 @@ def ten_years():
 <p class="fine" style="margin-top:1.2rem">Not sure? Text <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> and we will point you the right way.</p>
 </div></section>
 <section><div class="wrap">
-<p class="pb-rating g-rating"><span class="stars" role="img" aria-label="Rated 5.0 out of 5">{STAR * 5}</span><a href="{GOOGLE_REVIEWS}" rel="noopener">5.0 on Google &middot; 40+ reviews</a></p>
+<p class="pb-rating g-rating"><span class="stars" role="img" aria-label="Rated {GOOGLE_RATING} out of 5">{STAR * 5}</span><a href="{GOOGLE_REVIEWS}" rel="noopener">{google_reviews_phrase()}</a></p>
 <p style="text-align:center">{book_btn("Book a visit")}</p>
 <p class="fine" style="text-align:center">{ADDR_LINE}. Cancellations need 24 hours' notice.</p>
 </div></section>"""
@@ -1693,7 +1735,7 @@ def insurance():
       <label for="ins-website">Company</label>
       <input id="ins-website" name="website" type="text" tabindex="-1" autocomplete="off">
     </div>
-    <p class="fine" id="ins-privacy">We use this only to check benefits and to contact you about the result. Please don't add other health details.</p>
+    <p class="fine" id="ins-privacy">We use this only to check benefits and to contact you about the result. Please don't add other health details. <a href="/privacy">Privacy policy</a>.</p>
     <p class="ts-actions"><button class="btn" type="submit">Check benefits</button></p>
     <div id="ins-result" class="notice" role="status" aria-live="polite" hidden>
       <p id="ins-result-text"></p>
@@ -1988,7 +2030,7 @@ def g_quotes(slug, extra_quote_slugs=()):
     qs = []
     for s in (slug,) + tuple(extra_quote_slugs):
         qs += [(it[1], it[2]) for it in BY_SLUG[s]["body"] if it[0] == "q"]
-    rating = f'<p class="pb-rating g-rating"><span class="stars" role="img" aria-label="Rated 5.0 out of 5">{STAR * 5}</span><a href="{GOOGLE_REVIEWS}" rel="noopener">5.0 on Google &middot; 40+ reviews</a></p>'
+    rating = f'<p class="pb-rating g-rating"><span class="stars" role="img" aria-label="Rated {GOOGLE_RATING} out of 5">{STAR * 5}</span><a href="{GOOGLE_REVIEWS}" rel="noopener">{google_reviews_phrase()}</a></p>'
     return quotes(qs) + rating + ''
 
 
@@ -2071,14 +2113,15 @@ def offer_email():
         return ""
     demo = "" if SIGNUP else " data-demo"
     action = e(SIGNUP) if SIGNUP else "#"
-    return f"""<form class="signup g-offer-mail" method="post" action="{action}"{demo} data-thanks="Thank you. The offer is on its way to your inbox.">
-<p class="g-offer-mail-lead">Not ready yet? Get the offer by email.</p>
+    return f"""<form class="signup g-offer-mail" method="post" action="{action}"{demo} data-thanks="Thank you. You are on the list.">
+<p class="g-offer-mail-lead">Not ready yet? Leave your email.</p>
 <div class="grow"><label for="offer-email" class="sr">Email address</label>
 <input id="offer-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
 <button class="btn ghost" type="submit">Send</button></div>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="source" value="offer">
 <p class="gmsg" role="status" aria-live="polite"></p>
+<p class="fine"><a href="/privacy">Privacy policy</a></p>
 </form>"""
 
 
@@ -2114,11 +2157,7 @@ MICRO_PAGE_REVIEWS = [
     ("I have also started microneedling for hair loss. After about 3 treatments, I have new tiny hairs growing around my hairline.", "Rosa"),
     ("The whole experience is calm and comfortable, and I genuinely look forward to my appointments. … It's just consistently good care from someone who clearly knows what he's doing.", "Chris"),
 ]
-# Public listings that cite this clinic's Google reviews, checked 2026-11-22
-# (localusa.net, Birdeye, HelloRevelle): 5.0 from 41 reviews.
-# The organic pages still say "42" or "40+" and were left as they are.
-ADS_GOOGLE_RATING = "5.0"
-ADS_GOOGLE_REVIEW_COUNT = 41
+# Review count is GOOGLE_REVIEW_COUNT, the same label as the rest of the site.
 # Owner confirmed 2026-11-22. Matches the site popup ("20% off your first session").
 # The dollar amounts live only in this string. The badge repeats "20% off", as the popup does.
 ADS_FIRST_VISIT_OFFER = "20% off the first session ($400, regularly $500)"
@@ -2148,8 +2187,8 @@ def micro_page(where):
     mn = "medical-microneedling-session"
     mi, pk = BY_SLUG[mn], PACKAGES[mn]
     price, series = mi["price"], pk["price"]
-    rating = (f'<p class="pb-rating g-hero-rating"><span class="stars" role="img" aria-label="Rated 5.0 out of 5">{STAR * 5}</span>'
-              f'<a href="{GOOGLE_REVIEWS}" rel="noopener">5.0 on Google &middot; 42 reviews</a></p>')
+    rating = (f'<p class="pb-rating g-hero-rating"><span class="stars" role="img" aria-label="Rated {GOOGLE_RATING} out of 5">{STAR * 5}</span>'
+              f'<a href="{GOOGLE_REVIEWS}" rel="noopener">{google_reviews_phrase()}</a></p>')
     hero_html = g_hero("c", "Microneedling · Burbank", "Microneedling in Burbank, CA",
         f"A 90-minute skin renewal session from a licensed acupuncturist, with our own Full Lotus Skin serums and red light therapy. ${price} a session.",
         ["90 minutes", "Numbing cream first", "A day or two of redness", "In Burbank since 2016"], None,
@@ -2237,8 +2276,8 @@ def ads_micro_page():
     reviews = [(without_rx_sentence(t), who) for t, who in MICRO_PAGE_REVIEWS]
     rating = (
         f'<ul class="ads-trust">'
-        f'<li><span class="stars" role="img" aria-label="Rated {ADS_GOOGLE_RATING} out of 5">{STAR * 5}</span> '
-        f'<a href="{GOOGLE_REVIEWS}" rel="noopener">{ADS_GOOGLE_RATING} on Google &middot; {ADS_GOOGLE_REVIEW_COUNT} reviews</a></li>'
+        f'<li><span class="stars" role="img" aria-label="Rated {GOOGLE_RATING} out of 5">{STAR * 5}</span> '
+        f'<a href="{GOOGLE_REVIEWS}" rel="noopener">{google_reviews_phrase()}</a></li>'
         f'<li>Serving Burbank since 2016</li>'
         f'<li>Licensed Acupuncturist (L.Ac.)</li>'
         f'</ul>'
@@ -2522,10 +2561,116 @@ def condition_pages():
                 breadcrumb_ld(pg["crumbs"] + [(pg["h1"], pg["path"])])])
 
 
+def html_public_path(rel):
+    """Site path for a generated page. Directory indexes are slash stubs, not pages of their own."""
+    if not rel.endswith(".html") or rel.endswith("/index.html"):
+        return None
+    if rel == "index.html":
+        return "/"
+    return "/" + rel[:-5]
+
+
+def redirect_target(content, fallback):
+    """Where a page sends people: its refresh URL if it is already a redirect, otherwise its canonical path."""
+    m = _re.search(r'http-equiv="refresh" content="0; url=([^"]+)"', content)
+    if not m:
+        m = _re.search(r'rel="canonical" href="([^"]+)"', content)
+    if not m:
+        return fallback
+    url = html.unescape(m.group(1))
+    if url.startswith(SITE):
+        return url[len(SITE):] or "/"
+    return url
+
+
+def trailing_slash_script():
+    """GitHub Pages shows 404.html at the address that failed. Send known slashed paths, /book, and /booking onward."""
+    known = {}
+    # Legacy Wix paths are already instant redirects. Naming them here would put the old
+    # address into 404.html, which the legacy check forbids. Their slash stubs forward instead.
+    skip = {f"/service-page/{slug}" for slug in LEGACY_REDIRECTS}
+    skip |= {f"/booking-calendar/{slug}" for slug in LEGACY_REDIRECTS}
+    for rel, content in OUT.items():
+        path = html_public_path(rel)
+        if not path or path == "/" or path in skip:
+            continue
+        known[path] = redirect_target(content, path)
+    boot = json.dumps({
+        "known": known,
+        "aliases": {"/book": "/book-online", "/booking": "/book-online"},
+    }, separators=(",", ":")).replace("<", "\\u003c")
+    return """<script>
+(function () {
+  var boot = __BOOT__;
+  function go(dest) {
+    var hash = "";
+    var path = dest;
+    var cut = dest.indexOf("#");
+    if (cut >= 0) { hash = dest.slice(cut); path = dest.slice(0, cut); }
+    else hash = location.hash || "";
+    location.replace(path + (location.search || "") + hash);
+  }
+  var path = location.pathname || "/";
+  var bare = path.replace(/\\/+$/, "") || "/";
+  if (boot.aliases[bare]) { go(boot.aliases[bare]); return; }
+  if (path.length > 1 && path.charAt(path.length - 1) === "/" && boot.known[bare]) go(boot.known[bare]);
+})();
+</script>
+""".replace("__BOOT__", boot)
+
+
+def privacy():
+    """What the site actually collects. Unknowns stay plain sentences, not owner notes."""
+    updated = "November 30, 2026"
+    news = "Signups are stored in a Google Sheet: the time, your email address, and which page the form was on."
+    if not SIGNUP:
+        news += " Until the list is turned on, the form says so and does not save the address."
+    main = hero("Privacy.", "A plain account of what this website collects, and what it does with it.", tone="m",
+                crumbs=[("Home", "/"), ("Privacy", "/privacy")]) + f"""
+<section><div class="wrap">
+<p>Full Lotus Health is an acupuncture clinic at {e(ADDR_LINE)}. The practitioner is Roozbeh Ghobadpour, L.Ac. Questions about this page: <a href="mailto:{EMAIL}">{EMAIL}</a> or <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
+<p class="fine">Last updated {updated}.</p>
+
+<h2>Newsletter</h2>
+<p>The newsletter form is on the homepage and the acupuncture page. The same kind of form is in the new-patient offer box on some treatment pages. It asks for an email address only, not a name and not health details. It also includes a short label for the page the form was on, such as home, acupuncture, or offer.</p>
+<p>{news} To be taken off the list, email <a href="mailto:{EMAIL}?subject=Unsubscribe">{EMAIL}</a>. How long a row stays in the sheet is not set out here.</p>
+
+<h2>Insurance benefits check</h2>
+<p>The form on the <a href="/insurance">insurance page</a> collects your first name, last name, date of birth, email, phone if you add one, insurance provider, and member ID. It sends them only after you tick the agreement.</p>
+<p>The form posts those fields to a Google Apps Script the clinic runs. The script saves a row in the clinic spreadsheet, on a tab named Insurance Leads, with the time, those fields, and the result of the check. It also emails the clinic that a check was requested. That email includes your name, email, phone, and insurance provider. It does not include your date of birth or member ID. How long that row is kept is not set out here.</p>
+<p>When the script can match the insurance provider, it sends your name, date of birth, and member ID to an insurance eligibility service to ask whether coverage looks active. The page shows only a short result: active coverage, or that we could not confirm it and will follow up. If the provider cannot be matched, the request is saved and the eligibility service is not contacted. Eligibility is not a guarantee of payment.</p>
+<p>Please don't type other health details into this form. It is only for a benefits check.</p>
+
+<h2>Booking and tea sits</h2>
+<p>Booking a visit collects your name, email, and phone, and, on a first visit, a box if you have already completed the forms. The page can keep that name, email, and phone in this browser so you don't retype them. They are sent to the clinic when you book. Payment is taken by a payment processor. Card details are entered on that processor's page, not on this website. The appointment is not placed on the calendar until the payment is confirmed. The clinic keeps the booking in a spreadsheet and sends a confirmation email. A prepaid package visit can be booked without a new card charge when the email or phone matches a package on file. How long a booking row is kept is not set out here.</p>
+<p>A tea sit reservation collects your name, email, phone if you add one, how many seats, and how you heard about the sit. Payment is taken by a payment processor, and the reservation is a row in a clinic spreadsheet. A confirmation email is sent after payment.</p>
+<p>A waitlist or "find me a time" note on the booking page collects your name, email, phone if you add one, and the day or week you asked about.</p>
+
+<h2>Chat</h2>
+<p>The Ask button answers common questions in your browser, from a facts file on this site, such as fees, hours, and parking. It is not a person, and it cannot give medical advice. The panel asks you not to share health details.</p>
+<p>A question the page does not already recognize can be sent to a Google Apps Script the clinic runs, which may use a language model to draft a short reply from the clinic's public page summary. Greetings, and questions that look like health questions, are answered in the browser and are not sent. The script is written not to save the question in a spreadsheet.</p>
+
+<h2>Analytics</h2>
+<p>Public pages load Google Analytics, measurement ID {e(GA_ID) if GA_ID else "not set"}. The microneedling offer page also sends a click through that tag when someone uses a book link or a text link. These tags may set cookies for analytics and ad measurement.</p>
+<p>Pages also load typefaces from Google Fonts. Many pages embed a Google Map of the clinic. The map, and the links to Google Maps and Apple Maps, are handled by those services.</p>
+
+<h2>Health details</h2>
+<p>Please don't send health details through this website, by email, or by text. The newsletter, the chat, and the benefits form are not the place for symptoms, history, or photos.</p>
+<p>Health history belongs on the new patient intake form, or in person at a visit. The intake form is a Google Form, linked from the <a href="/new-patients">new patients page</a>. It is not stored on this website. Google's own terms apply to that form.</p>
+
+<h2>Contact</h2>
+<p>{e(NAME)}<br>Roozbeh Ghobadpour, L.Ac.<br>{e(ADDR["street"])}<br>{e(ADDR["city"])}, {e(ADDR["region"])} {e(ADDR["zip"])}</p>
+<p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> · Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
+</div></section>"""
+    OUT["privacy.html"] = page("/privacy", "Privacy | Full Lotus Health",
+        "How Full Lotus Health handles the newsletter, the insurance benefits form, booking, the chat, and analytics on this website.",
+        main, ld=[business_ld(), breadcrumb_ld([("Home", "/"), ("Privacy", "/privacy")])], current="/privacy")
+
+
 def notfound():
     main = hero("Page not found.", "That address doesn't lead anywhere. Try one of these.", tone="c") + """
 <section><div class="wrap"><ul class="checks"><li><a href="/">Home</a></li><li><a href="/treatments">Natural beauty</a></li><li><a href="/acupuncture">Acupuncture</a></li><li><a href="/insurance">Insurance</a></li><li><a href="/book-online">Book online</a></li></ul></div></section>"""
-    OUT["404.html"] = page("/404", "Page not found | Full Lotus Health", "That page was not found. Visit the Full Lotus Health home page or book acupuncture, microneedling, or a tea ceremony in Burbank, CA.", main, noindex=True)
+    OUT["404.html"] = page("/404", "Page not found | Full Lotus Health", "That page was not found. Visit the Full Lotus Health home page or book acupuncture, microneedling, or a tea ceremony in Burbank, CA.", main, noindex=True, head_first=trailing_slash_script())
 
 
 def llms_txt():
@@ -2588,6 +2733,7 @@ Roozbeh Ghobadpour, L.Ac., holds an M.A. in Traditional Chinese Medicine from Yo
 - [Tea ceremonies]({SITE}/tea-ceremonies)
 - [New patients]({SITE}/new-patients)
 - [Book online]({SITE}/book-online)
+- [Privacy]({SITE}/privacy): Newsletter, insurance benefits form, booking, tea sits, chat, and analytics.
 
 ## Blog
 {chr(10).join(f"- [{p['title']}]({SITE}/post/{p['slug']}): {p['desc']}" for p in POSTS)}
@@ -2702,7 +2848,7 @@ def chat_post(p):
 
 
 def seo_files():
-    urls = ["/", "/treatments", "/acupuncture", "/insurance", "/tea-ceremonies", "/tea-sits", "/new-patients", "/book-online", "/five-element-rejuvenation", "/microneedling-burbank", "/nanoneedling-burbank", "/cosmetic-acupuncture-burbank", "/skin-conditions-burbank"] + (["/blog"] + [f"/post/{p['slug']}" for p in POSTS] if POSTS else []) + [f"/service-page/{s['slug']}" for s in SERVICES if s["slug"] not in LEGACY_REDIRECTS]
+    urls = ["/", "/treatments", "/acupuncture", "/insurance", "/tea-ceremonies", "/tea-sits", "/new-patients", "/book-online", "/privacy", "/five-element-rejuvenation", "/microneedling-burbank", "/nanoneedling-burbank", "/cosmetic-acupuncture-burbank", "/skin-conditions-burbank"] + (["/blog"] + [f"/post/{p['slug']}" for p in POSTS] if POSTS else []) + [f"/service-page/{s['slug']}" for s in SERVICES if s["slug"] not in LEGACY_REDIRECTS]
     if ADS_MICRO_PATH in urls:
         sys.exit(f"{ADS_MICRO_PATH} must stay out of the sitemap")
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2718,6 +2864,13 @@ def seo_files():
         "# and is omitted from the sitemap so it does not compete with /microneedling-burbank.\n"
         "# It is not disallowed: crawlers need to fetch the page to see the noindex tag.\n\n"
         f"Sitemap: {SITE}/sitemap.xml\n"
+        f"Sitemap: {SITE}/booking-services-sitemap.xml\n"
+    )
+    OUT["booking-services-sitemap.xml"] = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"<sitemap><loc>{SITE}/sitemap.xml</loc></sitemap>\n"
+        "</sitemapindex>\n"
     )
     OUT["llms.txt"] = llms_txt()
     OUT["assets/chat-facts.json"] = json.dumps(chat_facts(), ensure_ascii=False, indent=2) + "\n"
@@ -2725,7 +2878,7 @@ def seo_files():
     OUT[".nojekyll"] = ""
 
 
-for fn in (home, treatments, acupuncture, consult, tea, tea_sits, book_online, confirm_pages, five_element, ten_years, blog, insurance, new_patients, service_pages, landing_pages, offer_landing, condition_pages, blog_posts, feed, notfound, seo_files):
+for fn in (home, treatments, acupuncture, consult, tea, tea_sits, book_online, confirm_pages, five_element, ten_years, blog, insurance, new_patients, privacy, service_pages, landing_pages, offer_landing, condition_pages, blog_posts, feed, notfound, seo_files):
     fn()
 
 
@@ -2759,6 +2912,92 @@ def check_legacy_redirects():
 
 
 check_legacy_redirects()
+
+
+def slash_redirects():
+    """A directory index for every page, so /page/ is not a 404. It forwards to the canonical URL."""
+    snapshot = [(rel, content) for rel, content in OUT.items() if html_public_path(rel) not in (None, "/")]
+    for rel, content in snapshot:
+        path = html_public_path(rel)
+        dest = redirect_target(content, path)
+        OUT[rel[:-5] + "/index.html"] = instant_redirect(dest, f"{NAME}", "Continue")
+    book = "/book-online"
+    OUT["booking.html"] = instant_redirect(book, f"Book online | {NAME}", "Book online")
+    OUT["booking/index.html"] = instant_redirect(book, f"Book online | {NAME}", "Book online")
+    OUT["book/index.html"] = instant_redirect(book, f"Book online | {NAME}", "Book online")
+
+
+def check_public_urls():
+    """Canonicals stay without a trailing slash, slash stubs forward there, and the shared review label holds."""
+    problems = []
+    if len(HOME_META) > 155:
+        problems.append(f"home meta is {len(HOME_META)} characters")
+    for rel, content in OUT.items():
+        path = html_public_path(rel)
+        if path is None:
+            continue
+        m = _re.search(r'rel="canonical" href="([^"]+)"', content)
+        if not m:
+            problems.append(f"{rel} missing canonical")
+            continue
+        canon = html.unescape(m.group(1))
+        is_redirect = 'http-equiv="refresh"' in content
+        if path == "/":
+            if canon != SITE + "/":
+                problems.append(f"home canonical is {canon}")
+        elif canon.rstrip("#").endswith("/") or (canon.split("#", 1)[0].endswith("/")):
+            problems.append(f"{rel} canonical has a trailing slash: {canon}")
+        elif not is_redirect and canon != SITE + path:
+            problems.append(f"{rel} canonical {canon} != {SITE + path}")
+        if path != "/":
+            stub = rel[:-5] + "/index.html"
+            if stub not in OUT:
+                problems.append(f"missing slash stub {stub}")
+            else:
+                stub_html = OUT[stub]
+                if "noindex" not in stub_html:
+                    problems.append(f"{stub} is not noindex")
+                if f'rel="canonical" href="{e(canon)}"' not in stub_html:
+                    problems.append(f"{stub} canonical does not match {canon}")
+        if rel.endswith(".html") and _re.search(r"\b(41|42) reviews\b", content):
+            problems.append(f"{rel} has a stale review count")
+    # Owner: no Google review count or star badge on tea pages. Other pages keep it.
+    tea_pages = ["tea-ceremonies.html", "tea-sits.html"]
+    tea_pages += [f"service-page/{s['slug']}.html" for s in SERVICES if s["group"] == "tea"]
+    badge = google_reviews_phrase()
+    for rel in tea_pages:
+        page_html = OUT.get(rel, "")
+        if not page_html:
+            problems.append(f"missing tea page {rel}")
+        elif badge in page_html or 'class="stars"' in page_html or "rating-strip" in page_html:
+            problems.append(f"{rel} shows the Google review badge")
+    for rel in ("index.html", "treatments.html", "microneedling-burbank.html", "nanoneedling-burbank.html",
+                "microneedling-burbank-offer.html", "ten-years.html"):
+        if badge not in OUT.get(rel, ""):
+            problems.append(f"{rel} is missing the Google review badge")
+    for rel in ("booking.html", "booking/index.html", "book/index.html"):
+        page_html = OUT.get(rel, "")
+        if f'url={SITE}/book-online"' not in page_html or f'rel="canonical" href="{SITE}/book-online"' not in page_html:
+            problems.append(f"{rel} should redirect to /book-online")
+    if f"{SITE}/privacy" not in OUT.get("sitemap.xml", ""):
+        problems.append("sitemap missing /privacy")
+    index = OUT.get("booking-services-sitemap.xml", "")
+    if "sitemapindex" not in index or f"{SITE}/sitemap.xml" not in index:
+        problems.append("booking-services-sitemap.xml should be a sitemap index pointing at /sitemap.xml")
+    if "Media District" not in OUT.get("index.html", "") or "Media District" not in OUT.get("acupuncture.html", ""):
+        problems.append("location line missing Media District")
+    home = OUT.get("index.html", "")
+    if 'rel="preload" as="image"' not in home or "hero-640.webp" not in home or 'fetchpriority="high"' not in home:
+        problems.append("homepage hero is missing a high-priority preload")
+    if 'loading="lazy"' in home.split('hh-photo')[1].split("</figure>")[0]:
+        problems.append("homepage hero is lazy-loaded")
+    if problems:
+        sys.exit("Public URL check failed:\n" + "\n".join(problems))
+
+
+slash_redirects()
+check_legacy_redirects()
+check_public_urls()
 
 for rel, content in OUT.items():
     p = ROOT / rel

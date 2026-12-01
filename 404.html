@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var boot = {"known":{"/treatments":"/treatments","/acupuncture":"/acupuncture","/consult-heal":"/acupuncture#herbal-medicine","/tea-ceremonies":"/tea-ceremonies","/tea-sits":"/tea-sits","/book-online":"/book-online","/book/medical-microneedling-session":"/book/medical-microneedling-session","/book/facial-nano-needling":"/book/facial-nano-needling","/book/full-lotus-lift":"/book/full-lotus-lift","/book/acupuncture-initial-treatment":"/book/acupuncture-initial-treatment","/book/acupuncture-repeat-treatment":"/book/acupuncture-repeat-treatment","/book/initial-consultation-online":"/book/initial-consultation-online","/book/repeat-consultation-online":"/book/repeat-consultation-online","/five-element-rejuvenation":"/five-element-rejuvenation","/ten-years":"/ten-years","/blog":"/blog","/insurance":"/insurance","/new-patients":"/new-patients","/privacy":"/privacy","/service-page/acupuncture-initial-treatment":"/service-page/acupuncture-initial-treatment","/booking-calendar/acupuncture-initial-treatment":"/service-page/acupuncture-initial-treatment","/service-page/acupuncture-repeat-treatment":"/service-page/acupuncture-repeat-treatment","/booking-calendar/acupuncture-repeat-treatment":"/service-page/acupuncture-repeat-treatment","/service-page/initial-consultation-online":"/service-page/initial-consultation-online","/booking-calendar/initial-consultation-online":"/service-page/initial-consultation-online","/service-page/repeat-consultation-online":"/service-page/repeat-consultation-online","/booking-calendar/repeat-consultation-online":"/service-page/repeat-consultation-online","/service-page/gong-fu-tea-ceremony":"/service-page/gong-fu-tea-ceremony","/booking-calendar/gong-fu-tea-ceremony":"/service-page/gong-fu-tea-ceremony","/service-page/private-gong-fu-tea-ceremony":"/service-page/private-gong-fu-tea-ceremony","/booking-calendar/private-gong-fu-tea-ceremony":"/service-page/private-gong-fu-tea-ceremony","/service-page/bowl-tea-ceremony":"/service-page/bowl-tea-ceremony","/booking-calendar/bowl-tea-ceremony":"/service-page/bowl-tea-ceremony","/microneedling-burbank":"/microneedling-burbank","/nanoneedling-burbank":"/nanoneedling-burbank","/cosmetic-acupuncture-burbank":"/cosmetic-acupuncture-burbank","/microneedling-burbank-offer":"/microneedling-burbank-offer","/skin-conditions-burbank":"/skin-conditions-burbank","/post/nanoneedling-burbank-what-to-expect":"/post/nanoneedling-burbank-what-to-expect","/post/ten-years-full-lotus-health-burbank":"/post/ten-years-full-lotus-health-burbank","/post/cosmetic-acupuncture-burbank-what-to-know":"/post/cosmetic-acupuncture-burbank-what-to-know","/post/microneedling-vs-nanoneedling-burbank":"/post/microneedling-vs-nanoneedling-burbank","/post/first-acupuncture-visit-burbank":"/post/first-acupuncture-visit-burbank"},"aliases":{"/book":"/book-online","/booking":"/book-online"}};
+  function go(dest) {
+    var hash = "";
+    var path = dest;
+    var cut = dest.indexOf("#");
+    if (cut >= 0) { hash = dest.slice(cut); path = dest.slice(0, cut); }
+    else hash = location.hash || "";
+    location.replace(path + (location.search || "") + hash);
+  }
+  var path = location.pathname || "/";
+  var bare = path.replace(/\/+$/, "") || "/";
+  if (boot.aliases[bare]) { go(boot.aliases[bare]); return; }
+  if (path.length > 1 && path.charAt(path.length - 1) === "/" && boot.known[bare]) go(boot.known[bare]);
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EL9S8KWV52"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -92,7 +109,7 @@ gtag('config', 'G-EL9S8KWV52', { page_location: gaUrl.href });
         </ul>
       </div>
     </div>
-    <p class="legal">Full Lotus Health</p>
+    <p class="legal">Full Lotus Health · <a href="/privacy">Privacy</a></p>
   </div>
 </footer>
 <div class="flh-chat" id="flh-chat" data-endpoint="https://script.google.com/macros/s/AKfycbxTi_570AClQeEdLPxY73k8qs4tNiiZy9EMwbiS7N1JQrysrteOdB52dnwXl2xr-5uH/exec">
