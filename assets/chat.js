@@ -86,7 +86,7 @@
   function serviceAnswer(facts, s, cautious) {
     var bits = [s.name + " is " + money(s.price) + minutes(s) + "."];
     if (!cautious && s.short) bits.push(s.short);
-    if (s.group === "tea") bits.push("Private tea ceremonies are booked by text.");
+    if (s.group === "tea") bits.push("Pay online, then text or email to schedule.");
     bits.push(placeLine(facts, s));
     var pkg = pkgFor(facts, s.slug);
     if (pkg) bits.push(packageLine(facts.series.name, pkg));
@@ -114,7 +114,7 @@
     }
     lines.push(facts.teaSitsBlurb + " " + facts.payment);
     var links = facts.services.filter(function (s) { return s.group !== "tea"; }).map(function (s) { return bookLink(s, false); });
-    links.push({ href: "sms:" + facts.phoneTel, label: "Text to book a private ceremony" });
+    links.push({ href: facts.privateTeaPay, label: "Pay for a private tea ceremony" });
     links.push({ href: facts.teaSitsHref, label: "Weekly tea sits" });
     return { id: "prices", text: lines.join("\n"), links: links };
   }
@@ -181,7 +181,8 @@
       text: lines.join(" "),
       links: [
         { href: facts.teaSitsHref, label: "Weekly tea sits", primary: true },
-        { href: "sms:" + facts.phoneTel, label: "Text to book a private ceremony" }
+        { href: facts.privateTeaPay, label: "Pay for a private ceremony" },
+        { href: "sms:" + facts.phoneTel, label: "Text a question" }
       ]
     };
   }
@@ -255,7 +256,7 @@
   function book(facts) {
     return {
       id: "book",
-      text: "Pick a service and a time, then pay when you book. Nothing is held until payment goes through. Weekly tea sits are reserved on the tea page, and private tea ceremonies are booked by text. New patients fill out the intake form before the first visit.",
+      text: "Pick a service and a time, then pay when you book. Nothing is held until payment goes through. Weekly tea sits are reserved on the tea page, and private tea ceremonies are paid online, then scheduled by text or email. New patients fill out the intake form before the first visit.",
       links: [
         { href: facts.bookOnline, label: "Book online", primary: true },
         { href: facts.teaSitsHref, label: "Weekly tea sits" },

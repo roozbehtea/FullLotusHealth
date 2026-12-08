@@ -17,6 +17,7 @@
   "intakeHref": "https://docs.google.com/forms/d/e/1FAIpQLSfMS8d01yMjbKDpyX7065HTPgHsZNcFwGa9GGI5DhhPWkB6hg/viewform",
   "bookOnline": "/book-online",
   "teaSitsHref": "/tea-sits",
+  "privateTeaPay": "https://buy.stripe.com/4gM14o6KUax2elL1DZbV601",
   "teaSitsBlurb": "Weekly tea sits are an hour of tea, mostly in silence, $35 a seat, with five seats: Tuesday, Wednesday and Thursday at 8:30 AM and Friday at 3 PM. Dates are on the tea sits page, or text to find another time.",
   "mapsGoogle": "https://www.google.com/maps/search/?api=1&query=2116+N+Glenoaks+Blvd+Ste+3+Burbank+CA+91504&query_place_id=ChIJJVOw4haVwoARK0UW-MPNiMw",
   "mapsApple": "https://maps.apple.com/?ll=34.1929,-118.3247&q=Full%20Lotus%20Health&address=2116%20N%20Glenoaks%20Blvd,%20Ste%203,%20Burbank,%20CA%2091504",
@@ -130,9 +131,9 @@
       "price": 250,
       "minutes": null,
       "group": "tea",
-      "short": "A private gong fu or bowl tea ceremony for up to five people. Larger groups: text to book.",
-      "book": "sms:+18182539307",
-      "bookLabel": "Text to book",
+      "short": "A private gong fu or bowl tea ceremony for up to five people. Pay online, then text or email to schedule. Larger groups: text to book.",
+      "book": "https://buy.stripe.com/4gM14o6KUax2elL1DZbV601",
+      "bookLabel": "Pay for a private ceremony",
       "page": "/tea-sits#private"
     }
   ],

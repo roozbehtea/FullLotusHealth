@@ -190,7 +190,7 @@ SERVICES = [
          tagline="A meditative journey through the rich heritage of tea.",
          title="Private Gong Fu Tea Ceremony in Burbank | Full Lotus Health",
          meta="Private Gong Fu tea ceremony in Burbank for up to five guests: high-quality loose-leaf tea, prepared with precision and mindfulness.",
-         short="A private gong fu or bowl tea ceremony for up to five people. Larger groups: text to book.",
+         short="A private gong fu or bowl tea ceremony for up to five people. Pay online, then text or email to schedule. Larger groups: text to book.",
          body=[("p", "Experience the traditional art of Gong Fu tea, where high-quality loose-leaf teas are prepared with precision and mindfulness. This immersive session focuses on the aroma, flavor profiles, and meditative qualities of premium teas in an intimate setting."),
                ("p", "Private sessions hold up to five guests.")],
          related=["gong-fu-tea-ceremony", "bowl-tea-ceremony"]),
@@ -232,6 +232,8 @@ LEGACY_REDIRECTS = {
 }
 RETIRED = {"gong-fu-tea-ceremony", "bowl-tea-ceremony"}
 TEA_SIT_PRICE = 35
+# Stripe payment link (live) for the $250 private tea ceremony. After paying, people text or email to schedule.
+PRIVATE_TEA_PAY = "https://buy.stripe.com/4gM14o6KUax2elL1DZbV601"
 
 
 def service_path(slug):
@@ -487,7 +489,7 @@ OG_ALT = "A quiet tea table at Full Lotus Health, an acupuncture and skin clinic
 def service_book(s):
     """Where the chat sends someone who is ready to book this service."""
     if s["group"] == "tea":
-        return f"sms:{PHONE_TEL}", "Text to book"
+        return PRIVATE_TEA_PAY, "Pay for a private ceremony"
     if s["slug"] in BOOK_SLUGS and (s["slug"] in BOOKS or s["slug"] in APPT):
         return f"/book/{s['slug']}", "Book " + s["name"]
     return "/book-online", "Book online"
@@ -1321,8 +1323,10 @@ def tea_sits():
 ], "Before you come")}
 </div></section>
 <section class="cta g" id="private"><div class="wrap">
-<h2>Private tea ceremony</h2><p>A gong fu or bowl tea ceremony for you and up to five people, in the clinic tea room. ${BY_SLUG["private-gong-fu-tea-ceremony"]["price"]}. For larger groups, text to book and we will accommodate you.</p>
-<p style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem"><a class="btn" href="sms:{PHONE_TEL}">Text to book</a> <a class="btn ghost" href="mailto:{EMAIL}?subject=Private%20tea%20ceremony">Email us</a></p>
+<h2>Private tea ceremony</h2><p>A gong fu or bowl tea ceremony for you and up to five people, in the clinic tea room. ${BY_SLUG["private-gong-fu-tea-ceremony"]["price"]}. Pay online, then text or email us and we'll schedule your ceremony together. For larger groups, text to book and we will accommodate you.</p>
+<p id="private-paid" role="status" hidden style="font-weight:600">Thank you, your private ceremony is paid. Text <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}?subject=Schedule%20my%20private%20tea%20ceremony">{EMAIL}</a> and we'll find a time.</p>
+<p style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem"><a class="btn" href="{PRIVATE_TEA_PAY}">Pay ${BY_SLUG["private-gong-fu-tea-ceremony"]["price"]}</a> <a class="btn ghost" href="sms:{PHONE_TEL}">Text us</a> <a class="btn ghost" href="mailto:{EMAIL}?subject=Private%20tea%20ceremony">Email us</a></p>
+<script>try{{if(new URLSearchParams(location.search).get("private")==="paid")document.getElementById("private-paid").hidden=false;}}catch(e){{}}</script>
 </div></section>"""
     OUT["tea-sits.html"] = page("/tea-sits", "Tea Sits and Private Tea Ceremonies in Burbank | Full Lotus Health",
         "Weekly tea sits in Burbank: an hour of old growth, organic, and aged tea, mostly in silence, five seats per sit. Or a private gong fu or bowl tea ceremony for up to five people.",
@@ -1351,7 +1355,7 @@ def book_online():
             meta = f' <span class="fine">{s["minutes"]} min</span>' if s["minutes"] else ""
             rows.append(f'<li><span class="n"><a href="{service_path(s["slug"])}">{e(s["name"])}</a>{meta}<span class="d">{e(descs.get(s["slug"], s["short"]))}</span></span>{book_btn("Book", small=True, slug=s["slug"])}</li>')
         blocks.append(f'<h2 class="bk-h">{label}</h2><ul class="svc-list np">{"".join(rows)}</ul>')
-    blocks.append(f'<h2 class="bk-h">Tea</h2><ul class="svc-list np"><li><span class="n"><a href="/tea-sits">Weekly tea sits</a><span class="d">An hour of tea in the clinic tea room, Tuesday to Friday.</span></span><a class="btn small" href="/tea-sits#teasits">Reserve a seat</a></li><li><span class="n"><a href="/tea-sits#private">Private tea ceremony</a><span class="d">Gong fu or bowl tea for up to five people. Larger groups welcome.</span></span><a class="btn small" href="sms:{PHONE_TEL}">Text to book</a></li></ul>')
+    blocks.append(f'<h2 class="bk-h">Tea</h2><ul class="svc-list np"><li><span class="n"><a href="/tea-sits">Weekly tea sits</a><span class="d">An hour of tea in the clinic tea room, Tuesday to Friday.</span></span><a class="btn small" href="/tea-sits#teasits">Reserve a seat</a></li><li><span class="n"><a href="/tea-sits#private">Private tea ceremony</a><span class="d">Gong fu or bowl tea for up to five people. Pay online, then we schedule together.</span></span><a class="btn small" href="{PRIVATE_TEA_PAY}">Pay and schedule</a></li></ul>')
     fallback = ""
     if not BOOK and not BOOKS:
         fallback = f'<div class="notice"><p><strong>Online booking is being set up.</strong> To book now, call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>'
@@ -2686,7 +2690,7 @@ def llms_txt():
 - New patients complete the intake form before the first visit: {intake_link}
 - {SERIES}: five sessions through Wood, Fire, Earth, Metal, and Water, with red light therapy included. {series_line}. {SITE}/five-element-rejuvenation
 - {acu_pack_line()}. {ACU_PACK_HOW}
-- Weekly tea sits: ${TEA_SIT_PRICE} a seat, five seats per sit, Tuesday, Wednesday and Thursday at 8:30 AM and Friday at 3 PM. Reserve at {SITE}/tea-sits. Private tea ceremony (gong fu or bowl tea) for up to five people: ${BY_SLUG['private-gong-fu-tea-ceremony']['price']}, booked by text at {PHONE_DISPLAY}; larger groups text to book.
+- Weekly tea sits: ${TEA_SIT_PRICE} a seat, five seats per sit, Tuesday, Wednesday and Thursday at 8:30 AM and Friday at 3 PM. Reserve at {SITE}/tea-sits. Private tea ceremony (gong fu or bowl tea) for up to five people: ${BY_SLUG['private-gong-fu-tea-ceremony']['price']}, paid online at {PRIVATE_TEA_PAY}, then scheduled by text at {PHONE_DISPLAY} or email; larger groups text to book.
 - Google reviews: {GOOGLE_REVIEWS}
 - In California, microneedling may be performed by physicians and licensed acupuncturists.
 
@@ -2775,6 +2779,7 @@ def chat_facts():
         "intakeHref": INTAKE or "/new-patients",
         "bookOnline": "/book-online",
         "teaSitsHref": "/tea-sits",
+        "privateTeaPay": PRIVATE_TEA_PAY,
         "teaSitsBlurb": f"Weekly tea sits are an hour of tea, mostly in silence, ${TEA_SIT_PRICE} a seat, with five seats: Tuesday, Wednesday and Thursday at 8:30 AM and Friday at 3 PM. Dates are on the tea sits page, or text to find another time.",
         "mapsGoogle": MAPS,
         "mapsApple": MAPS_APPLE,
