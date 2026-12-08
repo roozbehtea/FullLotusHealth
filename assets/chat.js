@@ -18,9 +18,7 @@
     "acupuncture-repeat-treatment": ["repeat acupuncture", "follow-up acupuncture", "follow up acupuncture"],
     "initial-consultation-online": ["initial consultation", "online consultation", "video consultation"],
     "repeat-consultation-online": ["repeat consultation", "follow-up consultation", "follow up consultation"],
-    "gong-fu-tea-ceremony": ["gong fu", "gongfu"],
-    "private-gong-fu-tea-ceremony": ["private gong fu", "private tea", "private ceremony"],
-    "bowl-tea-ceremony": ["bowl tea", "bowl ceremony"]
+    "private-gong-fu-tea-ceremony": ["private gong fu", "private tea", "private ceremony", "tea ceremony", "gong fu", "gongfu", "bowl tea", "bowl ceremony"]
   };
   var JOURNEY = {
     "medical-microneedling-session": 1,
@@ -31,7 +29,7 @@
     ["beauty", "Skin and facial"],
     ["acu", "Acupuncture"],
     ["consult", "Online consultations"],
-    ["tea", "Tea ceremonies"]
+    ["tea", "Tea"]
   ];
   var TOPICS = [
     ["where", /\b(where|address|location|directions|direction|parking|park|glenoaks|glen oaks|suite|find you|find the clinic)\b/],
@@ -40,7 +38,7 @@
     ["pay", /\b(pay|payment|card|stripe|deposit|checkout)\b/],
     ["intake", /\b(intake|new patient|paperwork|forms|form)\b/],
     ["series", /\b(five element|5 element|rejuvenation|the series|fifth session|all five)\b/],
-    ["tea", /\b(tea sit|tea sits|weekly tea|tea ceremony|tea ceremonies|ceremony)\b/],
+    ["tea", /\b(tea sit|tea sits|weekly tea|tea ceremony|tea ceremonies|ceremony|gong ?fu|bowl tea)\b/],
     ["contact", /\b(phone|call you|text you|email|contact|reach you|number)\b/],
     ["who", /\b(who is|roozbeh|credential|license|licensed|practitioner|about him|about rooz)\b/],
     ["also", /\b(herbal|herbs|cupping|moxa|moxibustion|massage)\b/],
@@ -88,11 +86,11 @@
   function serviceAnswer(facts, s, cautious) {
     var bits = [s.name + " is " + money(s.price) + minutes(s) + "."];
     if (!cautious && s.short) bits.push(s.short);
+    if (s.group === "tea") bits.push("Pay online, then text or email to schedule.");
     bits.push(placeLine(facts, s));
     var pkg = pkgFor(facts, s.slug);
     if (pkg) bits.push(packageLine(facts.series.name, pkg));
     else if (JOURNEY[s.slug] && facts.series) bits.push("It can be part of the " + facts.series.name + " series. A package price for this visit is not listed separately.");
-    if (s.group === "tea") bits.push("Tea ceremonies are booked by text, not online.");
     if (cautious) bits.push("I can't say whether it is the right visit for you. Roozbeh can discuss that with you. Please don't share health details here.");
     bits.push(facts.payment);
     var links = [bookLink(s, true)];
@@ -114,9 +112,9 @@
         lines.push(packageLine(facts.series.name, p, p.name));
       });
     }
-    lines.push("Tea ceremonies are booked by text. " + facts.payment);
+    lines.push(facts.teaSitsBlurb + " " + facts.payment);
     var links = facts.services.filter(function (s) { return s.group !== "tea"; }).map(function (s) { return bookLink(s, false); });
-    links.push({ href: "sms:" + facts.phoneTel, label: "Text to book tea" });
+    links.push({ href: facts.privateTeaPay, label: "Pay for a private tea ceremony" });
     links.push({ href: facts.teaSitsHref, label: "Weekly tea sits" });
     return { id: "prices", text: lines.join("\n"), links: links };
   }
@@ -175,16 +173,16 @@
   }
   function tea(facts) {
     var rows = facts.services.filter(function (s) { return s.group === "tea"; });
-    var lines = rows.map(function (s) { return s.name + ": " + money(s.price) + minutes(s) + "."; });
-    lines.push("Tea ceremonies are booked by text at " + facts.phone + ". " + facts.teaSitsBlurb);
+    var lines = [facts.teaSitsBlurb];
+    rows.forEach(function (s) { lines.push(s.name + ": " + money(s.price) + minutes(s) + ". " + s.short); });
     lines.push(placeLine(facts, rows[0] || { group: "tea" }));
     return {
       id: "tea",
       text: lines.join(" "),
       links: [
-        { href: "sms:" + facts.phoneTel, label: "Text to book tea", primary: true },
-        { href: facts.teaSitsHref, label: "Weekly tea sits" },
-        { href: "/tea-ceremonies", label: "Tea ceremonies" }
+        { href: facts.teaSitsHref, label: "Weekly tea sits", primary: true },
+        { href: facts.privateTeaPay, label: "Pay for a private ceremony" },
+        { href: "sms:" + facts.phoneTel, label: "Text a question" }
       ]
     };
   }
@@ -258,10 +256,9 @@
   function book(facts) {
     return {
       id: "book",
-      text: "Pick a service and a time, then pay when you book. Nothing is held until payment goes through. Tea ceremonies are booked by text. Weekly tea sits are listed on their own page. New patients fill out the intake form before the first visit.",
+      text: "Pick a service and a time, then pay when you book. Nothing is held until payment goes through. Weekly tea sits are reserved on the tea page, and private tea ceremonies are paid online, then scheduled by text or email. New patients fill out the intake form before the first visit.",
       links: [
         { href: facts.bookOnline, label: "Book online", primary: true },
-        { href: "sms:" + facts.phoneTel, label: "Text to book tea" },
         { href: facts.teaSitsHref, label: "Weekly tea sits" },
         { href: facts.intakeHref, label: "New patient form" }
       ]

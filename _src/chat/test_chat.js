@@ -46,14 +46,14 @@ var online2 = chat.reply(facts, "repeat consultation online");
 assert(has(online2, "/book/repeat-consultation-online"), "repeat online consult");
 
 var gong = chat.reply(facts, "book a gong fu ceremony");
-assert(has(gong, "$55") && has(gong, "sms:+18182539307"), "gong fu is text");
+assert(has(gong, "$250") && has(gong, "buy.stripe.com"), "gong fu is the private ceremony, paid online");
 assert(blob(gong).indexOf("/book/gong") < 0, "gong fu is not an online book slug");
 
 var bowl = chat.reply(facts, "bowl tea price");
-assert(has(bowl, "$35") && has(bowl, "sms:"), "bowl tea text");
+assert(has(bowl, "$250") && has(bowl, "buy.stripe.com"), "bowl tea is the private ceremony");
 
 var priv = chat.reply(facts, "private gong fu ceremony");
-assert(has(priv, "$250") && has(priv, "sms:"), "private tea text");
+assert(has(priv, "$250") && has(priv, "buy.stripe.com"), "private tea pay link");
 assert(!has(priv, "/book/"), "private tea has no /book/ link");
 
 var sits = chat.reply(facts, "when is the weekly tea sit?");
@@ -164,7 +164,7 @@ facts.services.forEach(function (s) {
     var file = path.join(root, "book", s.slug + ".html");
     assert(fs.existsSync(file), "booking page exists for " + s.slug);
   } else if (s.group === "tea") {
-    assert(s.book === "sms:+18182539307", "tea books by text: " + s.slug);
+    assert(s.book.indexOf("https://buy.stripe.com/") === 0, "private tea is paid online: " + s.slug);
   }
 });
 assert(fs.existsSync(path.join(root, "tea-sits.html")), "tea sits page exists");

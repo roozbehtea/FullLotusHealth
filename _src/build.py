@@ -185,12 +185,12 @@ SERVICES = [
          short="Premium tea prepared with precision, for mindfulness and deep relaxation.",
          body=[("p", "Experience the meditative art of Gong Fu tea, where premium tea leaves are prepared with precision using the highest quality teaware and water. This ritual is designed to promote mindfulness, deep relaxation, and an appreciation for the subtle nuances of tea.")],
          related=["private-gong-fu-tea-ceremony", "bowl-tea-ceremony"]),
-    dict(slug="private-gong-fu-tea-ceremony", name="Private Gong Fu Tea Ceremony", wix_name="Private Gong Fu Tea Ceremony",
+    dict(slug="private-gong-fu-tea-ceremony", name="Private Tea Ceremony", wix_name="Private Gong Fu Tea Ceremony",
          price=250, minutes=None, group="tea",
          tagline="A meditative journey through the rich heritage of tea.",
          title="Private Gong Fu Tea Ceremony in Burbank | Full Lotus Health",
          meta="Private Gong Fu tea ceremony in Burbank for up to five guests: high-quality loose-leaf tea, prepared with precision and mindfulness.",
-         short="A private session for up to five guests, with loose-leaf tea prepared with precision and mindfulness.",
+         short="A private gong fu or bowl tea ceremony for up to five people. Pay online, then text or email to schedule. Larger groups: text to book.",
          body=[("p", "Experience the traditional art of Gong Fu tea, where high-quality loose-leaf teas are prepared with precision and mindfulness. This immersive session focuses on the aroma, flavor profiles, and meditative qualities of premium teas in an intimate setting."),
                ("p", "Private sessions hold up to five guests.")],
          related=["gong-fu-tea-ceremony", "bowl-tea-ceremony"]),
@@ -225,7 +225,15 @@ LEGACY_REDIRECTS = {
     "medical-microneedling-session": "/microneedling-burbank",
     "facial-nano-needling": "/nanoneedling-burbank",
     "full-lotus-lift": "/cosmetic-acupuncture-burbank",
+    # Dec 2026: one tea page. Group gong fu and bowl ceremonies are retired; private ceremonies are a section of /tea-sits.
+    "gong-fu-tea-ceremony": "/tea-sits",
+    "private-gong-fu-tea-ceremony": "/tea-sits#private",
+    "bowl-tea-ceremony": "/tea-sits",
 }
+RETIRED = {"gong-fu-tea-ceremony", "bowl-tea-ceremony"}
+TEA_SIT_PRICE = 35
+# Stripe payment link (live) for the $250 private tea ceremony. After paying, people text or email to schedule.
+PRIVATE_TEA_PAY = "https://buy.stripe.com/4gM14o6KUax2elL1DZbV601"
 
 
 def service_path(slug):
@@ -351,10 +359,7 @@ NAV = [
         ("/skin-conditions-burbank", "Skin conditions"),
     ]),
     ("/acupuncture", "Acupuncture & herbs"),
-    ("Tea", [
-        ("/tea-ceremonies", "Tea ceremonies"),
-        ("/tea-sits", "Weekly tea sits"),
-    ]),
+    ("/tea-sits", "Tea"),
     ("/blog", "Blog"),
     ("/insurance", "Insurance"),
     ("/new-patients", "New patients"),
@@ -400,6 +405,8 @@ def person_ld():
 def business_ld():
     offers = []
     for s in SERVICES:
+        if s["slug"] in RETIRED:
+            continue
         offers.append({
             "@type": "Offer",
             "itemOffered": {"@type": "Service", "name": s["name"], "url": SITE + service_path(s["slug"])},
@@ -412,7 +419,7 @@ def business_ld():
         "url": SITE + "/",
         "slogan": "The calmest hour of your week.",
         "foundingDate": "2016-10",
-        "description": "Acupuncture and Chinese herbal medicine clinic in Burbank, CA, run by one licensed acupuncturist and focused on skin: microneedling, nanoneedling, and cosmetic acupuncture. Also offers acupuncture, herbal medicine, cupping, moxibustion, and tea ceremony.",
+        "description": "Acupuncture and Chinese herbal medicine clinic in Burbank, CA, run by one licensed acupuncturist and focused on skin: microneedling, nanoneedling, and cosmetic acupuncture. Also offers acupuncture, herbal medicine, cupping, moxibustion, weekly tea sits, and private tea ceremonies.",
         "sameAs": [GOOGLE_REVIEWS, YELP],
         "telephone": PHONE_TEL,
         "email": EMAIL,
@@ -482,7 +489,7 @@ OG_ALT = "A quiet tea table at Full Lotus Health, an acupuncture and skin clinic
 def service_book(s):
     """Where the chat sends someone who is ready to book this service."""
     if s["group"] == "tea":
-        return f"sms:{PHONE_TEL}", "Text to book"
+        return PRIVATE_TEA_PAY, "Pay for a private ceremony"
     if s["slug"] in BOOK_SLUGS and (s["slug"] in BOOKS or s["slug"] in APPT):
         return f"/book/{s['slug']}", "Book " + s["name"]
     return "/book-online", "Book online"
@@ -796,7 +803,7 @@ def page(path, title, meta, main, ld=None, current=None, noindex=False, og_type=
           <li><a href="/treatments">Natural beauty</a></li>
           <li><a href="/acupuncture">Acupuncture &amp; herbal medicine</a></li>
           <li><a href="/insurance">Insurance</a></li>
-          <li><a href="/tea-ceremonies">Tea ceremonies</a></li>
+          <li><a href="/tea-sits">Tea sits and ceremonies</a></li>
           <li><a href="/new-patients">New patients</a></li>
           <li><a href="/blog">Blog</a></li>
           <li><a href="/book-online">Book online</a></li>
@@ -1011,10 +1018,9 @@ HOME_WAYS = [
     ("Acupuncture and Herbal Medicine", "/acupuncture",
      "For pain, stress, sleep and digestion, with herbal formulas when they help. Herbal consultations also run online.",
      [("What we treat", "/acupuncture#what-we-treat"), ("In person or online", "/acupuncture#visits"), ("Herbal medicine", "/acupuncture#herbal-medicine"), ("PPO insurance", "/insurance")]),
-    ("Tea Ceremony: Medicine for the Mind", "/tea-ceremonies",
-     "In Chinese medicine, tea is the premier herb for calming and energizing the mind. Gong fu and bowl tea ceremonies in the tradition of Wu De.",
-     [("Gong fu ceremony", "/service-page/gong-fu-tea-ceremony"), ("Bowl ceremony", "/service-page/bowl-tea-ceremony"),
-      ("Private ceremony", "/service-page/private-gong-fu-tea-ceremony")]),
+    ("Tea: Medicine for the Mind", "/tea-sits",
+     "In Chinese medicine, tea is the premier herb for calming and energizing the mind. Join a weekly tea sit, or book a private ceremony for your group.",
+     [("Weekly tea sits", "/tea-sits#teasits"), ("Private tea ceremony", "/tea-sits#private")]),
     ("Facial and Hair Rejuvenation", "/treatments",
      "Microneedling, nanoneedling and cosmetic acupuncture, with custom serums and red light therapy. Scalp microneedling for thinning hair.",
      [("Microneedling", "/microneedling-burbank"), ("Nanoneedling", "/nanoneedling-burbank"),
@@ -1281,34 +1287,10 @@ def consult():
 
 
 def tea():
-    main = hero("The sacred art of presence.",
-        "Our tea ceremonies are designed to help you step into a meditative rhythm. By focusing on the intentional ritual of tea, we create a space to slow the breath, calm the nervous system, and return to whole-system harmony. This practice is open to anyone seeking stress relief and a moment of true inner balance.", tone="n", cta_html=book_btn("Book a seat"), cls="clouds", deco=cloud_field("a", "bottom")) + f"""
-<section><div class="wrap">
-  <p>{e(TEA_CLINIC_NOTE)}</p>
-  <p>{book_btn("Book a seat")}</p>
-  <ul class="rates" style="margin-top:2rem">
-    <li><span class="name"><a href="/service-page/gong-fu-tea-ceremony">Gong Fu ceremony</a><span class="meta">60 min</span></span><p class="desc">Gong Fu ceremony is about making the perfect cup of tea. Every element of good tea, including water, teaware, tea, atmosphere, and heat, is controlled to create the perfect cup, an unattainable goal which we strive for each time.</p></li>
-    <li><span class="name"><a href="/service-page/bowl-tea-ceremony">Bowl tea ceremony</a></span><p class="desc">Bowl tea ceremony has been around for several centuries but has recently been adapted for the modern world by tea master Wu De. We drink tea in silence with mindfulness, observing its effect on our mind and experiencing meditation.</p></li>
-    <li><span class="name"><a href="/service-page/private-gong-fu-tea-ceremony">Private Gong Fu ceremony</a></span><p class="desc">A private session for up to five guests.</p></li>
-  </ul>
-</div></section>
-<section class="night">{cloud_field("b", "top")}<div class="wrap split">
-  <div><p class="eyebrow">Tea and Chinese medicine</p><h2>The magic of tea</h2>{photo("tea-space", "The tea space at Full Lotus Health")}</div>
-  <div>
-    <p>In Chinese medicine, tea is known as the premier Chinese herb for the mind. In tea ceremony we drink aged, old growth, organic teas, which have a profound ability to calm and energize the mind and allow one to access the heart/mind in meditation.</p>
-    <p>We provide tea ceremony in the tradition of Wu De, a foremost expert on tea who has written many books on tea and owns Global Tea Hut. Roozbeh has been studying with Wu De for over fifteen years, and Wu De has served tea at Full Lotus Health.</p>
-  </div>
-</div>{cloud_field("a", "bottom")}</section>
-<section><div class="wrap">
-  <h2>Weekly tea sits</h2>
-  <p>Every Tuesday, Wednesday and Thursday morning and Friday afternoon we sit together in the tea space and drink tea, mostly in silence. Five seats per sit. <a href="/tea-sits">See dates and seats left</a>.</p>
-  <h2 style="margin-top:2.4rem">Join the circle</h2>
-  <p>To hear about special community tea sits, events, and unique tea offerings, email <a href="mailto:{EMAIL}?subject=Tea%20circle">{EMAIL}</a> and ask to be added.</p>
-</div></section>
-""" + cta("Reserve your seat", "Pour a cup and slow down.", "Book a seat", tone="g")
-    OUT["tea-ceremonies.html"] = page("/tea-ceremonies", "Chinese Tea Ceremony in Burbank | Full Lotus Health",
-        "Gong Fu and bowl tea ceremony in Burbank in the tradition of Wu De: aged, old growth, organic tea for stress relief and inner balance.",
-        main, ld=[business_ld(), breadcrumb_ld([("Home", "/"), ("Tea ceremonies", "/tea-ceremonies")])], current="/tea-ceremonies")
+    """One tea page now: /tea-sits holds weekly sits and private ceremonies. Keep the old address working."""
+    OUT["tea-ceremonies.html"] = instant_redirect(
+        "/tea-sits", "Tea Sits and Private Tea Ceremonies | Full Lotus Health", "Tea sits and private ceremonies",
+        lead="Tea sits and private tea ceremonies are now on one page. Continue to ", tail=".")
 
 
 def tea_sits():
@@ -1326,7 +1308,7 @@ def tea_sits():
         body = f'<div class="notice"><p><strong>Online reservations open soon.</strong> To save a seat now, text <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>'
     main = hero('Weekly tea sits.<span class="ts-sched">Tuesday, Wednesday &amp; Thursday at 8:30&nbsp;am<br>Friday at 3&nbsp;pm</span>',
         "A tea sit is an opportunity to still and energize the mind in a beautiful setting drinking old growth, organic, and aged teas which are tonics for the mind and body. Each sit is an hour, with five seats, so reserve ahead.", tone="n", cls="clouds roomy", deco=cloud_field("a", "bottom"),
-        cta_html=('<a class="btn" href="#teasits">See dates and reserve</a>' if TEASITS else f'<a class="btn" href="sms:{PHONE_TEL}">Text to reserve a seat</a>')) + f"""
+        cta_html=('<a class="btn" href="#teasits">See dates and reserve</a> <a class="btn ghost" href="#private">Private ceremony</a>' if TEASITS else f'<a class="btn" href="sms:{PHONE_TEL}">Text to reserve a seat</a>')) + f"""
 <section><div class="wrap">
   <p>{e(TEA_CLINIC_NOTE)}</p>
   {body}
@@ -1336,13 +1318,19 @@ def tea_sits():
     ("What happens at a tea sit?", "We sit on cushions around the tea table and drink several bowls or cups of tea together, mostly in silence. No experience is needed. It's a simple way to slow down and meditate with tea."),
     ("What should I wear?", "Comfortable clothes you can sit on the floor in. A cushion or low stool is provided."),
     ("Where is it?", f"In the tea space at Full Lotus Health, {ADDR_LINE}. Please arrive a few minutes early."),
-    ("Can I bring friends?", "Yes. You can reserve up to three seats at once. For a group of your own, book a <a href=\"/service-page/private-gong-fu-tea-ceremony\">private ceremony</a>."),
+    ("Can I bring friends?", "Yes. You can reserve up to three seats at once. For a group of your own, book a <a href=\"#private\">private tea ceremony</a>."),
     ("What if I can't make it?", f"Reply to your confirmation email or text {PHONE_DISPLAY} so your seat can go to someone else."),
 ], "Before you come")}
-</div></section>""" + cta("Prefer a private ceremony?", "Gong fu and bowl tea ceremonies for you and up to five guests.", "Book a ceremony", tone="g")
-    OUT["tea-sits.html"] = page("/tea-sits", "Weekly Tea Sits in Burbank | Full Lotus Health",
-        "Weekly tea sits in Burbank: an hour of old growth, organic, and aged tea, mostly in silence. Five seats per sit. See dates, seats left, and reserve online.",
-        main, ld=[business_ld(), breadcrumb_ld([("Home", "/"), ("Tea ceremonies", "/tea-ceremonies"), ("Tea sits", "/tea-sits")])], current="/tea-sits",
+</div></section>
+<section class="cta g" id="private"><div class="wrap">
+<h2>Private tea ceremony</h2><p>A gong fu or bowl tea ceremony for you and up to five people, in the clinic tea room. ${BY_SLUG["private-gong-fu-tea-ceremony"]["price"]}. Pay online, then text or email us and we'll schedule your ceremony together. For larger groups, text to book and we will accommodate you.</p>
+<p id="private-paid" role="status" hidden style="font-weight:600">Thank you, your private ceremony is paid. Text <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}?subject=Schedule%20my%20private%20tea%20ceremony">{EMAIL}</a> and we'll find a time.</p>
+<p style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem"><a class="btn" href="{PRIVATE_TEA_PAY}">Pay ${BY_SLUG["private-gong-fu-tea-ceremony"]["price"]}</a> <a class="btn ghost" href="sms:{PHONE_TEL}">Text us</a> <a class="btn ghost" href="mailto:{EMAIL}?subject=Private%20tea%20ceremony">Email us</a></p>
+<script>try{{if(new URLSearchParams(location.search).get("private")==="paid")document.getElementById("private-paid").hidden=false;}}catch(e){{}}</script>
+</div></section>"""
+    OUT["tea-sits.html"] = page("/tea-sits", "Tea Sits and Private Tea Ceremonies in Burbank | Full Lotus Health",
+        "Weekly tea sits in Burbank: an hour of old growth, organic, and aged tea, mostly in silence, five seats per sit. Or a private gong fu or bowl tea ceremony for up to five people.",
+        main, ld=[business_ld(), breadcrumb_ld([("Home", "/"), ("Tea sits", "/tea-sits")])], current="/tea-sits",
         head_extra=teasits_head() if TEASITS else "")
 
 
@@ -1367,7 +1355,7 @@ def book_online():
             meta = f' <span class="fine">{s["minutes"]} min</span>' if s["minutes"] else ""
             rows.append(f'<li><span class="n"><a href="{service_path(s["slug"])}">{e(s["name"])}</a>{meta}<span class="d">{e(descs.get(s["slug"], s["short"]))}</span></span>{book_btn("Book", small=True, slug=s["slug"])}</li>')
         blocks.append(f'<h2 class="bk-h">{label}</h2><ul class="svc-list np">{"".join(rows)}</ul>')
-    blocks.append(f'<h2 class="bk-h">Tea</h2><ul class="svc-list np"><li><span class="n"><a href="/tea-ceremonies">Tea ceremony</a><span class="d">Private or group tea ceremonies in the clinic tea room.</span></span><a class="btn small" href="/tea-ceremonies">See options</a></li></ul>')
+    blocks.append(f'<h2 class="bk-h">Tea</h2><ul class="svc-list np"><li><span class="n"><a href="/tea-sits">Weekly tea sits</a><span class="d">An hour of tea in the clinic tea room, Tuesday to Friday.</span></span><a class="btn small" href="/tea-sits#teasits">Reserve a seat</a></li><li><span class="n"><a href="/tea-sits#private">Private tea ceremony</a><span class="d">Gong fu or bowl tea for up to five people. Pay online, then we schedule together.</span></span><a class="btn small" href="{PRIVATE_TEA_PAY}">Pay and schedule</a></li></ul>')
     fallback = ""
     if not BOOK and not BOOKS:
         fallback = f'<div class="notice"><p><strong>Online booking is being set up.</strong> To book now, call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>'
@@ -1389,7 +1377,7 @@ def book_online():
   ], "Before you book")}
 </div></section>"""
     OUT["book-online.html"] = page("/book-online", "Book Acupuncture, Skin & Tea in Burbank | Full Lotus Health",
-        "Book acupuncture, microneedling, nanoneedling, cosmetic acupuncture, consultations, or tea ceremony at Full Lotus Health in Burbank, CA.",
+        "Book acupuncture, microneedling, nanoneedling, cosmetic acupuncture, consultations, or a weekly tea sit at Full Lotus Health in Burbank, CA.",
         main, ld=[business_ld(), breadcrumb_ld([("Home", "/"), ("Book online", "/book-online")])])
 
 
@@ -1566,7 +1554,7 @@ def blog():
     if not POSTS:
         main = hero("Blog.", "Notes on acupuncture, Chinese herbal medicine, skin, and tea are coming soon.", tone="m") + f"""
 <section><div class="wrap">
-  <p>In the meantime, explore <a href="/treatments">natural beauty treatments</a>, <a href="/acupuncture">acupuncture</a>, or <a href="/tea-ceremonies">tea ceremonies</a>.</p>
+  <p>In the meantime, explore <a href="/treatments">natural beauty treatments</a>, <a href="/acupuncture">acupuncture</a>, or <a href="/tea-sits">weekly tea sits</a>.</p>
 </div></section>"""
         OUT["blog.html"] = page("/blog", "Blog | Full Lotus Health",
             "Notes on acupuncture, Chinese herbal medicine, skin care, and tea from Full Lotus Health in Burbank, CA.",
@@ -1807,7 +1795,7 @@ def new_patients():
     ("Where do I go for my visit?", f"{ADDR_LINE}. {PARKING} <a href=\"{MAPS}\" rel=\"noopener\">Open in Google Maps</a> or <a href=\"{MAPS_APPLE}\" rel=\"noopener\">Apple Maps</a>."),
     ("What are your hours?", HOURS),
     ("How do I reschedule or cancel?", f"Call or text <a href=\"sms:{PHONE_TEL}\">{PHONE_DISPLAY}</a> at least 24 hours ahead. Appointments cancelled or missed with less than 24 hours' notice are charged ${LATE_FEE}."),
-    ("What treatments can I book?", "Acupuncture, microneedling, nanoneedling, cosmetic acupuncture, online consultations, and tea ceremonies. See <a href=\"/book-online\">all services</a>."),
+    ("What treatments can I book?", "Acupuncture, microneedling, nanoneedling, cosmetic acupuncture, and online consultations. Weekly tea sits and private tea ceremonies are on the <a href=\"/tea-sits\">tea page</a>. See <a href=\"/book-online\">all services</a>."),
     ("Do you take insurance?", "We accept PPO plans, including Aetna PPO. You pay out of pocket at the time of service, and you are reimbursed up to the amount of the treatment once insurance pays. HMO, Medi-Cal, and Medicare are not accepted. <a href=\"/insurance\">Insurance details</a>. Eligibility is not a guarantee of payment."),
   ], "New patient questions")}</div></section>"""
     OUT["new-patients.html"] = page("/new-patients", "New Patients | Full Lotus Health, Burbank",
@@ -2670,7 +2658,7 @@ def privacy():
 def notfound():
     main = hero("Page not found.", "That address doesn't lead anywhere. Try one of these.", tone="c") + """
 <section><div class="wrap"><ul class="checks"><li><a href="/">Home</a></li><li><a href="/treatments">Natural beauty</a></li><li><a href="/acupuncture">Acupuncture</a></li><li><a href="/insurance">Insurance</a></li><li><a href="/book-online">Book online</a></li></ul></div></section>"""
-    OUT["404.html"] = page("/404", "Page not found | Full Lotus Health", "That page was not found. Visit the Full Lotus Health home page or book acupuncture, microneedling, or a tea ceremony in Burbank, CA.", main, noindex=True, head_first=trailing_slash_script())
+    OUT["404.html"] = page("/404", "Page not found | Full Lotus Health", "That page was not found. Visit the Full Lotus Health home page or book acupuncture, microneedling, or a tea sit in Burbank, CA.", main, noindex=True, head_first=trailing_slash_script())
 
 
 def llms_txt():
@@ -2702,7 +2690,7 @@ def llms_txt():
 - New patients complete the intake form before the first visit: {intake_link}
 - {SERIES}: five sessions through Wood, Fire, Earth, Metal, and Water, with red light therapy included. {series_line}. {SITE}/five-element-rejuvenation
 - {acu_pack_line()}. {ACU_PACK_HOW}
-- Tea ceremonies are booked by text at {PHONE_DISPLAY}. Weekly tea sits: {SITE}/tea-sits
+- Weekly tea sits: ${TEA_SIT_PRICE} a seat, five seats per sit, Tuesday, Wednesday and Thursday at 8:30 AM and Friday at 3 PM. Reserve at {SITE}/tea-sits. Private tea ceremony (gong fu or bowl tea) for up to five people: ${BY_SLUG['private-gong-fu-tea-ceremony']['price']}, paid online at {PRIVATE_TEA_PAY}, then scheduled by text at {PHONE_DISPLAY} or email; larger groups text to book.
 - Google reviews: {GOOGLE_REVIEWS}
 - In California, microneedling may be performed by physicians and licensed acupuncturists.
 
@@ -2716,7 +2704,8 @@ def llms_txt():
 ## Online consultations
 {svc_lines("consult")}
 
-## Tea ceremonies
+## Tea
+- Weekly tea sits: an hour of old growth, organic and aged tea, mostly in silence. ${TEA_SIT_PRICE} a seat. {SITE}/tea-sits
 {svc_lines("tea")}
 
 ## About the practitioner
@@ -2730,7 +2719,7 @@ Roozbeh Ghobadpour, L.Ac., holds an M.A. in Traditional Chinese Medicine from Yo
 - [Skin conditions]({SITE}/skin-conditions-burbank)
 - [Acupuncture and herbs]({SITE}/acupuncture)
 - [Insurance (PPO reimbursement)]({SITE}/insurance)
-- [Tea ceremonies]({SITE}/tea-ceremonies)
+- [Tea sits and private tea ceremonies]({SITE}/tea-sits)
 - [New patients]({SITE}/new-patients)
 - [Book online]({SITE}/book-online)
 - [Privacy]({SITE}/privacy): Newsletter, insurance benefits form, booking, tea sits, chat, and analytics.
@@ -2744,6 +2733,8 @@ def chat_facts():
     """Facts for the chat bubble. Prices and fees come from SERVICES, PACKAGES, and the constants above."""
     services = []
     for s in SERVICES:
+        if s["slug"] in RETIRED:
+            continue
         href, label = service_book(s)
         services.append({
             "slug": s["slug"],
@@ -2788,7 +2779,8 @@ def chat_facts():
         "intakeHref": INTAKE or "/new-patients",
         "bookOnline": "/book-online",
         "teaSitsHref": "/tea-sits",
-        "teaSitsBlurb": "Weekly tea sits are an hour of tea, mostly in silence, with five seats: Tuesday, Wednesday and Thursday at 8:30 AM and Friday at 3 PM. Dates are on the tea sits page, or text to find another time.",
+        "privateTeaPay": PRIVATE_TEA_PAY,
+        "teaSitsBlurb": f"Weekly tea sits are an hour of tea, mostly in silence, ${TEA_SIT_PRICE} a seat, with five seats: Tuesday, Wednesday and Thursday at 8:30 AM and Friday at 3 PM. Dates are on the tea sits page, or text to find another time.",
         "mapsGoogle": MAPS,
         "mapsApple": MAPS_APPLE,
         "series": {
@@ -2848,7 +2840,7 @@ def chat_post(p):
 
 
 def seo_files():
-    urls = ["/", "/treatments", "/acupuncture", "/insurance", "/tea-ceremonies", "/tea-sits", "/new-patients", "/book-online", "/privacy", "/five-element-rejuvenation", "/microneedling-burbank", "/nanoneedling-burbank", "/cosmetic-acupuncture-burbank", "/skin-conditions-burbank"] + (["/blog"] + [f"/post/{p['slug']}" for p in POSTS] if POSTS else []) + [f"/service-page/{s['slug']}" for s in SERVICES if s["slug"] not in LEGACY_REDIRECTS]
+    urls = ["/", "/treatments", "/acupuncture", "/insurance", "/tea-sits", "/new-patients", "/book-online", "/privacy", "/five-element-rejuvenation", "/microneedling-burbank", "/nanoneedling-burbank", "/cosmetic-acupuncture-burbank", "/skin-conditions-burbank"] + (["/blog"] + [f"/post/{p['slug']}" for p in POSTS] if POSTS else []) + [f"/service-page/{s['slug']}" for s in SERVICES if s["slug"] not in LEGACY_REDIRECTS]
     if ADS_MICRO_PATH in urls:
         sys.exit(f"{ADS_MICRO_PATH} must stay out of the sitemap")
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2887,9 +2879,10 @@ def check_legacy_redirects():
     problems = []
     for slug, dest in LEGACY_REDIRECTS.items():
         abs_dest = SITE + dest
+        canon = abs_dest.split("#", 1)[0]
         page_html = OUT[f"service-page/{slug}.html"]
         for need in (
-            f'rel="canonical" href="{abs_dest}"',
+            f'rel="canonical" href="{canon}"',
             f'http-equiv="refresh" content="0; url={abs_dest}"',
             f"location.replace({json.dumps(abs_dest)})",
             f'href="{abs_dest}"',
@@ -2897,7 +2890,7 @@ def check_legacy_redirects():
             if need not in page_html:
                 problems.append(f"service-page/{slug}.html missing {need}")
         book = OUT[f"booking-calendar/{slug}.html"]
-        if f'url={abs_dest}' not in book or f'href="{abs_dest}"' not in book or f'rel="canonical" href="{abs_dest}"' not in book:
+        if f'url={abs_dest}' not in book or f'href="{abs_dest}"' not in book or f'rel="canonical" href="{canon}"' not in book:
             problems.append(f"booking-calendar/{slug}.html does not forward to {abs_dest}")
     sm = OUT["sitemap.xml"]
     for slug in LEGACY_REDIRECTS:
