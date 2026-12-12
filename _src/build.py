@@ -16,6 +16,7 @@ import json, sys, html, pathlib, datetime, struct
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import art
 from make_cloud_fields import cloud_field
+import tracking_check
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "_src" / "config.json").read_text())
@@ -59,6 +60,20 @@ BOOK = CFG.get("booking_url", "").strip()
 BOOKS = {k: v.strip() for k, v in CFG.get("booking_urls", {}).items() if v.strip()}   # per-service Google Calendar booking pages, by service slug
 INTAKE = CFG.get("intake_url", "").strip()
 GA_ID = CFG.get("ga_id", "").strip()   # Google Analytics 4 measurement ID (G-...); leave empty to turn analytics off. The clinic tools are built separately and never get it.
+ADS_ID = CFG.get("google_ads_id", "").strip()   # AW-... ; TODO until a Google Ads account exists. Never a sample id.
+ADS_LABEL = CFG.get("google_ads_booking_label", "").strip()   # conversion label for the Booking complete action
+UET_ID = CFG.get("microsoft_uet_id", "").strip()   # Microsoft UET tag id; TODO until a Microsoft Ads account exists
+_ads_id_state = tracking_check.classify_id("ads_id", ADS_ID)
+_ads_label_state = tracking_check.classify_id("ads_label", ADS_LABEL)
+_uet_state = tracking_check.classify_id("uet", UET_ID)
+_bad_ids = [name for name, state in (("google_ads_id", _ads_id_state), ("google_ads_booking_label", _ads_label_state), ("microsoft_uet_id", _uet_state)) if state == "fake"]
+if _bad_ids:
+    sys.exit("Refusing to build: " + ", ".join(_bad_ids) + " looks like a placeholder or sample id. Use TODO until the real id exists.")
+ADS_ON = _ads_id_state == "use" and _ads_label_state == "use"
+UET_ON = _uet_state == "use"
+TRACK_JS = (pathlib.Path(__file__).parent / "track.js").read_text(encoding="utf-8")
+if "</script" in TRACK_JS.lower():
+    sys.exit("_src/track.js must not contain a script end tag")
 SKIN_INTAKE = CFG.get("skin_intake_url", "").strip()   # Skin Treatment Intake & Consent (Google Form), for the skin services below
 SKIN_SLUGS = {"full-lotus-lift", "medical-microneedling-session", "facial-nano-needling"}
 SIGNUP = CFG.get("signup_url", "").strip()   # optional: Apps Script web app that saves signup emails
@@ -241,10 +256,16 @@ def service_path(slug):
     return LEGACY_REDIRECTS.get(slug, "/service-page/" + slug)
 
 
+def track_category(slug):
+    """Coarse booking label sent to analytics. Not a condition and not a service name."""
+    return {"acu": "acupuncture", "beauty": "skin", "tea": "tea"}.get(BY_SLUG.get(slug, {}).get("group"), "other")
+
+
 def instant_redirect(dest, title, link_text, lead="", tail=""):
     """Strongest forward GitHub Pages allows: zero-delay refresh to an absolute URL,
     rel=canonical on that URL (without a hash), location.replace, and a plain link.
-    dest is a site path and may include a hash."""
+    dest is a site path and may include a hash. The script keeps the current query
+    string (ad click ids). The no-JavaScript refresh cannot."""
     url = dest if dest.startswith(("http://", "https://")) else SITE + dest
     canon = url.split("#", 1)[0]
     body = f'{e(lead)}<a href="{e(url)}">{e(link_text)}</a>{e(tail)}'
@@ -256,7 +277,7 @@ def instant_redirect(dest, title, link_text, lead="", tail=""):
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{e(canon)}">
 <meta http-equiv="refresh" content="0; url={e(url)}">
-<script>location.replace({json.dumps(url)});</script>
+<script>(function(){{var u={json.dumps(url)};var h="",i=u.indexOf("#");if(i>=0){{h=u.slice(i);u=u.slice(0,i);}}if(location.search&&u.indexOf("?")<0)u+=location.search;location.replace(u+h);}})();</script>
 </head>
 <body>
 <p>{body}</p>
@@ -623,7 +644,7 @@ def teasits_head():
       if (c && c.t && (Date.now() - c.t) < boot.ttl && c.sits && c.sits.length) window.__flTea.cache = c.sits;
     }
   } catch (e) {}
-  if (/[?&](paid|cancelled)=/.test(location.search)) return;
+  if (window.flStripeReturn || /[?&]cancelled=/.test(location.search) || /[?&]paid=cs_[A-Za-z0-9_]+/.test(location.search)) return;
   // The saved copy on GitHub (refreshed every 5 minutes by Booking.gs) answers in a fraction of a second; Apps Script is the fallback.
   function live() { return fetch(boot.endpoint, { redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); }); }
   function saved() {
@@ -641,7 +662,7 @@ def teasits_head():
 
 
 def ads_click_script():
-    """Book and text clicks on the ads landing page. gtag is a no-op when GA4 is not configured."""
+    """Book and text clicks on the ads landing page. The text link is recorded as sms, without the phone number."""
     return """<script>
 (function () {
   document.addEventListener("click", function (ev) {
@@ -650,9 +671,10 @@ def ads_click_script():
     var href = a.getAttribute("href") || "";
     var name = href.indexOf("/book/") === 0 ? "book_click" : (href.indexOf("sms:") === 0 ? "sms_click" : "");
     if (!name) return;
-    var params = { link_url: href, link_text: (a.textContent || "").replace(/\\s+/g, " ").trim() };
+    var path = href.split("#")[0].split("?")[0];
+    var params = { link_url: name === "sms_click" ? "sms" : path };
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: name, link_url: params.link_url, link_text: params.link_text });
+    window.dataLayer.push({ event: name, link_url: params.link_url });
     if (typeof window.gtag === "function") window.gtag("event", name, params);
   });
 })();
@@ -661,18 +683,46 @@ def ads_click_script():
 
 
 def ga_tag():
-    """Google Analytics 4. The Stripe return codes (?paid=, ?cancelled=) are left out of the page address it records."""
-    if not GA_ID:
+    """Analytics and ad tags. Click ids are stored first. Page addresses sent to Google omit payment
+    return codes and any email, phone, or name in the query string. Ads and Microsoft tags are left
+    out while their ids are TODO. Ad personalization is off when the Ads tag is present."""
+    if not GA_ID and not ADS_ON and not UET_ON and not TRACK_JS:
         return ""
-    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={e(GA_ID)}"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){{dataLayer.push(arguments);}}
-gtag('js', new Date());
-var gaUrl = new URL(location.href); gaUrl.searchParams.delete('paid'); gaUrl.searchParams.delete('cancelled');
-gtag('config', '{e(GA_ID)}', {{ page_location: gaUrl.href }});
+    loader = ""
+    src_id = GA_ID or (ADS_ID if ADS_ON else "")
+    if src_id:
+        loader = f'<script async src="https://www.googletagmanager.com/gtag/js?id={e(src_id)}"></script>\n'
+    prelude = []
+    if ADS_ON:
+        prelude.append("window.FL_ADS=" + json.dumps({"id": ADS_ID, "label": ADS_LABEL}) + ";")
+    if UET_ON:
+        prelude.append("window.FL_UET=true;")
+    config_lines = []
+    if GA_ID or ADS_ON:
+        config_lines = [
+            "window.dataLayer = window.dataLayer || [];",
+            "function gtag(){dataLayer.push(arguments);}",
+            "gtag('js', new Date());",
+            "var flCfg = { page_location: window.flPageLocation };",
+            "if (window.flPageReferrer) flCfg.page_referrer = window.flPageReferrer;",
+        ]
+        if GA_ID:
+            config_lines.append(f"gtag('config', {json.dumps(GA_ID)}, flCfg);")
+        if ADS_ON:
+            config_lines.append("var flAds = { page_location: window.flPageLocation, allow_ad_personalization_signals: false };")
+            config_lines.append("if (window.flPageReferrer) flAds.page_referrer = window.flPageReferrer;")
+            config_lines.append(f"gtag('config', {json.dumps(ADS_ID)}, flAds);")
+    uet = ""
+    if UET_ON:
+        uet = """<script>
+(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:__ID__,enableAutoSpaTracking:false};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");
 </script>
-"""
+""".replace("__ID__", json.dumps(UET_ID))
+    body = "\n".join(prelude + [TRACK_JS.strip()] + config_lines)
+    return f"""{loader}<script>
+{body}
+</script>
+{uet}"""
 
 
 def page(path, title, meta, main, ld=None, current=None, noindex=False, og_type="website", og_image=None, focus=False, canonical=None, book_slug=None, footer_map=True, head_extra="", chrome=None, head_first=""):
@@ -1296,7 +1346,7 @@ def tea():
 def tea_sits():
     if TEASITS:
         body = f"""<p>Pick a date below to save your seat.</p>
-<div id="teasits" data-endpoint="{e(TEASITS)}">
+<div id="teasits" data-endpoint="{e(TEASITS)}" data-category="tea">
   <p class="ts-status" role="status" aria-live="polite" hidden></p>
   <div class="sch-cal ts-cal" aria-busy="true"><div class="sch-grid" aria-hidden="true">{"".join(f'<span class="sch-dow">{d}</span>' for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))}{"".join('<span class="sch-day sk"></span>' for _ in range(35))}</div></div>
   <ul class="ts-list"><li class="fine" style="padding:1rem 0">Loading dates&hellip;</li></ul>
@@ -1409,7 +1459,7 @@ def confirm_pages():
 <p class="lede">{e(s["tagline"])}</p>
 <p><strong>{e(mins)} &middot; ${s["price"]}</strong> &middot; {e(where)}</p>
 {series}
-<div id="sched" class="sch" data-endpoint="{e(BOOKAPI)}" data-service="{e(s["slug"])}"{gl}>
+<div id="sched" class="sch" data-endpoint="{e(BOOKAPI)}" data-service="{e(s["slug"])}" data-price="{s["price"]}" data-category="{track_category(s["slug"])}"{gl}>
   <p class="sch-status notice" role="status" aria-live="polite" hidden></p>
   <div class="sch-cal" aria-busy="true"><p class="sch-finding" role="status">Finding open times…</p><div class="sch-grid" aria-hidden="true">{"".join(f'<span class="sch-dow">{d}</span>' for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))}{"".join('<span class="sch-day sk"></span>' for _ in range(35))}</div></div>
   <div class="sch-times"></div>
@@ -2609,7 +2659,7 @@ def trailing_slash_script():
 
 def privacy():
     """What the site actually collects. Unknowns stay plain sentences, not owner notes."""
-    updated = "November 30, 2026"
+    updated = "December 12, 2026"
     news = "Signups are stored in a Google Sheet: the time, your email address, and which page the form was on."
     if not SIGNUP:
         news += " Until the list is turned on, the form says so and does not save the address."
@@ -2639,7 +2689,11 @@ def privacy():
 <p>A question the page does not already recognize can be sent to a Google Apps Script the clinic runs, which may use a language model to draft a short reply from the clinic's public page summary. Greetings, and questions that look like health questions, are answered in the browser and are not sent. The script is written not to save the question in a spreadsheet.</p>
 
 <h2>Analytics</h2>
-<p>Public pages load Google Analytics, measurement ID {e(GA_ID) if GA_ID else "not set"}. The microneedling offer page also sends a click through that tag when someone uses a book link or a text link. These tags may set cookies for analytics and ad measurement.</p>
+<p>Public pages load Google Analytics, measurement ID {e(GA_ID) if GA_ID else "not set"}. The address sent to Google leaves out payment return codes and any email, phone, or name that was in the page address.</p>
+<p>When an appointment or a paid tea sit is confirmed, the page sends one booking_complete event. It includes a general label (acupuncture, skin, tea, or other), the price in US dollars when the booking shows one, and an ad code if the address had one. It does not include your name, email, phone, or anything you typed into a form.</p>
+<p>If you arrive from an ad, the page saves the click codes in the address (a paid label, utm labels, gclid, and msclkid) in this browser and in a first-party cookie for up to 90 days, so the confirmation page still has them after you pay. That cookie does not include your name, email, or phone.</p>
+<p>{"Google Ads and Microsoft Advertising tags also load on public pages. A confirmed booking is sent to them with the price and currency. The Google Ads tag is set so ad personalization is off. Enhanced conversions are not used." if ADS_ON or UET_ON else "Google Ads and Microsoft Advertising tags are not loaded. When their account ids are added, a confirmed booking can be sent to them with the price and currency, the Google Ads tag is set so ad personalization is off, and enhanced conversions are not used."}</p>
+<p>The microneedling offer page also sends a click through Google Analytics when someone uses a book link or a text link. These tags may set their own cookies.</p>
 <p>Pages also load typefaces from Google Fonts. Many pages embed a Google Map of the clinic. The map, and the links to Google Maps and Apple Maps, are handled by those services.</p>
 
 <h2>Health details</h2>
@@ -2884,14 +2938,17 @@ def check_legacy_redirects():
         for need in (
             f'rel="canonical" href="{canon}"',
             f'http-equiv="refresh" content="0; url={abs_dest}"',
-            f"location.replace({json.dumps(abs_dest)})",
             f'href="{abs_dest}"',
         ):
             if need not in page_html:
                 problems.append(f"service-page/{slug}.html missing {need}")
+        if json.dumps(abs_dest) not in page_html or "location.search" not in page_html:
+            problems.append(f"service-page/{slug}.html does not keep the query string on the way to {abs_dest}")
         book = OUT[f"booking-calendar/{slug}.html"]
         if f'url={abs_dest}' not in book or f'href="{abs_dest}"' not in book or f'rel="canonical" href="{canon}"' not in book:
             problems.append(f"booking-calendar/{slug}.html does not forward to {abs_dest}")
+        if "location.search" not in book:
+            problems.append(f"booking-calendar/{slug}.html drops the query string")
     sm = OUT["sitemap.xml"]
     for slug in LEGACY_REDIRECTS:
         if f"/service-page/{slug}" in sm:
@@ -2988,9 +3045,30 @@ def check_public_urls():
         sys.exit("Public URL check failed:\n" + "\n".join(problems))
 
 
+def check_tracking():
+    booking_js = (ROOT / "assets" / "booking.js").read_text(encoding="utf-8")
+    teasits_js = (ROOT / "assets" / "teasits.js").read_text(encoding="utf-8")
+    problems = tracking_check.check_confirmation_sources(booking_js, teasits_js, TRACK_JS)
+    for label, src in (
+        ("assets/booking.js", booking_js),
+        ("assets/teasits.js", teasits_js),
+        ("_src/track.js", TRACK_JS),
+        ("microneedling-burbank-offer.html", OUT.get("microneedling-burbank-offer.html", "")),
+    ):
+        problems += tracking_check.check_event_calls(src, label)
+    problems += tracking_check.check_built_pages(OUT, ADS_ON, UET_ON)
+    # Every public page that loads analytics should carry the click-id capture.
+    home = OUT.get("index.html", "")
+    if "flPageLocation" not in home or "flTrackBooking" not in home:
+        problems.append("home page is missing the attribution script")
+    if problems:
+        sys.exit("Tracking check failed:\n" + "\n".join(problems))
+
+
 slash_redirects()
 check_legacy_redirects()
 check_public_urls()
+check_tracking()
 
 for rel, content in OUT.items():
     p = ROOT / rel

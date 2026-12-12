@@ -149,6 +149,33 @@ function setCells_(rowIndex, values) {
   Object.keys(values).forEach(function (k) { sh.getRange(rowIndex, COL[k]).setValue(values[k]); });
 }
 
+// Click ids to put back on the Stripe return URL. `paid` on that URL is already the Checkout
+// session id, so the ad's ?paid= value is returned as psrc. Names, emails, and phones are dropped.
+function attrSuffix_(b) {
+  var src = (b && typeof b.attr === 'object' && b.attr) ? b.attr : {};
+  var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'msclkid'];
+  var parts = [];
+  function keep(v) {
+    v = String(v == null ? '' : v);
+    if (!v || v.length > 100 || v.indexOf('@') !== -1 || /^cs_[A-Za-z0-9_]+$/.test(v)) return '';
+    var digits = v.replace(/\D/g, ''), stripped = v.replace(/[\s().+\-]/g, '');
+    if (digits.length >= 7 && digits.length <= 15 && stripped === digits) return '';
+    if (!/^[A-Za-z0-9._~+\-]+$/.test(v)) return '';
+    return v;
+  }
+  for (var i = 0; i < keys.length; i++) {
+    var v = keep(src[keys[i]]);
+    if (v) parts.push(encodeURIComponent(keys[i]) + '=' + encodeURIComponent(v));
+  }
+  var psrc = keep(src.paid);
+  if (psrc) parts.push('psrc=' + encodeURIComponent(psrc));
+  return parts.length ? '&' + parts.join('&') : '';
+}
+function withAttr_(base, extra) {
+  if (!extra || (base + extra).length > 2000) return base;
+  return base + extra;
+}
+
 // ------------------------------------------------------------------ reserve
 function clean_(s, max) {
   s = String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
@@ -183,6 +210,7 @@ function reserve_(b) {
     }
 
     if (!c.stripeKey) return { error: 'setup' };
+    var extra = attrSuffix_(b);
     var session = stripe_('post', '/v1/checkout/sessions', {
       'mode': 'payment',
       'customer_email': email,
@@ -196,8 +224,8 @@ function reserve_(b) {
       'metadata[sit_id]': sit.id,
       'metadata[name]': name,
       'expires_at': String(Math.floor(Date.now() / 1000) + 31 * 60),
-      'success_url': c.site + '/tea-sits?paid={CHECKOUT_SESSION_ID}',
-      'cancel_url': c.site + '/tea-sits?cancelled=1'
+      'success_url': withAttr_(c.site + '/tea-sits?paid={CHECKOUT_SESSION_ID}', extra),
+      'cancel_url': withAttr_(c.site + '/tea-sits?cancelled=1', extra)
     });
     sh.appendRow([new Date(), sit.id, sit.label, name, email, phone, seats, 'pending', session.id, '', '', '', heard]);
     return { ok: true, url: session.url, session: session.id };
@@ -215,16 +243,20 @@ function confirm_(session) {
   try {
     found = findRow_(session);
     if (!found) return { error: 'not_found' };
+    var amount;
     if (found.row[COL.status - 1] !== 'paid') {
       var s = stripe_('get', '/v1/checkout/sessions/' + session);
       if (!paidOk_(s)) return { ok: false, status: s.status };
-      setCells_(found.index, { status: 'paid', amount: (s.amount_total || 0) / 100, paidAt: new Date() });
+      amount = (s.amount_total || 0) / 100;
+      setCells_(found.index, { status: 'paid', amount: amount, paidAt: new Date() });
+    } else {
+      amount = Number(found.row[COL.amount - 1] || 0);
     }
     sendEmails_(session);                       // inside the lock so two confirms can't both send
   } finally {
     lock.releaseLock();
   }
-  return { ok: true, sit: found.row[COL.sit - 1], seats: found.row[COL.seats - 1], name: found.row[COL.name - 1] };
+  return { ok: true, sit: found.row[COL.sit - 1], seats: found.row[COL.seats - 1], name: found.row[COL.name - 1], amount: amount };
 }
 
 /** Guest went back from Stripe without paying: end the checkout and free the seats now. */

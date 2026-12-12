@@ -5,11 +5,202 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EL9S8KWV52"></script>
 <script>
+/* Attribution and booking conversion. Loaded on public pages from the build.
+   Saves paid, utm_*, gclid, and msclkid from the landing address. Never saves a name,
+   email, phone, or a Stripe session id (those use ?paid=cs_...). The confirmed-booking
+   event is not sent from here; the booking and tea sit pages call flTrackBooking. */
+(function () {
+  var KEY = "fl-attr-v1";
+  var COOKIE = "fl_attr";
+  var MAX_AGE = 90 * 24 * 60 * 60;
+  var URL_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "msclkid"];
+  var PII_NAME = /^(email|e-mail|mail|phone|tel|mobile|name|firstname|first_name|lastname|last_name|fullname|full_name|customer_name|address|dob|birth|birthday|member|member_id|ssn|message|note|notes|comment|comments|intake|symptom|symptoms|condition|conditions)$/i;
+
+  function looksEmail(v) { return /@/.test(String(v || "")); }
+  function looksPhone(v) {
+    var digits = String(v || "").replace(/\D/g, "");
+    var stripped = String(v || "").replace(/[\s().+\-]/g, "");
+    return digits.length >= 7 && digits.length <= 15 && stripped === digits;
+  }
+  function isSession(v) { return /^cs_[A-Za-z0-9_]+$/.test(String(v || "")); }
+  function safe(v) {
+    v = String(v == null ? "" : v).trim();
+    if (!v || v.length > 100 || looksEmail(v) || looksPhone(v) || isSession(v)) return "";
+    if (!/^[A-Za-z0-9._~+\-]+$/.test(v)) return "";
+    return v;
+  }
+  function piiName(k) {
+    return PII_NAME.test(k) || /(email|phone|first_name|last_name)/i.test(k);
+  }
+  function blank() { return { paid: "", utm_source: "", utm_medium: "", utm_campaign: "", utm_term: "", utm_content: "", gclid: "", msclkid: "" }; }
+  function pick(obj) {
+    var out = blank();
+    if (!obj || typeof obj !== "object") return out;
+    out.paid = safe(obj.paid);
+    for (var i = 0; i < URL_KEYS.length; i++) out[URL_KEYS[i]] = safe(obj[URL_KEYS[i]]);
+    return out;
+  }
+  function readSession() {
+    try { return pick(JSON.parse(sessionStorage.getItem(KEY) || "null")); } catch (e) { return blank(); }
+  }
+  function readCookie() {
+    try {
+      var parts = ("; " + document.cookie).split("; " + COOKIE + "=");
+      if (parts.length < 2) return blank();
+      return pick(JSON.parse(decodeURIComponent(parts.pop().split(";").shift())));
+    } catch (e) { return blank(); }
+  }
+  function merge(a, b) {
+    var out = pick(a);
+    b = pick(b);
+    if (b.paid) out.paid = b.paid;
+    for (var i = 0; i < URL_KEYS.length; i++) if (b[URL_KEYS[i]]) out[URL_KEYS[i]] = b[URL_KEYS[i]];
+    return out;
+  }
+  function write(attr) {
+    attr = pick(attr);
+    try { sessionStorage.setItem(KEY, JSON.stringify(attr)); } catch (e) {}
+    try {
+      var sec = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = COOKIE + "=" + encodeURIComponent(JSON.stringify(attr)) + "; Path=/; Max-Age=" + MAX_AGE + "; SameSite=Lax" + sec;
+    } catch (e) {}
+    return attr;
+  }
+  function fromUrl() {
+    var q = new URLSearchParams(location.search);
+    var got = blank();
+    var adPaid = safe(q.get("paid"));
+    var psrc = safe(q.get("psrc"));
+    if (adPaid) got.paid = adPaid;
+    else if (psrc) got.paid = psrc;
+    for (var i = 0; i < URL_KEYS.length; i++) got[URL_KEYS[i]] = safe(q.get(URL_KEYS[i]));
+    return got;
+  }
+  function stripUrl(u) {
+    var drop = [];
+    u.searchParams.forEach(function (v, k) {
+      if (piiName(k) || looksEmail(v) || looksPhone(v)) drop.push(k);
+    });
+    for (var i = 0; i < drop.length; i++) u.searchParams.delete(drop[i]);
+    return u;
+  }
+
+  var rawPaid = "";
+  try { rawPaid = new URLSearchParams(location.search).get("paid") || ""; } catch (e) {}
+  window.flStripeSession = isSession(rawPaid) ? rawPaid : "";
+  try { window.flStripeCancelled = !!new URLSearchParams(location.search).get("cancelled"); } catch (e) { window.flStripeCancelled = false; }
+  window.flStripeReturn = !!(window.flStripeSession || window.flStripeCancelled);
+
+  var attr = merge(merge(readCookie(), readSession()), fromUrl());
+  write(attr);
+  window.flAttr = function () { return pick(merge(readCookie(), readSession())); };
+
+  try {
+    var cur = stripUrl(new URL(location.href));
+    if (window.flStripeSession) cur.searchParams.delete("paid");
+    if (window.flStripeCancelled) cur.searchParams.delete("cancelled");
+    var next = cur.pathname + cur.search + cur.hash;
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
+    var ga = new URL(cur.href);
+    ga.searchParams.delete("paid");
+    ga.searchParams.delete("cancelled");
+    window.flPageLocation = ga.href;
+  } catch (e) {
+    window.flPageLocation = location.href;
+  }
+  window.flPageReferrer = "";
+  if (document.referrer) {
+    try {
+      var ref = stripUrl(new URL(document.referrer));
+      ref.searchParams.delete("paid");
+      ref.searchParams.delete("cancelled");
+      window.flPageReferrer = ref.href;
+    } catch (e) {}
+  }
+
+  function bookingPath(path) {
+    return path === "/book" || path === "/book/" || path === "/book-online" || path === "/book-online/" || path === "/tea-sits" || path === "/tea-sits/" || path.indexOf("/book/") === 0;
+  }
+  function decorate(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var a = t.closest("a");
+    if (!a || !a.href) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (e) { return; }
+    if (u.origin !== location.origin || !bookingPath(u.pathname)) return;
+    var stored = window.flAttr();
+    var keys = ["paid"].concat(URL_KEYS);
+    var changed = false;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (stored[k] && !u.searchParams.has(k)) { u.searchParams.set(k, stored[k]); changed = true; }
+    }
+    if (changed) a.href = u.pathname + u.search + u.hash;
+  }
+  document.addEventListener("mousedown", decorate, true);
+  document.addEventListener("click", decorate, true);
+
+  function seen(id) {
+    var k = "fl-bc:" + id;
+    try { if (sessionStorage.getItem(k)) return true; } catch (e) {}
+    try {
+      var list = JSON.parse(localStorage.getItem("fl-bc-v1") || "[]");
+      if (list && list.indexOf(id) !== -1) return true;
+    } catch (e) {}
+    if (window.__flBc && window.__flBc[id]) return true;
+    return false;
+  }
+  function remember(id) {
+    var k = "fl-bc:" + id;
+    try { sessionStorage.setItem(k, "1"); } catch (e) {}
+    try {
+      var list = JSON.parse(localStorage.getItem("fl-bc-v1") || "[]");
+      if (!list || typeof list.push !== "function") list = [];
+      if (list.indexOf(id) === -1) list.push(id);
+      if (list.length > 40) list = list.slice(-40);
+      localStorage.setItem("fl-bc-v1", JSON.stringify(list));
+    } catch (e) {}
+    window.__flBc = window.__flBc || {};
+    window.__flBc[id] = 1;
+  }
+
+  window.flTrackBooking = function (eventName, fields) {
+    fields = fields || {};
+    var id = String(fields.id || "");
+    if (!id || id.length > 80 || looksEmail(id) || looksPhone(id) || !/^[A-Za-z0-9_-]+$/.test(id)) return;
+    if (seen(id)) return;
+    var cat = String(fields.service_category || "");
+    if (cat !== "acupuncture" && cat !== "skin" && cat !== "tea" && cat !== "other") cat = "other";
+    var src = safe((window.flAttr() || {}).paid) || "none";
+    var params = { service_category: cat, currency: "USD", paid_source: src };
+    var value = fields.value;
+    if (typeof value === "number" && isFinite(value) && value >= 0 && value < 100000) {
+      params.value = Math.round(value * 100) / 100;
+    }
+    remember(id);
+    try { if (window.console && console.info) console.info(eventName, params); } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag === "function") window.gtag("event", eventName, params);
+    else window.dataLayer.push(["event", eventName, params]);
+    if (window.FL_ADS && window.FL_ADS.id && window.FL_ADS.label && typeof window.gtag === "function") {
+      var conv = { send_to: window.FL_ADS.id + "/" + window.FL_ADS.label, currency: "USD", transaction_id: id };
+      if (typeof params.value === "number") conv.value = params.value;
+      window.gtag("event", "conversion", conv);
+    }
+    if (window.FL_UET && window.uetq && window.uetq.push) {
+      var rev = { currency: "USD" };
+      if (typeof params.value === "number") rev.revenue_value = params.value;
+      try { window.uetq.push("event", eventName, rev); } catch (e) {}
+    }
+  };
+})();
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-var gaUrl = new URL(location.href); gaUrl.searchParams.delete('paid'); gaUrl.searchParams.delete('cancelled');
-gtag('config', 'G-EL9S8KWV52', { page_location: gaUrl.href });
+var flCfg = { page_location: window.flPageLocation };
+if (window.flPageReferrer) flCfg.page_referrer = window.flPageReferrer;
+gtag('config', "G-EL9S8KWV52", flCfg);
 </script>
 <title>Privacy | Full Lotus Health</title>
 <meta name="description" content="How Full Lotus Health handles the newsletter, the insurance benefits form, booking, the chat, and analytics on this website.">
@@ -64,7 +255,7 @@ gtag('config', 'G-EL9S8KWV52', { page_location: gaUrl.href });
 <div class="hero-band tone-m"><div class="wrap page-hero"><p class="crumbs"><a href="/">Home</a> / <a href="/privacy">Privacy</a></p><div class="band short" aria-hidden="true"></div><h1>Privacy.</h1><p class="lede">A plain account of what this website collects, and what it does with it.</p></div></div>
 <section><div class="wrap">
 <p>Full Lotus Health is an acupuncture clinic at 2116 N Glenoaks Blvd, Ste 3, Burbank, CA 91504. The practitioner is Roozbeh Ghobadpour, L.Ac. Questions about this page: <a href="mailto:info@fulllotushealth.com">info@fulllotushealth.com</a> or <a href="tel:+18182539307">(818) 253-9307</a>.</p>
-<p class="fine">Last updated November 30, 2026.</p>
+<p class="fine">Last updated December 12, 2026.</p>
 
 <h2>Newsletter</h2>
 <p>The newsletter form is on the homepage and the acupuncture page. The same kind of form is in the new-patient offer box on some treatment pages. It asks for an email address only, not a name and not health details. It also includes a short label for the page the form was on, such as home, acupuncture, or offer.</p>
@@ -86,7 +277,11 @@ gtag('config', 'G-EL9S8KWV52', { page_location: gaUrl.href });
 <p>A question the page does not already recognize can be sent to a Google Apps Script the clinic runs, which may use a language model to draft a short reply from the clinic's public page summary. Greetings, and questions that look like health questions, are answered in the browser and are not sent. The script is written not to save the question in a spreadsheet.</p>
 
 <h2>Analytics</h2>
-<p>Public pages load Google Analytics, measurement ID G-EL9S8KWV52. The microneedling offer page also sends a click through that tag when someone uses a book link or a text link. These tags may set cookies for analytics and ad measurement.</p>
+<p>Public pages load Google Analytics, measurement ID G-EL9S8KWV52. The address sent to Google leaves out payment return codes and any email, phone, or name that was in the page address.</p>
+<p>When an appointment or a paid tea sit is confirmed, the page sends one booking_complete event. It includes a general label (acupuncture, skin, tea, or other), the price in US dollars when the booking shows one, and an ad code if the address had one. It does not include your name, email, phone, or anything you typed into a form.</p>
+<p>If you arrive from an ad, the page saves the click codes in the address (a paid label, utm labels, gclid, and msclkid) in this browser and in a first-party cookie for up to 90 days, so the confirmation page still has them after you pay. That cookie does not include your name, email, or phone.</p>
+<p>Google Ads and Microsoft Advertising tags are not loaded. When their account ids are added, a confirmed booking can be sent to them with the price and currency, the Google Ads tag is set so ad personalization is off, and enhanced conversions are not used.</p>
+<p>The microneedling offer page also sends a click through Google Analytics when someone uses a book link or a text link. These tags may set their own cookies.</p>
 <p>Pages also load typefaces from Google Fonts. Many pages embed a Google Map of the clinic. The map, and the links to Google Maps and Apple Maps, are handled by those services.</p>
 
 <h2>Health details</h2>

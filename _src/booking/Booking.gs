@@ -606,6 +606,17 @@ function apptBook_(b) {
     if (pkg) return apptBookWithPackage_(b, svc, pkg, { name: name, email: email, phone: phone, note: note, startMs: startMs, endMs: endMs, when: when });
 
     if (!c.stripeKey) return { error: 'setup' };
+    // attrSuffix_ / withAttr_ live in Code.gs. If that file has not been redeployed yet, book without the suffix.
+    var extra = (typeof attrSuffix_ === 'function') ? attrSuffix_(b) : '';
+    var successUrl = c.site + '/book/' + b.service + '?paid={CHECKOUT_SESSION_ID}';
+    var cancelUrl = c.site + '/book/' + b.service + '?cancelled=1';
+    if (extra && typeof withAttr_ === 'function') {
+      successUrl = withAttr_(successUrl, extra);
+      cancelUrl = withAttr_(cancelUrl, extra);
+    } else if (extra && (successUrl + extra).length <= 2000) {
+      successUrl += extra;
+      cancelUrl += extra;
+    }
     var session = stripe_('post', '/v1/checkout/sessions', {
       'mode': 'payment',
       'customer_email': email,
@@ -620,8 +631,8 @@ function apptBook_(b) {
       'metadata[start]': new Date(startMs).toISOString(),
       'metadata[name]': name,
       'expires_at': String(Math.floor(Date.now() / 1000) + 31 * 60),
-      'success_url': c.site + '/book/' + b.service + '?paid={CHECKOUT_SESSION_ID}',
-      'cancel_url': c.site + '/book/' + b.service + '?cancelled=1'
+      'success_url': successUrl,
+      'cancel_url': cancelUrl
     });
     apptSheet_(APPT_SHEET, APPT_HEADERS).appendRow([new Date(), Utilities.getUuid().slice(0, 8), String(b.service), svc.name,
       new Date(startMs), new Date(endMs), when, name, email, phone, note, 'pending', session.id, '', '', '', '']);
@@ -649,7 +660,7 @@ function apptBookWithPackage_(b, svc, pkg, x) {
   try { apptFinish_(tag); } catch (err) { console.error('package booking finish (reconcile will retry): ' + err); }
   apptCacheBump_();
   var found = apptFind_(tag), r = found ? found.row : [];
-  return { ok: true, package: true, left: use.left, total: use.total, when: x.when, service: svc.name, name: x.name,
+  return { ok: true, package: true, id: apptId, amount: 0, left: use.left, total: use.total, when: x.when, service: svc.name, name: x.name,
     intake: apptNeedIntake_(svc, r), skin: apptNeedSkin_(r), online: !!svc.online, series: !!svc.series,
     intakeUrl: apptCfg_().intake, skinUrl: apptCfg_().skinIntake };
 }
@@ -664,10 +675,14 @@ function apptConfirm_(session) {
     found = apptFind_(session);
     if (!found) return { error: 'not_found' };
     var wasPaid = found.row[AC.status - 1] === 'paid', hadEvent = !!found.row[AC.eventId - 1];
+    var amount;
     if (!wasPaid) {
       var s = stripe_('get', '/v1/checkout/sessions/' + session);
       if (!paidOk_(s)) return { ok: false, status: s.status };
-      apptSet_(found.index, { status: 'paid', amount: (s.amount_total || 0) / 100, paidAt: new Date() });
+      amount = (s.amount_total || 0) / 100;
+      apptSet_(found.index, { status: 'paid', amount: amount, paidAt: new Date() });
+    } else {
+      amount = Number(found.row[AC.amount - 1] || 0);
     }
     apptFinish_(session);                       // calendar event, then emails; inside the lock so two confirms can't both run
     found = apptFind_(session);
@@ -676,7 +691,7 @@ function apptConfirm_(session) {
     lock.releaseLock();
   }
   var r = found.row, svc = APPT_SERVICES[r[AC.svc - 1]] || {};
-  return { ok: true, when: r[AC.when - 1], service: r[AC.svcName - 1], name: r[AC.name - 1], intake: apptNeedIntake_(svc, r), skin: apptNeedSkin_(r), online: !!svc.online, series: !!svc.series,
+  return { ok: true, id: session, amount: amount, when: r[AC.when - 1], service: r[AC.svcName - 1], name: r[AC.name - 1], intake: apptNeedIntake_(svc, r), skin: apptNeedSkin_(r), online: !!svc.online, series: !!svc.series,
     intakeUrl: apptCfg_().intake, skinUrl: apptCfg_().skinIntake };
 }
 

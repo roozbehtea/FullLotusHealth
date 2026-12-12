@@ -160,10 +160,18 @@
       .then(function (r) { return r.json(); });
   }
 
-  // ---- coming back from Stripe
+  // ---- coming back from Stripe. Only a Checkout session id (cs_...) is a payment return.
+  // An ad's ?paid= value is kept for attribution and must not be sent to Apps Script as a session.
   var params = new URLSearchParams(location.search);
-  var paid = params.get("paid"), cancelled = params.get("cancelled");
-  if (paid || cancelled) history.replaceState(null, "", location.pathname);
+  var paid = window.flStripeSession || "";
+  if (!paid && /^cs_[A-Za-z0-9_]+$/.test(params.get("paid") || "")) paid = params.get("paid");
+  var cancelled = window.flStripeCancelled ? "1" : (params.get("cancelled") || "");
+  if (paid || cancelled) {
+    var clean = new URL(location.href);
+    if (paid) clean.searchParams.delete("paid");
+    if (cancelled) clean.searchParams.delete("cancelled");
+    history.replaceState(null, "", clean.pathname + clean.search + clean.hash);
+  }
   var before = Promise.resolve(false);
   if (paid) {
     say("Confirming your appointment&hellip;");
@@ -189,6 +197,25 @@
     if (skin && (r.skinUrl || SKIN)) links.push('<a href="' + esc(r.skinUrl || SKIN) + '" rel="noopener">skin treatment form</a>');
     return links.length ? " Before you come, please fill in the " + links.join(" and the ") + "." : "";
   }
+  var pkgTrackId = "";
+  function serviceCategory() {
+    var c = root.getAttribute("data-category") || "";
+    return c === "acupuncture" || c === "skin" || c === "tea" || c === "other" ? c : "other";
+  }
+  function bookingValue(r) {
+    if (r && typeof r.amount === "number" && isFinite(r.amount)) return r.amount;
+    var n = Number(root.getAttribute("data-price"));
+    return isFinite(n) ? n : undefined;
+  }
+  function bookingId(r) {
+    if (paid) return paid;
+    if (r && typeof r.id === "string" && /^[A-Za-z0-9_-]{4,80}$/.test(r.id)) return r.id;
+    if (r && r.package) {
+      if (!pkgTrackId) pkgTrackId = "pkg-" + Math.random().toString(36).slice(2, 12);
+      return pkgTrackId;
+    }
+    return "";
+  }
   function done(r) {
     cal.innerHTML = ""; times.innerHTML = ""; details.innerHTML = "";
     say("<strong>You are booked.</strong> " + esc(r.service) + ", " + esc(r.when) + ". A confirmation is on its way to your email" +
@@ -196,6 +223,11 @@
       (r.package ? " Booked with your package, so nothing was charged: " + esc(r.left) + " of " + esc(r.total) + " visits left." : "") +
       formsLine(r) +
       (r.series ? " If you would like a series of treatments, we will plan the rest together after this first session." : ""));
+    if (window.flTrackBooking) window.flTrackBooking("booking_complete", {
+      id: bookingId(r),
+      service_category: serviceCategory(),
+      value: bookingValue(r)
+    });
     root.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -287,7 +319,8 @@
       btn.disabled = true; msg.className = "gmsg"; msg.textContent = "Checking that time is still open…";
       remember({ name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim() });
       post({ action: "appt_book", service: SLUG, start: s.start, name: form.elements.name.value, email: form.elements.email.value,
-        phone: form.elements.phone.value, returning: !!(form.elements.returning && form.elements.returning.checked), website: form.elements.website.value })
+        phone: form.elements.phone.value, returning: !!(form.elements.returning && form.elements.returning.checked), website: form.elements.website.value,
+        attr: window.flAttr ? window.flAttr() : {} })
         .then(function (r) {
           if (r.ok && r.package) { done(r); return; }                                  // covered by a prepaid package: nothing to pay
           if (r.ok && r.url) { store(KEY, r.session); location.href = r.url; return; }
