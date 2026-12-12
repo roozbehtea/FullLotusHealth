@@ -22,17 +22,42 @@
     return fetch(API + qs, { redirect: "follow" }).then(function (r) { return r.json(); });
   }
 
-  // Coming back from Stripe
+  function teaValue(r) {
+    if (r && typeof r.amount === "number" && isFinite(r.amount)) return r.amount;
+    try {
+      var saved = JSON.parse(sessionStorage.getItem("fl-pay-value") || "null");
+      if (saved && saved.id === paid && typeof saved.value === "number" && isFinite(saved.value)) return saved.value;
+    } catch (e) {}
+    return undefined;
+  }
+  function trackTeaConfirmed(id, value) {
+    if (window.flTrackBooking) window.flTrackBooking("booking_complete", {
+      id: id,
+      service_category: "tea",
+      value: value
+    });
+  }
+
+  // Coming back from Stripe. Only a Checkout session id (cs_...) is a payment return.
   var params = new URLSearchParams(location.search);
-  var paid = params.get("paid"), cancelled = params.get("cancelled");
-  if (paid || cancelled) history.replaceState(null, "", location.pathname);
+  var paid = window.flStripeSession || "";
+  if (!paid && /^cs_[A-Za-z0-9_]+$/.test(params.get("paid") || "")) paid = params.get("paid");
+  var cancelled = window.flStripeCancelled ? "1" : (params.get("cancelled") || "");
+  if (paid || cancelled) {
+    var clean = new URL(location.href);
+    if (paid) clean.searchParams.delete("paid");
+    if (cancelled) clean.searchParams.delete("cancelled");
+    history.replaceState(null, "", clean.pathname + clean.search + clean.hash);
+  }
   var before = Promise.resolve();
   if (paid) {
     say("Confirming your reservation&hellip;");
     before = getJSON("?action=confirm&session=" + encodeURIComponent(paid)).then(function (r) {
       store(KEY, null);
-      if (r.ok) say("<strong>You're in.</strong> " + esc(r.seats == 1 ? "1 seat" : r.seats + " seats") + " for " + esc(r.sit) + ". A confirmation is on its way to your email.");
-      else say("Your payment is still processing. You'll get a confirmation email within a few minutes. If not, " + FALLBACK.charAt(0).toLowerCase() + FALLBACK.slice(1), true);
+      if (r.ok) {
+        say("<strong>You're in.</strong> " + esc(r.seats == 1 ? "1 seat" : r.seats + " seats") + " for " + esc(r.sit) + ". A confirmation is on its way to your email.");
+        trackTeaConfirmed(paid, teaValue(r));
+      } else say("Your payment is still processing. You'll get a confirmation email within a few minutes. If not, " + FALLBACK.charAt(0).toLowerCase() + FALLBACK.slice(1), true);
     }).catch(function () { say("We couldn't confirm just now, but if you paid, your seat is held and a confirmation email will follow shortly.", true); });
   } else if (cancelled) {
     var s = stored(KEY);
@@ -158,10 +183,14 @@
       fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow",
         body: JSON.stringify({ action: "reserve", sitId: s.id, name: form.elements.name.value, email: form.elements.email.value,
           phone: form.elements.phone.value, seats: Number(sel.value), website: form.elements.website.value,
-          heard: heard.value === "Other" ? "Other: " + form.elements.heardOther.value.trim() : heard.value }) })
+          heard: heard.value === "Other" ? "Other: " + form.elements.heardOther.value.trim() : heard.value,
+          attr: window.flAttr ? window.flAttr() : {} }) })
         .then(function (r) { return r.json(); })
         .then(function (r) {
-          if (r.ok && r.url) { store(KEY, r.session); location.href = r.url; return; }
+          if (r.ok && r.url) {
+            try { sessionStorage.setItem("fl-pay-value", JSON.stringify({ id: r.session, value: s.price * Number(sel.value) })); } catch (e) {}
+            store(KEY, r.session); location.href = r.url; return;
+          }
           if (r.ok && r.free) { f.remove(); say("<strong>You're in.</strong> A confirmation is on its way to your email."); load(true); return; }
           btn.disabled = false; msg.className = "gmsg err";
           if (r.error === "full" && r.left) {
