@@ -84,7 +84,7 @@
     {
       "slug": "acupuncture-initial-treatment",
       "name": "Acupuncture: Initial Treatment",
-      "price": 180,
+      "price": 250,
       "minutes": 60,
       "group": "acu",
       "short": "A detailed intake, a treatment plan, and your first acupuncture treatment.",
@@ -106,7 +106,7 @@
     {
       "slug": "initial-consultation-online",
       "name": "Initial Consultation (Online)",
-      "price": 180,
+      "price": 250,
       "minutes": 60,
       "group": "consult",
       "short": "A comprehensive online consultation with herbal prescriptions and nutritional guidance.",

@@ -33,13 +33,13 @@ assert(has(lift, "$250") && has(lift, "/book/full-lotus-lift"), "cosmetic acupun
 assert(blob(lift).indexOf("/book/acupuncture") < 0, "cosmetic does not book plain acupuncture");
 
 var initial = chat.reply(facts, "book an initial acupuncture visit");
-assert(has(initial, "$180") && has(initial, "/book/acupuncture-initial-treatment"), "initial acupuncture");
+assert(has(initial, "$250") && has(initial, "/book/acupuncture-initial-treatment"), "initial acupuncture");
 
 var repeat = chat.reply(facts, "repeat acupuncture price");
 assert(has(repeat, "$120") && has(repeat, "/book/acupuncture-repeat-treatment"), "repeat acupuncture");
 
 var online = chat.reply(facts, "how much is an online consultation?");
-assert(has(online, "$180") && has(online, "/book/initial-consultation-online"), "initial online consult");
+assert(has(online, "$250") && has(online, "/book/initial-consultation-online"), "initial online consult");
 assert(blob(online).indexOf("by video") >= 0, "online consult says video");
 
 var online2 = chat.reply(facts, "repeat consultation online");
@@ -131,7 +131,7 @@ assert(!/\bfree\b/i.test(stillPrice.text), "nanoneedling price does not say free
 assert(has(stillPrice, "/post/nanoneedling-burbank-what-to-expect"), "nanoneedling price may link that post");
 
 var acuPrice = chat.reply(facts, "How much is acupuncture?");
-assert(acuPrice && has(acuPrice, "$180") && has(acuPrice, "$120"), "both acupuncture fees");
+assert(acuPrice && has(acuPrice, "$250") && has(acuPrice, "$120"), "both acupuncture fees");
 assert(!/Read more:/.test(blob(acuPrice)), "generic acupuncture price attaches no post");
 assert(!/\bfree\b/i.test(acuPrice.text), "acupuncture price does not say free");
 

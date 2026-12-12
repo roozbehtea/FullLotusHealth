@@ -143,7 +143,7 @@ SERVICES = [
             ("p", "Your first session includes a detailed intake and treatment plan. Then relax and enjoy. It is best done as a series."),
          ], related=["medical-microneedling-session", "facial-nano-needling"]),
     dict(slug="acupuncture-initial-treatment", name="Acupuncture: Initial Treatment", wix_name="Acupuncture Initial Treatment",
-         price=180, minutes=60, group="acu",
+         price=250, minutes=60, group="acu",
          tagline="Your first acupuncture session.",
          title="Acupuncture in Burbank: Initial Treatment | Full Lotus Health",
          meta="Your first acupuncture visit in Burbank: a detailed intake, a treatment plan, and an acupuncture treatment with Roozbeh Ghobadpour, L.Ac.",
@@ -160,7 +160,7 @@ SERVICES = [
          body=[("p", "Acupuncture treatment following the treatment plan made after your initial intake.")],
          related=["acupuncture-initial-treatment"]),
     dict(slug="initial-consultation-online", name="Initial Consultation (Online)", wix_name="Initial Consultation (Online)",
-         price=180, minutes=60, group="consult",
+         price=250, minutes=60, group="consult",
          tagline="Harmonize your body, mind, and spirit through ancient wisdom and modern science.",
          title="Online Chinese Medicine Consultation | Full Lotus Health",
          meta="Online Chinese herbal medicine consultation with Roozbeh Ghobadpour, L.Ac.: classical diagnosis, herbal prescriptions, and nutritional guidance.",
@@ -2146,9 +2146,6 @@ MICRO_PAGE_REVIEWS = [
     ("The whole experience is calm and comfortable, and I genuinely look forward to my appointments. … It's just consistently good care from someone who clearly knows what he's doing.", "Chris"),
 ]
 # Review count is GOOGLE_REVIEW_COUNT, the same label as the rest of the site.
-# Owner confirmed 2026-11-22. Matches the site popup ("20% off your first session").
-# The dollar amounts live only in this string. The badge repeats "20% off", as the popup does.
-ADS_FIRST_VISIT_OFFER = "20% off the first session ($400, regularly $500)"
 ADS_MICRO_PATH = "/microneedling-burbank-offer"
 # Cosmetic wording for chat-facts.json and llms.txt, which the ads page chat can repeat.
 # Organic page copy is left unchanged.
@@ -2304,19 +2301,12 @@ def ads_micro_page():
 ])}
 {faq_block(faqs)}
 </div></section>"""
-    offer_block = f"""<div class="ads-offer">
-<div class="g-offer-badge" aria-hidden="true"><span>20%</span>off</div>
-<p class="eyebrow">New patients</p>
-<h3>{e(ADS_FIRST_VISIT_OFFER)}</h3>
-<p>For a first-time visitor. The visit is still 90 minutes, with custom plant-based Chinese herbal skincare serums and red light therapy included.</p>
-<div class="g-offer-cta">{book_btn("Book Your First Session", slug=mn)}</div>
-</div>"""
+    # 20% first-session offer removed 2026-12-12 (owner: full price for new patients).
     fees = f"""<section id="pricing"><div class="wrap">{g_head("Fees", "Pricing", "Serums and red light therapy are included in the price.")}
 <div class="cf-opts two">
 <div class="cf-opt"><p class="cf-name">Single session</p><p class="cf-price">${price}</p><p class="cf-sub">90 minutes. Includes custom plant-based Chinese herbal skincare serums and red light therapy.</p><p>{book_btn("Book Your First Session", slug=mn)}</p></div>
 <div class="cf-opt"><p class="cf-name">{e(SERIES)} series</p><p class="cf-price">${series:,}</p><p class="cf-sub">{e(series_offer(mn))}. A first single session counts toward the series.</p><p><a class="btn ghost" href="sms:{PHONE_TEL}">Text to ask about the series</a></p></div>
 </div>
-{offer_block}
 </div></section>"""
     closing = f"""<section class="cta"><div class="wrap">
 <h2>Ready when you are</h2>
@@ -2333,8 +2323,6 @@ def ads_micro_page():
     ) if _re.search(p, plain, _re.I)]
     if banned:
         sys.exit("ads landing page failed the wording check: " + ", ".join(banned))
-    if main.count(ADS_FIRST_VISIT_OFFER) != 1:
-        sys.exit("the first-visit offer must appear exactly once, from ADS_FIRST_VISIT_OFFER")
     svc = dict(mi)
     desc = "A 90-minute microneedling visit in Burbank with plant-based Chinese herbal skincare serums and red light therapy, from a licensed acupuncturist."
     ld_service = service_ld(svc, url=SITE + ADS_MICRO_PATH, desc=desc, priced=True)
@@ -2414,8 +2402,8 @@ def nano_page(where):
   ("Where is the clinic?", where + " " + PARKING),
 ]
     faq = f'<section class="wash-l"><div class="wrap g-faq">{faq_block(faqs)}</div></section>'
-    offer = g_offer("nanoneedling session", "Nourishing serums, a natural glow and red light therapy, with no downtime, at a welcome price for your first visit.")
-    return (hero_html + how + help_ + g_series_promo("wash-l", "facial-nano-needling") + why + table + compare + session + say + faq + offer,
+    # First-visit 20% pop-up removed 2026-12-12 (owner: no unasked discounts).
+    return (hero_html + how + help_ + g_series_promo("wash-l", "facial-nano-needling") + why + table + compare + session + say + faq,
             g_related(na, [("/microneedling-burbank", "Microneedling in Burbank"), ("/cosmetic-acupuncture-burbank", "Cosmetic acupuncture in Burbank")]),
             [faq_ld(faqs)])
 
