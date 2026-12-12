@@ -2243,12 +2243,12 @@ def micro_page(where):
         ("Where is the clinic?", where),
     ]
     faq = f'<section class="sand"><div class="wrap g-faq">{faq_block(faqs)}</div></section>'
-    offer = g_offer("microneedling session", "Deep rejuvenation, Full Lotus Skin serums and red light therapy, at a welcome price for your first visit.", book_slug=mn)
+    # First-visit 20% pop-up removed 2026-12-12 (owner: new patients pay full price; no unasked discounts).
     related = f"""<section><div class="wrap g-related"><div><h2 class="h3">Questions?</h2>
 <p><a href="sms:{PHONE_TEL}">Text {PHONE_DISPLAY}</a> or <a href="mailto:{EMAIL}">email</a>. Please don't send health details by text or email.</p></div>
 <div><h2 class="h3">Also see</h2><ul class="checks"><li><a href="/nanoneedling-burbank">Nanoneedling in Burbank</a></li><li><a href="/cosmetic-acupuncture-burbank">Cosmetic acupuncture in Burbank</a></li><li><a href="/treatments">All natural beauty treatments</a></li></ul></div></div></section>"""
     closing = cta("Ready for your first session?", f"Choose a time online, ${price} for 90 minutes, or text a question first.", "Book microneedling", slug=mn)
-    return (hero_html + what + tcm + say + included + suits + expect + fees + table + why + compare + faq + offer, related, [faq_ld(faqs)], closing)
+    return (hero_html + what + tcm + say + included + suits + expect + fees + table + why + compare + faq, related, [faq_ld(faqs)], closing)
 
 
 def ads_micro_page():
