@@ -194,8 +194,8 @@ assert((patients.match(/<iframe/g) || []).length === 1, "new patients map");
 assert(patients.indexOf('href="/insurance"') >= 0, "new patients links to insurance");
 
 var insPage = html("insurance.html");
-assert(insPage.indexOf("<title>Acupuncture Insurance in Burbank | PPO Plans | Full Lotus Health</title>") >= 0, "insurance title");
-assert(insPage.indexOf("Acupuncture that takes PPO insurance in Burbank") >= 0, "insurance meta phrase");
+assert(insPage.indexOf("<title>Aetna, Cigna, Anthem, Blue Shield &amp; UHC PPO Acupuncture, Burbank</title>") >= 0, "insurance title");
+assert(insPage.indexOf("Aetna, Cigna, Anthem, Blue Shield and UHC PPO acupuncture in Burbank: check your benefits online. Pay at booking; reimbursed up to the treatment amount.") >= 0, "insurance meta phrase");
 assert(insPage.indexOf("Eligibility is not a guarantee of payment.") >= 0, "disclaimer visible");
 assert(insPage.indexOf('"@type":"FAQPage"') >= 0, "faq schema");
 assert(insPage.indexOf('aria-current="page"') >= 0 && insPage.indexOf('href="/insurance"') >= 0, "insurance is in the nav");
