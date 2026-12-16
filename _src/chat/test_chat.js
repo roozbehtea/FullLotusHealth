@@ -33,27 +33,27 @@ assert(has(lift, "$250") && has(lift, "/book/full-lotus-lift"), "cosmetic acupun
 assert(blob(lift).indexOf("/book/acupuncture") < 0, "cosmetic does not book plain acupuncture");
 
 var initial = chat.reply(facts, "book an initial acupuncture visit");
-assert(has(initial, "$180") && has(initial, "/book/acupuncture-initial-treatment"), "initial acupuncture");
+assert(has(initial, "$250") && has(initial, "/book/acupuncture-initial-treatment"), "initial acupuncture");
 
 var repeat = chat.reply(facts, "repeat acupuncture price");
 assert(has(repeat, "$120") && has(repeat, "/book/acupuncture-repeat-treatment"), "repeat acupuncture");
 
 var online = chat.reply(facts, "how much is an online consultation?");
-assert(has(online, "$180") && has(online, "/book/initial-consultation-online"), "initial online consult");
+assert(has(online, "$250") && has(online, "/book/initial-consultation-online"), "initial online consult");
 assert(blob(online).indexOf("by video") >= 0, "online consult says video");
 
 var online2 = chat.reply(facts, "repeat consultation online");
 assert(has(online2, "/book/repeat-consultation-online"), "repeat online consult");
 
 var gong = chat.reply(facts, "book a gong fu ceremony");
-assert(has(gong, "$55") && has(gong, "sms:+18182539307"), "gong fu is text");
+assert(has(gong, "$250") && has(gong, "buy.stripe.com"), "gong fu is the private ceremony, paid online");
 assert(blob(gong).indexOf("/book/gong") < 0, "gong fu is not an online book slug");
 
 var bowl = chat.reply(facts, "bowl tea price");
-assert(has(bowl, "$35") && has(bowl, "sms:"), "bowl tea text");
+assert(has(bowl, "$250") && has(bowl, "buy.stripe.com"), "bowl tea is the private ceremony");
 
 var priv = chat.reply(facts, "private gong fu ceremony");
-assert(has(priv, "$250") && has(priv, "sms:"), "private tea text");
+assert(has(priv, "$250") && has(priv, "buy.stripe.com"), "private tea pay link");
 assert(!has(priv, "/book/"), "private tea has no /book/ link");
 
 var sits = chat.reply(facts, "when is the weekly tea sit?");
@@ -131,7 +131,7 @@ assert(!/\bfree\b/i.test(stillPrice.text), "nanoneedling price does not say free
 assert(has(stillPrice, "/post/nanoneedling-burbank-what-to-expect"), "nanoneedling price may link that post");
 
 var acuPrice = chat.reply(facts, "How much is acupuncture?");
-assert(acuPrice && has(acuPrice, "$180") && has(acuPrice, "$120"), "both acupuncture fees");
+assert(acuPrice && has(acuPrice, "$250") && has(acuPrice, "$120"), "both acupuncture fees");
 assert(!/Read more:/.test(blob(acuPrice)), "generic acupuncture price attaches no post");
 assert(!/\bfree\b/i.test(acuPrice.text), "acupuncture price does not say free");
 
@@ -164,7 +164,7 @@ facts.services.forEach(function (s) {
     var file = path.join(root, "book", s.slug + ".html");
     assert(fs.existsSync(file), "booking page exists for " + s.slug);
   } else if (s.group === "tea") {
-    assert(s.book === "sms:+18182539307", "tea books by text: " + s.slug);
+    assert(s.book.indexOf("https://buy.stripe.com/") === 0, "private tea is paid online: " + s.slug);
   }
 });
 assert(fs.existsSync(path.join(root, "tea-sits.html")), "tea sits page exists");
@@ -194,8 +194,8 @@ assert((patients.match(/<iframe/g) || []).length === 1, "new patients map");
 assert(patients.indexOf('href="/insurance"') >= 0, "new patients links to insurance");
 
 var insPage = html("insurance.html");
-assert(insPage.indexOf("<title>Acupuncture Insurance in Burbank | PPO Plans | Full Lotus Health</title>") >= 0, "insurance title");
-assert(insPage.indexOf("Acupuncture that takes PPO insurance in Burbank") >= 0, "insurance meta phrase");
+assert(insPage.indexOf("<title>Aetna, Cigna, Anthem, Blue Shield &amp; UHC PPO Acupuncture, Burbank</title>") >= 0, "insurance title");
+assert(insPage.indexOf("Aetna, Cigna, Anthem, Blue Shield and UHC PPO acupuncture in Burbank: check your benefits online. Pay at booking; reimbursed up to the treatment amount.") >= 0, "insurance meta phrase");
 assert(insPage.indexOf("Eligibility is not a guarantee of payment.") >= 0, "disclaimer visible");
 assert(insPage.indexOf('"@type":"FAQPage"') >= 0, "faq schema");
 assert(insPage.indexOf('aria-current="page"') >= 0 && insPage.indexOf('href="/insurance"') >= 0, "insurance is in the nav");

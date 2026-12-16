@@ -36,12 +36,12 @@
 
 // Keep this block in step with SERVICES in _src/build.py (build.py checks it and warns when they differ).
 var APPT_SERVICES = /*json*/ {
-  "acupuncture-initial-treatment": {"name": "Acupuncture: Initial Treatment", "minutes": 60, "price": 180, "intake": true, "series": false, "online": false},
+  "acupuncture-initial-treatment": {"name": "Acupuncture: Initial Treatment", "minutes": 60, "price": 250, "intake": true, "series": false, "online": false},
   "acupuncture-repeat-treatment": {"name": "Acupuncture: Repeat Treatment", "minutes": 45, "price": 120, "intake": false, "series": false, "online": false},
   "full-lotus-lift": {"name": "Cosmetic Acupuncture", "minutes": 60, "price": 250, "intake": true, "series": true, "online": false},
   "medical-microneedling-session": {"name": "Microneedling", "minutes": 90, "price": 500, "intake": true, "series": true, "online": false},
   "facial-nano-needling": {"name": "Nanoneedling", "minutes": 60, "price": 350, "intake": true, "series": true, "online": false},
-  "initial-consultation-online": {"name": "Initial Consultation (Online)", "minutes": 60, "price": 180, "intake": true, "series": false, "online": true},
+  "initial-consultation-online": {"name": "Initial Consultation (Online)", "minutes": 60, "price": 250, "intake": true, "series": false, "online": true},
   "repeat-consultation-online": {"name": "Repeat Consultation (Online)", "minutes": 45, "price": 180, "intake": false, "series": false, "online": true}
 } /*end*/;
 

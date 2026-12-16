@@ -2,7 +2,7 @@
 
 Static HTML/CSS site for https://www.fulllotushealth.com, hosted on GitHub Pages.
 
-- No forms and no patient data. Contact is phone, text and email links only.
+- The insurance benefits form, newsletter signup, booking, tea sits, and chat are described on `/privacy`.
 - Booking buttons go to the Google Calendar booking page. The New patients page links to the Google Form intake.
 - Page addresses match the old Wix site (`/treatments`, `/acupuncture`, `/consult-heal`, `/tea-ceremonies`, `/book-online`, `/blog`, `/service-page/<slug>`).
 
@@ -16,7 +16,7 @@ Static HTML/CSS site for https://www.fulllotushealth.com, hosted on GitHub Pages
 Copy lives in `_src/build.py`; styling in `assets/style.css` (colours, type and spacing follow the Full Lotus Health design system).
 
 A chat bubble on every page answers from the same prices and clinic facts as the build (`assets/chat-facts.json`). It needs no API key. Typed questions it does not recognize can optionally go through `_src/chat` (see that folder's README). The clinic map is on the homepage Visit section, the new-patients page, and the footer of other pages. Parking and hours live next to the address constants at the top of `_src/build.py`.
-Logos in `assets/`: `logo-horizontal.svg` (header), `logo-badge.svg` (home hero), `logo-ring.svg` (spare), `logo-seal.svg` / `logo-seal.png` (footer, social image, structured data), `favicon-64.png`, `apple-touch-icon.png`.
+Logos in `assets/`: `logo-horizontal.svg` (header), `logo-badge.svg` (home hero), `logo-ring.svg` (spare), `logo-seal.svg` / `logo-seal.png` (footer, social image, structured data), `favicon-64.png`, `apple-touch-icon.png`. `favicon.ico` at the site root answers the browser's request for `/favicon.ico`.
 The SVGs are auto-traced from the design-system files. Have a designer redraw them before any trademark filing.
 
 ## Clinic tools (unlisted)

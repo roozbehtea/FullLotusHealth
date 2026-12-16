@@ -6,3 +6,4 @@ Allow: /
 # It is not disallowed: crawlers need to fetch the page to see the noindex tag.
 
 Sitemap: https://www.fulllotushealth.com/sitemap.xml
+Sitemap: https://www.fulllotushealth.com/booking-services-sitemap.xml
