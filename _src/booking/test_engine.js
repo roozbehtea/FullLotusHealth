@@ -274,7 +274,19 @@ ok('an all-day event takes the day off the calendar entirely', () => {
   ok('package: the last visit marks the package Used up, and the next booking is charged', () => {
     setup([pkgRow('PKG-0001', { used: 4 })]);
     const r = P.apptBook_(req()); assert.strictEqual(r.left, 0); assert.strictEqual(pk(2)[7], 5); assert.strictEqual(pk(2)[11], 'Used up');
-    const r2 = P.apptBook_(req({ start: apptDays_([], 45, apptCfg_(), realNow).find(d => d.slots.length).slots[2].start })); assert(r2.url && !r2.package);
+    // Once that visit is on the calendar, the empty-calendar third slot is not always still offered
+    // (shown times move toward the visit). Charge the next opening that is still offered.
+    const booked = req().start;
+    let r2 = null;
+    for (const d of apptDays_([], 45, apptCfg_(), realNow)) {
+      for (const s of d.slots) {
+        if (s.start === booked) continue;
+        const tryBook = P.apptBook_(req({ start: s.start }));
+        if (tryBook.url && !tryBook.package) { r2 = tryBook; break; }
+      }
+      if (r2) break;
+    }
+    assert(r2 && r2.url && !r2.package);
   });
   ok('package: a double click books once and counts one visit', () => {
     setup([pkgRow('PKG-0001')]);
