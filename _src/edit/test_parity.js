@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const SE = require(path.join(ROOT, "assets", "site-edits.js"));
 const he = s => s;   // node has no DOM; the built pages only use the entities site-edits.js knows
 
-const index = JSON.parse(/var SITE = (.*?);\n/.exec(fs.readFileSync(path.join(ROOT, "edit.html"), "utf8"))[1]);
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "edit-pages.json"), "utf8"));
 let seed = 7;
 const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
 const TEXT = ["h1", "h2", "h3", "p", "li", "summary", "dd", "a", "figcaption", "td"];
@@ -61,7 +61,7 @@ function runJs(edit) {
   return { failed: failed.length, pages };
 }
 
-const py = cp.spawnSync("python3", ["-I", "-c", `
+const py = cp.spawnSync("python3", ["-I", "-B", "-c", `
 import json, sys, pathlib
 sys.path.insert(0, ${JSON.stringify(path.join(ROOT, "_src"))})
 import site_edits

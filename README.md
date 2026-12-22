@@ -19,15 +19,17 @@ A chat bubble on every page answers from the same prices and clinic facts as the
 Logos in `assets/`: `logo-horizontal.svg` (header), `logo-badge.svg` (home hero), `logo-ring.svg` (spare), `logo-seal.svg` / `logo-seal.png` (footer, social image, structured data), `favicon-64.png`, `apple-touch-icon.png`. `favicon.ico` at the site root answers the browser's request for `/favicon.ico`.
 The SVGs are auto-traced from the design-system files. Have a designer redraw them before any trademark filing.
 
-## Page editor (/edit, private)
+## Page editor (edit.fulllotushealth.com, private)
 
-`/edit` lets the owner change words and photos on the live pages by hand. It loads each page from GitHub, so what he edits is the real page, and Publish commits straight to `main` (live about a minute later).
+The owner's editor for changing words and photos on the live pages by hand. It loads each page from GitHub, so he edits the real page, and Publish commits straight to `main` here (live about a minute later). `/edit` on this site forwards to it.
 
-- Sign-in is a GitHub fine-grained key for this repository only (Contents: read and write), pasted once and kept in that browser. Without it the page shows only the sign-in box and can't save. `/edit` is `noindex`, disallowed in `robots.txt`, and not linked anywhere.
+- The editor page is `_src/edit/edit.html`. It is served from the separate repo `roozbehtea/fulllotushealth-edit` (GitHub Pages, custom domain edit.fulllotushealth.com), so the sign-in key never sits on the public site's origin. After changing `edit.html`, copy it to that repo as `index.html`.
+- Sign-in is a GitHub fine-grained key for this repository only (Contents: read and write), pasted once and kept in that browser. Without it the editor shows only the sign-in box and can't save. The editor site is `noindex` and disallowed in its own `robots.txt`; `/edit` here is disallowed too.
+- It reads the list of pages from `assets/edit-pages.json` (written by the build) and the edit rules from `assets/site-edits.js` on the live site.
 - Each publish appends the changes to `_src/site-edits.json`, patches the built HTML, and adds any new photos to `assets/photos/` as `hand-*.jpg` plus WebP sizes.
 - `build.py` reapplies `_src/site-edits.json` over the pages just before writing them (`_src/site_edits.py`), so later rebuilds keep his edits. **Always rebuild from an up-to-date `main`**: a branch built from an older `main` and pushed over it would drop edits he published in between. If the source text an edit points at changes, the build prints a warning and skips that edit.
 - To make a hand edit part of the source, change `build.py` (or the post's `.md`), then remove that entry from `_src/site-edits.json`.
-- The editor page is `_src/edit/edit.html`; the edit rules are `assets/site-edits.js` (used when publishing) and `_src/site_edits.py` (used by the build). Keep them in step and run `node _src/edit/test_parity.js` after a build.
+- The edit rules are `assets/site-edits.js` (used when publishing) and `_src/site_edits.py` (used by the build). Keep them in step and run `node _src/edit/test_parity.js` after a build.
 
 ## Clinic tools (unlisted)
 

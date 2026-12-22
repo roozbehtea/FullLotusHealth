@@ -23,6 +23,7 @@ LAUNCH = "--launch" in sys.argv
 TODAY = datetime.date.today().isoformat()
 
 SITE = "https://www.fulllotushealth.com"
+EDITOR_URL = "https://edit.fulllotushealth.com/"   # the owner's private page editor (_src/edit/, served from the roozbehtea/fulllotushealth-edit repo)
 NAME = "Full Lotus Health"
 PHONE_DISPLAY = "(818) 253-9307"
 PHONE_TEL = "+18182539307"
@@ -3310,12 +3311,13 @@ check_legacy_redirects()
 check_public_urls()
 validate_structured_data()
 
-# Hand edits made on /edit (the private page editor), then the editor itself with the list of pages.
+# Hand edits made in the private page editor (edit.fulllotushealth.com, source in _src/edit/), then the
+# list of pages it offers. /edit forwards there.
 import site_edits
 site_edits.apply_to_out(OUT, ROOT / "_src" / "site-edits.json")
-OUT["edit.html"] = (ROOT / "_src" / "edit" / "edit.html").read_text(encoding="utf-8").replace(
-    '/*PAGES*/{"pages":[],"chrome":[]}', json.dumps(site_edits.page_index(OUT), ensure_ascii=False).replace("</", "<\\/"))
-OUT["edit/index.html"] = instant_redirect("/edit", f"Edit | {NAME}", "Continue")
+OUT["assets/edit-pages.json"] = json.dumps(site_edits.page_index(OUT), ensure_ascii=False, indent=1) + "\n"
+OUT["edit.html"] = instant_redirect(EDITOR_URL, f"Edit | {NAME}", "Open the editor")
+OUT["edit/index.html"] = instant_redirect(EDITOR_URL, f"Edit | {NAME}", "Open the editor")
 
 for rel, content in OUT.items():
     p = ROOT / rel

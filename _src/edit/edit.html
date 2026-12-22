@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://maps.google.com https://www.google.com; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.fulllotushealth.com; style-src 'self' 'unsafe-inline' https://www.fulllotushealth.com https://fonts.googleapis.com; font-src 'self' https://www.fulllotushealth.com https://fonts.gstatic.com; img-src 'self' blob: data: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://maps.google.com https://www.google.com; base-uri 'self' https://www.fulllotushealth.com; form-action 'none'">
 <title>Edit the site | Full Lotus Health</title>
-<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="https://www.fulllotushealth.com/assets/favicon-64.png" type="image/png" sizes="64x64">
 <style>
 :root { --paper:#f4ecdf; --sand:#eae0d2; --line:#dccfbc; --ink:#1e1b18; --muted:#5a534b; --red:#8b3a3a; --red-deep:#732f2f; --lapis:#2e4a7a; --ok:#2f5d4e; --warn:#8a5a12;
   --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif; }
@@ -158,11 +158,12 @@ button:disabled { opacity: .5; cursor: default; }
 <div class="scrim" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" id="modal-box"></div></div>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
 
-<script src="/assets/site-edits.js"></script>
+<script src="https://www.fulllotushealth.com/assets/site-edits.js"></script>
 <script>
 (function () {
   "use strict";
-  var SITE = /*PAGES*/{"pages":[],"chrome":[]};
+  var SITE = { pages: [], chrome: [] };   // filled from assets/edit-pages.json in the site repo after sign-in
+  var ORIGIN = window.EDIT_SITE || "https://www.fulllotushealth.com";
   var OWNER = "roozbehtea", REPO = "fulllotushealth", BRANCH = "main";
   var API = window.EDIT_API || "https://api.github.com";
   var KEY_STORE = "flh-edit-key", PENDING_STORE = "flh-edit-pending";
@@ -297,7 +298,7 @@ button:disabled { opacity: .5; cursor: default; }
       .replace(/<link rel="preload"[^>]*>/gi, "");
     var style = "<style>[contenteditable]{outline:none;caret-color:#8b3a3a}" +
       ".sticky-cta,.flh-chat{display:none!important}a,summary,button,label{cursor:text}</style>";
-    return out.replace(/<head>/i, '<head><base href="' + location.origin + path.replace(/[^/]*$/, "") + '">' + style);
+    return out.replace(/<head>/i, '<head><base href="' + ORIGIN + path.replace(/[^/]*$/, "") + '">' + style);
   }
 
   function loadPage(path) {
@@ -709,7 +710,7 @@ button:disabled { opacity: .5; cursor: default; }
       failed.forEach(function (e) { stuck[e.id] = true; });
       savePending(); closePanels();
       var where = current ? current.path : "/";
-      show("Published " + placed.length + " change" + (placed.length === 1 ? "" : "s") + ". The live site shows " + (placed.length === 1 ? "it" : "them") + " in about a minute: <a href='" + where + "' target='_blank' rel='noopener'>open the page</a>." +
+      show("Published " + placed.length + " change" + (placed.length === 1 ? "" : "s") + ". The live site shows " + (placed.length === 1 ? "it" : "them") + " in about a minute: <a href='" + ORIGIN + where + "' target='_blank' rel='noopener'>open the page</a>." +
         (failed.length ? " " + failed.length + " change" + (failed.length === 1 ? "" : "s") + " no longer fit and stayed in Changes." : ""), false, 15000);
       if (current) loadPage(current.path);
     }).catch(function (err) {
@@ -730,6 +731,13 @@ button:disabled { opacity: .5; cursor: default; }
   /* ---------- start ---------- */
   function startApp() {
     $("signin").hidden = true; $("app").hidden = false;
+    $("loading").hidden = false; $("loading").textContent = "Loading your pages…";
+    return headSha().then(function (sha) { return gh.rawText("assets/edit-pages.json", sha); }).then(function (t) {
+      SITE = JSON.parse(t || "{}"); if (!SITE.pages || !SITE.pages.length) throw new Error("no pages");
+      fillPages();
+    }).catch(function () { $("loading").textContent = "Couldn't load the list of pages from GitHub. Try again in a minute."; });
+  }
+  function fillPages() {
     var sel = $("page"); sel.innerHTML = "";
     var groups = { main: [], post: [], book: [], other: [] };
     SITE.pages.forEach(function (p) {

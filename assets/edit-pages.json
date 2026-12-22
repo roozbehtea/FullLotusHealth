@@ -1,0 +1,204 @@
+{
+ "pages": [
+  {
+   "path": "/",
+   "rel": "index.html",
+   "title": "Acupuncture, Microneedling & Tea in Burbank | Full Lotus Health"
+  },
+  {
+   "path": "/treatments",
+   "rel": "treatments.html",
+   "title": "Cosmetic Acupuncture and Microneedling in Burbank, CA"
+  },
+  {
+   "path": "/acupuncture",
+   "rel": "acupuncture.html",
+   "title": "Acupuncture & Herbal Medicine in Burbank | Full Lotus Health"
+  },
+  {
+   "path": "/tea-sits",
+   "rel": "tea-sits.html",
+   "title": "Tea Sits and Private Tea Ceremonies in Burbank | Full Lotus Health"
+  },
+  {
+   "path": "/book-online",
+   "rel": "book-online.html",
+   "title": "Book Acupuncture, Skin & Tea in Burbank | Full Lotus Health"
+  },
+  {
+   "path": "/book/medical-microneedling-session",
+   "rel": "book/medical-microneedling-session.html",
+   "title": "Book Microneedling | Full Lotus Health"
+  },
+  {
+   "path": "/book/facial-nano-needling",
+   "rel": "book/facial-nano-needling.html",
+   "title": "Book Nanoneedling | Full Lotus Health"
+  },
+  {
+   "path": "/book/full-lotus-lift",
+   "rel": "book/full-lotus-lift.html",
+   "title": "Book Cosmetic Acupuncture | Full Lotus Health"
+  },
+  {
+   "path": "/book/acupuncture-initial-treatment",
+   "rel": "book/acupuncture-initial-treatment.html",
+   "title": "Book Acupuncture: Initial Treatment | Full Lotus Health"
+  },
+  {
+   "path": "/book/acupuncture-repeat-treatment",
+   "rel": "book/acupuncture-repeat-treatment.html",
+   "title": "Book Acupuncture: Repeat Treatment | Full Lotus Health"
+  },
+  {
+   "path": "/book/initial-consultation-online",
+   "rel": "book/initial-consultation-online.html",
+   "title": "Book Initial Consultation (Online) | Full Lotus Health"
+  },
+  {
+   "path": "/book/repeat-consultation-online",
+   "rel": "book/repeat-consultation-online.html",
+   "title": "Book Repeat Consultation (Online) | Full Lotus Health"
+  },
+  {
+   "path": "/five-element-rejuvenation",
+   "rel": "five-element-rejuvenation.html",
+   "title": "Five Element Rejuvenation™ | Full Lotus Health"
+  },
+  {
+   "path": "/ten-years",
+   "rel": "ten-years.html",
+   "title": "Ten years of Full Lotus Health | Thank you"
+  },
+  {
+   "path": "/blog",
+   "rel": "blog.html",
+   "title": "Blog: Acupuncture and Skin Care | Full Lotus Health"
+  },
+  {
+   "path": "/insurance",
+   "rel": "insurance.html",
+   "title": "Aetna, Cigna, Anthem, Blue Shield & UHC PPO Acupuncture, Burbank"
+  },
+  {
+   "path": "/new-patients",
+   "rel": "new-patients.html",
+   "title": "New Patients | Full Lotus Health, Burbank"
+  },
+  {
+   "path": "/privacy",
+   "rel": "privacy.html",
+   "title": "Privacy | Full Lotus Health"
+  },
+  {
+   "path": "/service-page/acupuncture-initial-treatment",
+   "rel": "service-page/acupuncture-initial-treatment.html",
+   "title": "Acupuncture in Burbank: Initial Treatment | Full Lotus Health"
+  },
+  {
+   "path": "/service-page/acupuncture-repeat-treatment",
+   "rel": "service-page/acupuncture-repeat-treatment.html",
+   "title": "Acupuncture in Burbank: Repeat Treatment | Full Lotus Health"
+  },
+  {
+   "path": "/service-page/initial-consultation-online",
+   "rel": "service-page/initial-consultation-online.html",
+   "title": "Online Chinese Medicine Consultation | Full Lotus Health"
+  },
+  {
+   "path": "/service-page/repeat-consultation-online",
+   "rel": "service-page/repeat-consultation-online.html",
+   "title": "Repeat Online Consultation | Full Lotus Health"
+  },
+  {
+   "path": "/microneedling-burbank",
+   "rel": "microneedling-burbank.html",
+   "title": "Microneedling in Burbank, CA from $500 | Full Lotus Health"
+  },
+  {
+   "path": "/nanoneedling-burbank",
+   "rel": "nanoneedling-burbank.html",
+   "title": "Nanoneedling in Burbank, CA from $350 | Full Lotus Health"
+  },
+  {
+   "path": "/cosmetic-acupuncture-burbank",
+   "rel": "cosmetic-acupuncture-burbank.html",
+   "title": "Cosmetic Acupuncture Burbank: Facial Lift | Full Lotus Health"
+  },
+  {
+   "path": "/microneedling-burbank-offer",
+   "rel": "microneedling-burbank-offer.html",
+   "title": "Holistic Microneedling in Burbank, CA | Full Lotus Health"
+  },
+  {
+   "path": "/skin-conditions-burbank",
+   "rel": "skin-conditions-burbank.html",
+   "title": "Chinese Medicine for Skin Conditions | Full Lotus Health"
+  },
+  {
+   "path": "/post/nanoneedling-burbank-what-to-expect",
+   "rel": "post/nanoneedling-burbank-what-to-expect.html",
+   "title": "What to expect from nanoneedling in Burbank"
+  },
+  {
+   "path": "/post/ten-years-full-lotus-health-burbank",
+   "rel": "post/ten-years-full-lotus-health-burbank.html",
+   "title": "Ten years of Full Lotus Health in Burbank"
+  },
+  {
+   "path": "/post/cosmetic-acupuncture-burbank-what-to-know",
+   "rel": "post/cosmetic-acupuncture-burbank-what-to-know.html",
+   "title": "Cosmetic acupuncture in Burbank: what it is and how it works"
+  },
+  {
+   "path": "/post/microneedling-vs-nanoneedling-burbank",
+   "rel": "post/microneedling-vs-nanoneedling-burbank.html",
+   "title": "Microneedling vs nanoneedling: which is right for you?"
+  },
+  {
+   "path": "/post/first-acupuncture-visit-burbank",
+   "rel": "post/first-acupuncture-visit-burbank.html",
+   "title": "What to expect at your first acupuncture visit in Burbank"
+  },
+  {
+   "path": "/404",
+   "rel": "404.html",
+   "title": "Page not found | Full Lotus Health"
+  }
+ ],
+ "chrome": [
+  "index.html",
+  "treatments.html",
+  "acupuncture.html",
+  "tea-sits.html",
+  "book-online.html",
+  "book/medical-microneedling-session.html",
+  "book/facial-nano-needling.html",
+  "book/full-lotus-lift.html",
+  "book/acupuncture-initial-treatment.html",
+  "book/acupuncture-repeat-treatment.html",
+  "book/initial-consultation-online.html",
+  "book/repeat-consultation-online.html",
+  "five-element-rejuvenation.html",
+  "ten-years.html",
+  "blog.html",
+  "insurance.html",
+  "new-patients.html",
+  "privacy.html",
+  "service-page/acupuncture-initial-treatment.html",
+  "service-page/acupuncture-repeat-treatment.html",
+  "service-page/initial-consultation-online.html",
+  "service-page/repeat-consultation-online.html",
+  "microneedling-burbank.html",
+  "nanoneedling-burbank.html",
+  "cosmetic-acupuncture-burbank.html",
+  "microneedling-burbank-offer.html",
+  "skin-conditions-burbank.html",
+  "post/nanoneedling-burbank-what-to-expect.html",
+  "post/ten-years-full-lotus-health-burbank.html",
+  "post/cosmetic-acupuncture-burbank-what-to-know.html",
+  "post/microneedling-vs-nanoneedling-burbank.html",
+  "post/first-acupuncture-visit-burbank.html",
+  "404.html"
+ ]
+}
