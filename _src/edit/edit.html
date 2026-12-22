@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://maps.google.com https://www.google.com; base-uri 'self'; form-action 'none'">
+<title>Edit the site | Full Lotus Health</title>
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<style>
+:root { --paper:#f4ecdf; --sand:#eae0d2; --line:#dccfbc; --ink:#1e1b18; --muted:#5a534b; --red:#8b3a3a; --red-deep:#732f2f; --lapis:#2e4a7a; --ok:#2f5d4e; --warn:#8a5a12;
+  --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 15px/1.45 var(--sans); color: var(--ink); background: var(--sand); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: .45rem .8rem; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--red); border-color: var(--red); color: var(--paper); font-weight: 600; }
+button.primary:hover { background: var(--red-deep); }
+button.quiet { background: transparent; border-color: transparent; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* sign-in */
+#signin { min-height: 100%; display: grid; place-items: center; padding: 1.5rem; background: var(--paper); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; max-width: 30rem; width: 100%; box-shadow: 0 10px 30px rgba(30,27,24,.08); }
+.card h1 { font: 500 1.6rem/1.2 Georgia, serif; margin: 0 0 .5rem; }
+.card p { margin: .4rem 0 .9rem; color: var(--muted); }
+.card label { display: block; font-weight: 600; margin: .8rem 0 .3rem; }
+.card input[type=password], .card input[type=text], .modal textarea, .modal input[type=text] { width: 100%; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.card .row { display: flex; gap: .6rem; align-items: center; margin-top: 1rem; }
+.card details { margin-top: 1.1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.card details summary { cursor: pointer; font-weight: 600; }
+.card ol { padding-left: 1.2rem; margin: .6rem 0 0; }
+.card li { margin: .3rem 0; }
+.err { color: var(--red); font-weight: 600; }
+
+/* editor */
+#app { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .55rem .8rem; background: var(--ink); color: var(--paper); }
+.bar .brand { font: 500 1.05rem Georgia, serif; margin-right: .4rem; white-space: nowrap; }
+.bar select { max-width: 22rem; min-width: 10rem; flex: 1 1 14rem; padding: .4rem .5rem; border-radius: 8px; border: 1px solid #4a443d; background: #2a2622; color: var(--paper); }
+.bar button { background: #2a2622; border-color: #4a443d; color: var(--paper); }
+.bar button:hover { border-color: var(--paper); }
+.bar button.primary { background: var(--red); border-color: var(--red); }
+.bar .grow { flex: 1; }
+.bar .count { display: inline-block; min-width: 1.4em; padding: 0 .35em; margin-left: .3em; border-radius: 9px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: .85em; text-align: center; }
+.stage { position: relative; overflow: hidden; display: flex; justify-content: center; background: #cfc4b4; }
+#frame { border: 0; width: 100%; height: 100%; background: var(--paper); transition: width .2s; }
+.stage.phone #frame { width: 390px; box-shadow: 0 0 0 1px var(--line), 0 10px 40px rgba(0,0,0,.2); }
+#hover, #sel { position: absolute; pointer-events: none; border-radius: 4px; z-index: 5; }
+#hover { outline: 2px dashed rgba(46,74,122,.7); }
+#sel { outline: 2px solid var(--lapis); }
+#tools { position: absolute; z-index: 10; display: flex; flex-wrap: wrap; gap: .3rem; padding: .35rem; background: var(--ink); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.25); max-width: calc(100% - 1rem); }
+#tools button { background: #2a2622; border-color: #4a443d; color: var(--paper); padding: .35rem .6rem; font-size: .9rem; }
+#tools button:hover { border-color: var(--paper); }
+#tools .done { background: var(--ok); border-color: var(--ok); font-weight: 600; }
+#tools .danger { color: #f0b9b9; }
+.status { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 20; max-width: min(36rem, calc(100% - 2rem)); padding: .7rem 1rem; border-radius: 10px; background: var(--ink); color: var(--paper); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+.status a { color: #e7cf9c; }
+.status.bad { background: var(--red-deep); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); z-index: 1; }
+
+/* side panel and dialogs */
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(26rem, 100%); background: #fff; border-left: 1px solid var(--line); z-index: 30; display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,.12); }
+.panel header { display: flex; align-items: center; justify-content: space-between; padding: .9rem 1rem; border-bottom: 1px solid var(--line); }
+.panel header h2 { font: 500 1.2rem Georgia, serif; margin: 0; }
+.panel .body { padding: 1rem; overflow: auto; flex: 1; }
+.panel .foot { padding: .8rem 1rem; border-top: 1px solid var(--line); display: flex; gap: .5rem; justify-content: flex-end; }
+.change { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; margin: 0 0 .6rem; }
+.change .what { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.change .txt { margin: .25rem 0 .4rem; overflow-wrap: anywhere; }
+.change .txt del { color: var(--muted); }
+.change.stuck { border-color: var(--warn); background: #fbf4e6; }
+.change .stuckmsg { color: var(--warn); font-size: .9rem; margin: 0 0 .4rem; }
+.change img { max-width: 6rem; border-radius: 6px; display: block; margin: .3rem 0; }
+.pagegroup { font-weight: 600; margin: 1rem 0 .4rem; }
+.pagegroup:first-child { margin-top: 0; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.field textarea { width: 100%; min-height: 4.5rem; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.field .hint { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+.scrim { position: fixed; inset: 0; background: rgba(30,27,24,.45); z-index: 40; display: grid; place-items: center; padding: 1rem; }
+.modal { background: #fff; border-radius: 14px; padding: 1.3rem; width: min(28rem, 100%); box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.modal h2 { font: 500 1.25rem Georgia, serif; margin: 0 0 .6rem; }
+.modal p { margin: .3rem 0 .8rem; color: var(--muted); }
+.modal img { max-width: 100%; max-height: 12rem; display: block; margin: 0 auto .8rem; border-radius: 8px; }
+.modal .row { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
+.empty { color: var(--muted); }
+@media (max-width: 640px) { .bar .brand { display: none; } .bar .hide-sm { display: none; } }
+</style>
+</head>
+<body>
+
+<section id="signin" hidden>
+  <div class="card">
+    <h1>Edit your website</h1>
+    <p>Sign in with your GitHub key to change words and photos on fulllotushealth.com. The key stays in this browser only.</p>
+    <form id="signin-form" autocomplete="off">
+      <label for="key">GitHub key</label>
+      <input id="key" type="password" spellcheck="false" autocomplete="off" placeholder="github_pat_…" required>
+      <div class="row"><button class="primary" type="submit">Sign in</button><span id="signin-msg" aria-live="polite"></span></div>
+    </form>
+    <details>
+      <summary>How to make a key (once)</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, Fine-grained token</a>, signed in as roozbehtea.</li>
+        <li>Name it "Website editor" and pick an expiration (one year is fine).</li>
+        <li>Under Repository access choose <b>Only select repositories</b> and pick <b>fulllotushealth</b>.</li>
+        <li>Under Permissions, Repository permissions, set <b>Contents</b> to <b>Read and write</b>. Leave everything else as it is.</li>
+        <li>Press Generate token, copy it, and paste it above.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <div class="bar">
+    <span class="brand">Edit the site</span>
+    <label class="hide-sm" for="page" style="position:absolute;left:-9999px">Page</label>
+    <select id="page" aria-label="Page to edit"></select>
+    <button id="btn-view" type="button" class="hide-sm" title="Switch between computer and phone width">Phone view</button>
+    <button id="btn-meta" type="button">Google title</button>
+    <span class="grow"></span>
+    <button id="btn-changes" type="button">Changes<span class="count" id="count">0</span></button>
+    <button id="btn-publish" type="button" class="primary" disabled>Publish</button>
+    <button id="btn-out" type="button" class="quiet hide-sm" title="Forget the key in this browser">Sign out</button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="loading" id="loading">Loading the page…</div>
+    <iframe id="frame" title="Page being edited"></iframe>
+    <div id="hover" hidden></div>
+    <div id="sel" hidden></div>
+    <div id="tools" hidden role="toolbar" aria-label="Edit tools"></div>
+    <div id="status" class="status" hidden role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<aside class="panel" id="panel-changes" hidden aria-label="Changes">
+  <header><h2>Changes not yet published</h2><button type="button" class="quiet" data-close>Close</button></header>
+  <div class="body" id="changes-list"></div>
+  <div class="foot"><button type="button" id="btn-discard">Discard all</button><button type="button" class="primary" id="btn-publish2">Publish</button></div>
+</aside>
+
+<aside class="panel" id="panel-meta" hidden aria-label="Google title and description">
+  <header><h2>How this page shows on Google</h2><button type="button" class="quiet" data-close>Close</button></header>
+  <div class="body">
+    <div class="field"><label for="meta-title">Title</label><textarea id="meta-title" rows="2"></textarea><div class="hint" id="meta-title-n"></div></div>
+    <div class="field"><label for="meta-desc">Description</label><textarea id="meta-desc" rows="4"></textarea><div class="hint" id="meta-desc-n"></div></div>
+    <p class="hint">Google shows about 60 characters of the title and 155 of the description. Link previews in texts and social posts use the same words.</p>
+  </div>
+  <div class="foot"><button type="button" data-close>Cancel</button><button type="button" class="primary" id="btn-meta-save">Keep these words</button></div>
+</aside>
+
+<div class="scrim" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" id="modal-box"></div></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
+
+<script src="/assets/site-edits.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SITE = /*PAGES*/{"pages":[],"chrome":[]};
+  var OWNER = "roozbehtea", REPO = "fulllotushealth", BRANCH = "main";
+  var API = window.EDIT_API || "https://api.github.com";
+  var KEY_STORE = "flh-edit-key", PENDING_STORE = "flh-edit-pending";
+  var TEXT_TAGS = { H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, P: 1, LI: 1, BLOCKQUOTE: 1, FIGCAPTION: 1, DT: 1, DD: 1, TD: 1, TH: 1, SUMMARY: 1, CAPTION: 1, LABEL: 1 };
+  var INLINE_TAGS = { A: 1, BUTTON: 1, SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, SMALL: 1 };
+  var BLOCK_INSIDE = "p,div,section,article,ul,ol,dl,table,h1,h2,h3,h4,h5,h6,figure,form,blockquote,header,footer,nav,details";
+  var NOT_ANCHOR = { LI: 1, DT: 1, DD: 1, TD: 1, TH: 1, TR: 1, SUMMARY: 1, CAPTION: 1, FIGCAPTION: 1, A: 1, SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, SMALL: 1, LABEL: 1, BUTTON: 1 };
+  var $ = function (id) { return document.getElementById(id); };
+  var SE = window.SiteEdits;
+
+  var token = localStorage.getItem(KEY_STORE) || "";
+  var pending = [];
+  try { pending = JSON.parse(localStorage.getItem(PENDING_STORE) || "[]"); } catch (e) { pending = []; }
+  var stuck = {};            // edit id -> true when it no longer fits the page
+  var current = null;        // { path, rel, source, html, doc }
+  var editing = null;        // { el, before, edit }
+  var picked = null;         // selected image or block
+  var blobUrls = {};         // photo name -> object URL
+
+  /* ---------- small helpers ---------- */
+  function savePending() { localStorage.setItem(PENDING_STORE, JSON.stringify(pending)); refreshCount(); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function show(msg, bad, ms) {
+    var s = $("status"); s.innerHTML = msg; s.className = "status" + (bad ? " bad" : ""); s.hidden = false;
+    clearTimeout(show.t); if (ms !== 0) show.t = setTimeout(function () { s.hidden = true; }, ms || 4000);
+  }
+  function escHtml(s) { return SE.esc(s); }
+  function short(s, n) { s = s || ""; n = n || 90; return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+  function pageLabel(path) {
+    if (path === "*") return "Every page (header and footer)";
+    var p = SITE.pages.filter(function (x) { return x.path === path; })[0];
+    return p ? p.title.replace(/\s*\|\s*Full Lotus Health\s*$/, "") + " (" + path + ")" : path;
+  }
+
+  /* ---------- GitHub ---------- */
+  function gh(method, path, body, accept) {
+    var headers = { Authorization: "Bearer " + token, Accept: accept || "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+    return fetch(API + path, { method: method, headers: headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store" })
+      .then(function (r) {
+        if (accept === "raw") return r.ok ? r.text() : r.status === 404 ? null : Promise.reject(r);
+        if (!r.ok) return Promise.reject(r);
+        return r.status === 204 ? null : r.json();
+      });
+  }
+  gh.rawText = function (path, ref) {
+    var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" };
+    return fetch(API + "/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(ref), { headers: headers, cache: "no-store" })
+      .then(function (r) { if (r.status === 404) return null; if (!r.ok) return Promise.reject(r); return r.text(); });
+  };
+  function headSha() { return gh("GET", "/repos/" + OWNER + "/" + REPO + "/git/ref/heads/" + BRANCH).then(function (r) { return r.object.sha; }); }
+
+  function checkKey(k) {
+    token = k;
+    return Promise.all([gh("GET", "/user"), gh("GET", "/repos/" + OWNER + "/" + REPO)]).then(function (res) {
+      var user = res[0], repo = res[1];
+      if (user.login.toLowerCase() !== OWNER) throw new Error("This key belongs to " + user.login + ", not " + OWNER + ".");
+      if (repo.permissions && repo.permissions.push === false) throw new Error("This key can't change the website.");
+      return true;
+    }, function (r) {
+      throw new Error(r && r.status === 401 ? "GitHub didn't accept this key. Check that you copied all of it." : "Couldn't reach GitHub just now. Try again in a minute.");
+    });
+  }
+
+  /* ---------- photos kept in this browser until published ---------- */
+  var idb = null;
+  function db() {
+    if (idb) return idb;
+    idb = new Promise(function (res, rej) {
+      var r = indexedDB.open("flh-edit", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("photos", { keyPath: "name" }); };
+      r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
+    });
+    return idb;
+  }
+  function putPhoto(p) { return db().then(function (d) { return new Promise(function (res, rej) { var t = d.transaction("photos", "readwrite"); t.objectStore("photos").put(p); t.oncomplete = res; t.onerror = function () { rej(t.error); }; }); }); }
+  function getPhoto(name) { return db().then(function (d) { return new Promise(function (res) { var q = d.transaction("photos").objectStore("photos").get(name); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; }); }); }
+  function delPhoto(name) { return db().then(function (d) { return new Promise(function (res) { var t = d.transaction("photos", "readwrite"); t.objectStore("photos").delete(name); t.oncomplete = res; t.onerror = res; }); }); }
+  function photoNames(edit) {
+    var s = (edit.html || "") + " " + (edit.attrs ? (edit.attrs.src || "") + " " + (edit.attrs.srcset || "") : "");
+    var out = {}, m, re = /\/assets\/photos\/(hand-[a-z0-9]+)(?:-\d+)?\.(?:jpg|webp)/g;
+    while ((m = re.exec(s))) out[m[1]] = 1;
+    return Object.keys(out);
+  }
+  function blobUrl(name) {
+    if (blobUrls[name]) return Promise.resolve(blobUrls[name]);
+    return getPhoto(name).then(function (p) { if (!p) return null; blobUrls[name] = URL.createObjectURL(p.jpg); return blobUrls[name]; });
+  }
+
+  function canvasBlob(canvas, type, q) { return new Promise(function (res) { canvas.toBlob(res, type, q); }); }
+  function makePhoto(file) {
+    var load = window.createImageBitmap ? createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () { return createImageBitmap(file); }) : Promise.reject();
+    return load.catch(function () {
+      return new Promise(function (res, rej) { var img = new Image(); img.onload = function () { res(img); }; img.onerror = function () { rej(new Error("This photo type can't be opened here. Try a JPG.")); }; img.src = URL.createObjectURL(file); });
+    }).then(function (bmp) {
+      var w0 = bmp.width, h0 = bmp.height, W = Math.min(1600, w0), H = Math.round(h0 * W / w0);
+      var c = document.createElement("canvas"); c.width = W; c.height = H;
+      var g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(bmp, 0, 0, W, H);
+      var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      var name = "hand-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "t" + pad(d.getHours()) + pad(d.getMinutes()) + Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 3);
+      return canvasBlob(c, "image/jpeg", 0.85).then(function (jpg) {
+        var widths = [], tw;
+        [640, 1024, 1600].some(function (x) { tw = x > W ? W : x; widths.push(tw); return tw === W; });
+        var webps = [];
+        return widths.reduce(function (p, w) {
+          return p.then(function () {
+            if (webps === null) return;
+            var cc = document.createElement("canvas"); cc.width = w; cc.height = Math.round(H * w / W);
+            var gg = cc.getContext("2d"); gg.imageSmoothingQuality = "high"; gg.drawImage(c, 0, 0, cc.width, cc.height);
+            return canvasBlob(cc, "image/webp", 0.78).then(function (b) { if (!b || b.type !== "image/webp") webps = null; else webps.push({ w: w, blob: b }); });
+          });
+        }, Promise.resolve()).then(function () {
+          return { name: name, jpg: jpg, webps: webps || [], w: W, h: H };
+        });
+      });
+    });
+  }
+  function photoAttrs(p, alt) {
+    var a = { src: "/assets/photos/" + p.name + ".jpg", alt: alt, width: String(p.w), height: String(p.h) };
+    a.srcset = p.webps.length ? p.webps.map(function (x) { return "/assets/photos/" + p.name + "-" + x.w + ".webp " + x.w + "w"; }).join(", ") : null;
+    return a;
+  }
+  function figureHtml(p, alt) {
+    var a = photoAttrs(p, alt);
+    return '<figure class="photo"><img src="' + a.src + '"' + (a.srcset ? ' srcset="' + a.srcset + '" sizes="(min-width: 52rem) 45vw, 100vw"' : "") +
+      ' alt="' + escHtml(alt) + '" width="' + p.w + '" height="' + p.h + '" loading="lazy"></figure>';
+  }
+
+  /* ---------- page loading ---------- */
+  function previewHtml(html, path) {
+    var out = html.replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<link rel="preload"[^>]*>/gi, "");
+    var style = "<style>[contenteditable]{outline:none;caret-color:#8b3a3a}" +
+      ".sticky-cta,.flh-chat{display:none!important}a,summary,button,label{cursor:text}</style>";
+    return out.replace(/<head>/i, '<head><base href="' + location.origin + path.replace(/[^/]*$/, "") + '">' + style);
+  }
+
+  function loadPage(path) {
+    finishEditing(); pick(null);
+    var info = SITE.pages.filter(function (p) { return p.path === path; })[0];
+    if (!info) return;
+    $("loading").hidden = false; $("loading").textContent = "Loading the page…";
+    history.replaceState(null, "", "#" + path);
+    return headSha().then(function (sha) { return gh.rawText(info.rel, sha); }).then(function (src) {
+      if (src === null) throw new Error("missing");
+      var pages = {}; pages[info.rel] = src;
+      var mine = pending.filter(function (e) { return e.page === path || e.page === "*"; });
+      var failed = SE.applyAll(pages, mine, SE.relOf, SITE.chrome.indexOf(info.rel) >= 0 ? [info.rel] : []);
+      mine.forEach(function (e) { if (e.page === path) delete stuck[e.id]; });
+      failed.forEach(function (e) { if (e.page === path) stuck[e.id] = true; });
+      current = { path: path, rel: info.rel, source: src, html: pages[info.rel], doc: null };
+      var frame = $("frame");
+      frame.onload = function () { wireFrame(frame.contentDocument); $("loading").hidden = true; };
+      frame.srcdoc = previewHtml(current.html, path);
+      refreshCount();
+      if (failed.some(function (e) { return e.page === path; })) show("Some changes on this page no longer fit, because the page changed since. They are marked in Changes.", true, 7000);
+    }).catch(function (err) {
+      $("loading").textContent = "Couldn't load this page from GitHub. " + (err && err.status === 401 ? "The key stopped working; sign out and in again." : "Try again in a minute.");
+    });
+  }
+
+  function wireFrame(doc) {
+    current.doc = doc;
+    doc.querySelectorAll("main details").forEach(function (d) { d.open = true; });   // answers inside FAQs show, menus stay shut
+    doc.querySelectorAll("img").forEach(function (img) {
+      var src = img.getAttribute("src") || "", m = /^\/assets\/photos\/(hand-[a-z0-9]+)\.jpg$/.exec(src);
+      if (!m) return;
+      img.dataset.editSrc = src;
+      blobUrl(m[1]).then(function (u) { if (u) { img.removeAttribute("srcset"); img.src = u; } });
+    });
+    doc.addEventListener("mouseover", function (ev) { var t = target(ev.target); box($("hover"), t && t !== (editing && editing.el) ? t : null); }, true);
+    doc.addEventListener("mouseleave", function () { box($("hover"), null); }, true);
+    doc.addEventListener("click", onFrameClick, true);
+    doc.addEventListener("submit", function (ev) { ev.preventDefault(); }, true);
+    doc.addEventListener("keydown", onKey, true);
+    doc.addEventListener("paste", onPaste, true);
+    doc.addEventListener("scroll", reposition, true);
+    doc.defaultView.addEventListener("resize", reposition);
+  }
+
+  /* ---------- picking what to edit ---------- */
+  function hasBlockInside(el) { return !!el.querySelector(BLOCK_INSIDE); }
+  function target(node) {
+    if (!node || node.nodeType !== 1) node = node && node.parentElement;
+    if (!node || !current || !current.doc) return null;
+    if (node.tagName === "IMG") return node.closest(".site-header,.site-footer") ? null : node;
+    if (node.closest("iframe,svg,input,select,textarea,.flh-chat")) return null;
+    var el = node;
+    while (el && el !== current.doc.body) { if (TEXT_TAGS[el.tagName]) return el; el = el.parentElement; }
+    el = node;
+    while (el && el !== current.doc.body) { if (INLINE_TAGS[el.tagName] && !hasBlockInside(el) && SE.norm(el.textContent)) return el; el = el.parentElement; }
+    el = node;
+    if (el && el !== current.doc.body && !hasBlockInside(el) && SE.norm(el.textContent) && /^(DIV|SPAN|P)$/.test(el.tagName)) return el;
+    return null;
+  }
+
+  function regionOf(el) {
+    if (el.closest(".site-header")) return "site-header";
+    if (el.closest(".site-footer")) return "site-footer";
+    return null;
+  }
+  function keyOf(el) { return el.tagName === "IMG" ? (el.dataset.editSrc || el.getAttribute("src") || "") : SE.norm(el.textContent); }
+  function locate(el) {
+    var within = regionOf(el), root = within ? current.doc.querySelector("." + within) : current.doc;
+    var tag = el.tagName.toLowerCase(), key = keyOf(el), n = 0, list = root.querySelectorAll(tag);
+    for (var i = 0; i < list.length; i++) { if (list[i] === el) break; if (keyOf(list[i]) === key) n++; }
+    var loc = { page: within ? "*" : current.path, tag: tag, n: n };
+    if (within) loc.within = within;
+    if (tag === "img") loc.src = key; else loc.text = key;
+    return loc;
+  }
+
+  function box(div, el) {
+    if (!el || !el.isConnected) { div.hidden = true; return; }
+    var r = el.getBoundingClientRect(), f = $("frame").getBoundingClientRect(), s = $("stage").getBoundingClientRect();
+    div.style.left = (r.left + f.left - s.left - 3) + "px"; div.style.top = (r.top + f.top - s.top - 3) + "px";
+    div.style.width = (r.width + 6) + "px"; div.style.height = (r.height + 6) + "px"; div.hidden = false;
+  }
+  function placeTools(el) {
+    var t = $("tools"); if (!el) { t.hidden = true; return; }
+    t.hidden = false;
+    var r = el.getBoundingClientRect(), f = $("frame").getBoundingClientRect(), s = $("stage").getBoundingClientRect();
+    var top = r.top + f.top - s.top - t.offsetHeight - 10;
+    if (top < 6) top = Math.min(r.bottom + f.top - s.top + 10, s.height - t.offsetHeight - 6);
+    var left = Math.max(6, Math.min(r.left + f.left - s.left, s.width - t.offsetWidth - 6));
+    t.style.top = top + "px"; t.style.left = left + "px";
+  }
+  function reposition() {
+    var el = editing ? editing.el : picked;
+    box($("sel"), el); placeTools(el); box($("hover"), null);
+  }
+
+  function tools(buttons) {
+    var t = $("tools"); t.innerHTML = "";
+    buttons.forEach(function (b) {
+      var x = document.createElement("button"); x.type = "button"; x.textContent = b[0]; if (b[2]) x.className = b[2];
+      x.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+      x.addEventListener("click", b[1]); t.appendChild(x);
+    });
+  }
+
+  function onFrameClick(ev) {
+    var a = ev.target.closest && ev.target.closest("a,summary,button,label");
+    if (a) ev.preventDefault();
+    var el = target(ev.target);
+    if (editing && el === editing.el) return;
+    finishEditing();
+    if (!el) { pick(null); return; }
+    if (el.tagName === "IMG") { pick(el); return; }
+    startEditing(el, ev.clientX, ev.clientY);
+  }
+
+  function pick(el) {
+    picked = el;
+    if (!el) { $("sel").hidden = true; $("tools").hidden = true; return; }
+    tools([
+      ["Replace photo", function () { choosePhoto(function (p) { askAlt(p, el.getAttribute("alt") || "", function (alt) { replacePhoto(el, p, alt); }); }); }],
+      ["Describe photo", function () { editAlt(el); }],
+      ["Add photo below", function () { addPhotoBelow(el); }],
+      ["Remove photo", function () { removeEl(el.closest("figure.photo") || el); }, "danger"],
+      ["Close", function () { pick(null); }]
+    ]);
+    reposition();
+  }
+
+  /* ---------- text editing ---------- */
+  function startEditing(el, x, y) {
+    pick(null);
+    editing = { el: el, before: el.innerHTML, loc: locate(el) };
+    el.contentEditable = "true"; el.spellcheck = true;
+    el.focus();
+    var doc = current.doc, range = doc.caretRangeFromPoint ? doc.caretRangeFromPoint(x, y) : null;
+    if (!range && doc.caretPositionFromPoint) { var p = doc.caretPositionFromPoint(x, y); if (p) { range = doc.createRange(); range.setStart(p.offsetNode, p.offset); } }
+    if (range && el.contains(range.startContainer)) { var s = doc.getSelection(); s.removeAllRanges(); s.addRange(range); }
+    var list = [
+      ["Bold", function () { doc.execCommand("bold"); }],
+      ["Italic", function () { doc.execCommand("italic"); }],
+      ["Link", function () { addLink(); }],
+      ["Add photo below", function () { var target2 = el; finishEditing(); addPhotoBelow(target2); }],
+      ["Remove", function () { var t2 = el; cancelEditing(); removeEl(t2); }, "danger"],
+      ["Undo", function () { cancelEditing(); }],
+      ["Done", function () { finishEditing(); }, "done"]
+    ];
+    tools(list); reposition();
+  }
+
+  function clean(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("[style]").forEach(function (n) { n.removeAttribute("style"); });
+    c.querySelectorAll("div,p").forEach(function (n) { var br = c.ownerDocument.createElement("br"); n.parentNode.insertBefore(br, n); while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.remove(); });
+    c.querySelectorAll("span:not([class]),font").forEach(function (n) { while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.remove(); });
+    var h = c.innerHTML.replace(/(<br>\s*)+$/, "").replace(/^(\s*<br>)+/, "").replace(/&nbsp;/g, " ").replace(/ {2,}/g, " ");
+    return h;
+  }
+
+  function finishEditing() {
+    if (!editing) return;
+    var ed = editing; editing = null;
+    var el = ed.el; el.removeAttribute("contenteditable"); el.removeAttribute("spellcheck");
+    current.doc.getSelection().removeAllRanges();
+    $("tools").hidden = true; $("sel").hidden = true;
+    var after = clean(el);
+    if (after === ed.before) return;
+    if (!SE.norm(el.textContent)) { el.innerHTML = ed.before; removeEl(el); return; }
+    el.innerHTML = after;
+    var prior = el.__edit && pending.indexOf(el.__edit) >= 0 ? el.__edit : null;
+    if (prior) {
+      if (SE.norm(SE.textOf(after)) === prior.text && after.replace(/\s+/g, " ") === (prior.origHtml || "").replace(/\s+/g, " ")) { pending.splice(pending.indexOf(prior), 1); el.__edit = null; }
+      else { prior.html = after; prior.at = new Date().toISOString(); }
+    } else {
+      var edit = Object.assign({ id: uid(), at: new Date().toISOString(), kind: "text", html: after, origHtml: ed.before }, ed.loc);
+      pending.push(edit); el.__edit = edit;
+    }
+    savePending();
+    show("Change kept. Publish when you're ready.", false, 2200);
+  }
+  function cancelEditing() {
+    if (!editing) return;
+    var ed = editing; editing = null;
+    ed.el.innerHTML = ed.before; ed.el.removeAttribute("contenteditable");
+    $("tools").hidden = true; $("sel").hidden = true;
+  }
+
+  function onKey(ev) {
+    if (!editing) { if (ev.key === "Escape") pick(null); return; }
+    if (ev.key === "Escape") { ev.preventDefault(); finishEditing(); return; }
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      if (ev.shiftKey) current.doc.execCommand("insertLineBreak");
+      else finishEditing();
+    }
+  }
+  function onPaste(ev) {
+    if (!editing) return;
+    ev.preventDefault();
+    var text = (ev.clipboardData || window.clipboardData).getData("text/plain");
+    current.doc.execCommand("insertText", false, text.replace(/\s*\n\s*/g, " "));
+  }
+
+  function addLink() {
+    var doc = current.doc, sel = doc.getSelection();
+    if (!sel || sel.isCollapsed) { show("Select the words for the link first.", true); return; }
+    var range = sel.getRangeAt(0).cloneRange();
+    modal("<h2 id='modal-h'>Add a link</h2><p>Paste the address, like /acupuncture or https://….</p><input type='text' id='m-url' spellcheck='false'><div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Add link</button></div>",
+      function (box2) {
+        var url = box2.querySelector("#m-url").value.trim();
+        if (!url) return;
+        if (!/^(https?:\/\/|\/|mailto:|tel:|sms:|#)/i.test(url)) url = "https://" + url;
+        sel.removeAllRanges(); sel.addRange(range); doc.execCommand("createLink", false, url);
+        if (editing) editing.el.focus();
+      }, function () { if (editing) editing.el.focus(); });
+  }
+
+  /* ---------- blocks and photos ---------- */
+  function removeEl(el) {
+    var loc = locate(el);
+    modal("<h2 id='modal-h'>Remove this from the page?</h2><p>" + escHtml(short(el.tagName === "IMG" || el.tagName === "FIGURE" ? "This photo" : SE.norm(el.textContent), 160)) + "</p><div class='row'><button type='button' data-no>Keep it</button><button type='button' class='primary' data-yes>Remove</button></div>",
+      function () {
+        var edit = Object.assign({ id: uid(), at: new Date().toISOString(), kind: "remove", preview: el.tagName === "IMG" || el.tagName === "FIGURE" ? "a photo" : short(SE.norm(el.textContent), 120) }, loc);
+        pending.push(edit); savePending(); pick(null); el.remove(); show("Removed. Publish when you're ready.", false, 2200);
+      });
+  }
+
+  function choosePhoto(cb) {
+    var f = $("file"); f.value = "";
+    f.onchange = function () {
+      var file = f.files && f.files[0]; if (!file) return;
+      show("Getting the photo ready…", false, 0);
+      makePhoto(file).then(function (p) { return putPhoto(p).then(function () { return p; }); }).then(function (p) {
+        $("status").hidden = true; blobUrls[p.name] = URL.createObjectURL(p.jpg); cb(p);
+      }, function (err) { show((err && err.message) || "Couldn't open that photo. Try a JPG.", true, 6000); });
+    };
+    f.click();
+  }
+  function askAlt(p, current0, cb) {
+    modal("<h2 id='modal-h'>Describe the photo</h2><img alt='' src='" + blobUrls[p.name] + "'><p>A short line for people who can't see it, and for Google. For example: Roozbeh pouring tea in the clinic's tea room.</p><input type='text' id='m-alt' value='" + escHtml(current0) + "'><div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Use this photo</button></div>",
+      function (b) { cb(b.querySelector("#m-alt").value.trim()); }, function () { delPhoto(p.name); });
+  }
+  function replacePhoto(img, p, alt) {
+    var loc = locate(img), attrs = photoAttrs(p, alt);
+    var edit = Object.assign({ id: uid(), at: new Date().toISOString(), kind: "image", attrs: attrs, preview: alt }, loc);
+    pending.push(edit); savePending();
+    img.removeAttribute("srcset"); img.dataset.editSrc = attrs.src; img.src = blobUrls[p.name];
+    img.setAttribute("width", p.w); img.setAttribute("height", p.h); img.alt = alt;
+    pick(null); show("New photo in place. Publish when you're ready.", false, 2500);
+  }
+  function editAlt(img) {
+    var loc = locate(img), old = img.getAttribute("alt") || "";
+    modal("<h2 id='modal-h'>Describe the photo</h2><p>A short line for people who can't see it, and for Google.</p><input type='text' id='m-alt' value='" + escHtml(old) + "'><div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Keep</button></div>",
+      function (b) {
+        var alt = b.querySelector("#m-alt").value.trim(); if (alt === old) return;
+        pending.push(Object.assign({ id: uid(), at: new Date().toISOString(), kind: "image", attrs: { alt: alt }, preview: alt }, loc));
+        savePending(); img.alt = alt; show("Description kept.", false, 2000);
+      });
+  }
+  function anchorFor(el) {
+    if (el.tagName === "IMG") return el.closest("figure") || el;
+    var a = el;
+    while (a.parentElement && a.parentElement !== current.doc.body && NOT_ANCHOR[a.tagName]) a = a.parentElement;
+    return a;
+  }
+  function addPhotoBelow(el) {
+    var anchor = anchorFor(el);
+    if (anchor.closest(".site-header,.site-footer")) { show("Photos can't go in the menu or footer.", true); return; }
+    var loc = locate(anchor);
+    choosePhoto(function (p) {
+      askAlt(p, "", function (alt) {
+        var html = figureHtml(p, alt);
+        var edit = Object.assign({ id: uid(), at: new Date().toISOString(), kind: "insert", html: html, preview: alt }, loc);
+        pending.push(edit); savePending();
+        var tmp = current.doc.createElement("div"); tmp.innerHTML = html;
+        var fig = tmp.firstChild, img = fig.querySelector("img");
+        img.dataset.editSrc = img.getAttribute("src"); img.removeAttribute("srcset"); img.src = blobUrls[p.name];
+        anchor.insertAdjacentElement("afterend", fig);
+        pick(null); show("Photo added. Publish when you're ready.", false, 2500);
+      });
+    });
+  }
+
+  /* ---------- Google title and description ---------- */
+  function metaNow() {
+    var d = new DOMParser().parseFromString(current.html, "text/html");
+    var desc = d.querySelector('meta[name="description"]');
+    return { title: d.title, desc: desc ? desc.getAttribute("content") : "" };
+  }
+  function openMeta() {
+    if (!current) return;
+    var m = metaNow();
+    $("meta-title").value = m.title; $("meta-desc").value = m.desc; countMeta();
+    openPanel("panel-meta");
+  }
+  function countMeta() {
+    $("meta-title-n").textContent = $("meta-title").value.length + " characters";
+    $("meta-desc-n").textContent = $("meta-desc").value.length + " characters";
+  }
+  function saveMeta() {
+    var m = metaNow(), t = SE.norm($("meta-title").value), d = SE.norm($("meta-desc").value), added = 0;
+    if (t && t !== SE.norm(m.title)) { pending.push({ id: uid(), at: new Date().toISOString(), kind: "meta", page: current.path, field: "title", before: SE.norm(m.title), after: t }); added++; }
+    if (d && d !== SE.norm(m.desc)) { pending.push({ id: uid(), at: new Date().toISOString(), kind: "meta", page: current.path, field: "description", before: SE.norm(m.desc), after: d }); added++; }
+    closePanels();
+    if (added) { savePending(); show("Kept. Publish when you're ready.", false, 2200); loadPage(current.path); }
+  }
+
+  /* ---------- changes list ---------- */
+  function refreshCount() {
+    $("count").textContent = pending.length;
+    $("btn-publish").disabled = !pending.length; $("btn-publish2").disabled = !pending.length;
+  }
+  function describe(e) {
+    if (e.kind === "text") return "<del>" + escHtml(short(e.text, 110)) + "</del><br>" + escHtml(short(SE.textOf(e.html), 160));
+    if (e.kind === "remove") return "Removed: " + escHtml(e.preview || short(e.text, 110));
+    if (e.kind === "insert") return "New photo: " + escHtml(e.preview || "");
+    if (e.kind === "image") return (e.attrs && e.attrs.src ? "Photo replaced: " : "Photo description: ") + escHtml(e.preview || "");
+    if (e.kind === "meta") return (e.field === "title" ? "Google title: " : "Google description: ") + escHtml(short(e.after, 160));
+    return "";
+  }
+  var KIND = { text: "Words", remove: "Removed", insert: "Photo added", image: "Photo", meta: "Google" };
+  function renderChanges() {
+    var box2 = $("changes-list");
+    if (!pending.length) { box2.innerHTML = "<p class='empty'>Nothing waiting. Click any words or photo on the page to change them.</p>"; return; }
+    var groups = {};
+    pending.forEach(function (e) { (groups[e.page] = groups[e.page] || []).push(e); });
+    box2.innerHTML = "";
+    Object.keys(groups).forEach(function (pg) {
+      var h = document.createElement("div"); h.className = "pagegroup"; h.textContent = pageLabel(pg); box2.appendChild(h);
+      groups[pg].forEach(function (e) {
+        var d = document.createElement("div"); d.className = "change" + (stuck[e.id] ? " stuck" : "");
+        d.innerHTML = "<div class='what'>" + KIND[e.kind] + "</div>" + (stuck[e.id] ? "<p class='stuckmsg'>The page changed since, so this no longer fits. Undo it and make it again.</p>" : "") + "<div class='txt'>" + describe(e) + "</div>";
+        var row = document.createElement("div");
+        if (pg !== "*" && (!current || current.path !== pg)) { var go = document.createElement("button"); go.type = "button"; go.textContent = "Show page"; go.onclick = function () { closePanels(); $("page").value = pg; loadPage(pg); }; row.appendChild(go); row.appendChild(document.createTextNode(" ")); }
+        var undo = document.createElement("button"); undo.type = "button"; undo.textContent = "Undo";
+        undo.onclick = function () { pending.splice(pending.indexOf(e), 1); delete stuck[e.id]; savePending(); photoNames(e).forEach(delPhoto); renderChanges(); if (current && (e.page === current.path || e.page === "*")) loadPage(current.path); };
+        row.appendChild(undo); d.appendChild(row); box2.appendChild(d);
+      });
+    });
+  }
+  function openPanel(id) { closePanels(); finishEditing(); pick(null); $(id).hidden = false; if (id === "panel-changes") renderChanges(); }
+  function closePanels() { $("panel-changes").hidden = true; $("panel-meta").hidden = true; }
+
+  /* ---------- dialogs ---------- */
+  function modal(html, onYes, onNo) {
+    var scrim = $("modal"), box2 = $("modal-box");
+    box2.innerHTML = html; scrim.hidden = false;
+    var first = box2.querySelector("input,textarea") || box2.querySelector("[data-yes]");
+    setTimeout(function () { first && first.focus(); }, 30);
+    function close() { scrim.hidden = true; box2.innerHTML = ""; document.removeEventListener("keydown", key, true); }
+    function key(ev) { if (ev.key === "Escape") { close(); onNo && onNo(); } if (ev.key === "Enter" && ev.target.tagName === "INPUT") { ev.preventDefault(); var b = box2; onYes && onYes(b); close(); } }
+    document.addEventListener("keydown", key, true);
+    box2.querySelector("[data-yes]").onclick = function () { var b = box2; onYes && onYes(b); close(); };
+    var no = box2.querySelector("[data-no]"); if (no) no.onclick = function () { close(); onNo && onNo(); };
+  }
+
+  /* ---------- publish ---------- */
+  function b64(blob) {
+    return new Promise(function (res) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(",")[1]); }; r.readAsDataURL(blob); });
+  }
+  function publishNow(attempt) {
+    attempt = attempt || 1;
+    var R = "/repos/" + OWNER + "/" + REPO;
+    var sha, baseTree, pages = {}, failed, placed, log;
+    show("Publishing…", false, 0);
+    return headSha().then(function (s) { sha = s; return gh("GET", R + "/git/commits/" + sha); }).then(function (c) {
+      baseTree = c.tree.sha;
+      var rels = {};
+      pending.forEach(function (e) { (e.page === "*" ? SITE.chrome : [SE.relOf(e.page)]).forEach(function (r) { rels[r] = 1; }); });
+      var list = Object.keys(rels), i = 0;
+      function next() {
+        if (i >= list.length) return Promise.resolve();
+        var batch = list.slice(i, i + 6); i += 6;
+        return Promise.all(batch.map(function (rel) { return gh.rawText(rel, sha).then(function (t) { if (t !== null) pages[rel] = t; }); })).then(next);
+      }
+      return Promise.all([next(), gh.rawText("_src/site-edits.json", sha)]);
+    }).then(function (res) {
+      try { log = res[1] ? JSON.parse(res[1]) : null; } catch (e) { log = null; }
+      if (!log || !Array.isArray(log.edits)) log = { about: "Hand edits made on /edit. build.py applies them over the built pages (see _src/site_edits.py).", edits: [] };
+      var before = {}; Object.keys(pages).forEach(function (r) { before[r] = pages[r]; });
+      failed = SE.applyAll(pages, pending, SE.relOf, SITE.chrome);
+      placed = pending.filter(function (e) { return failed.indexOf(e) < 0; });
+      if (!placed.length) throw { stuckAll: true };
+      placed.forEach(function (e) { var c = Object.assign({}, e); delete c.origHtml; delete c.preview; log.edits.push(c); });
+      var tree = [{ path: "_src/site-edits.json", mode: "100644", type: "blob", content: JSON.stringify(log, null, 1) + "\n" }];
+      Object.keys(pages).forEach(function (r) { if (pages[r] !== before[r]) tree.push({ path: r, mode: "100644", type: "blob", content: pages[r] }); });
+      var names = {}; placed.forEach(function (e) { photoNames(e).forEach(function (n) { names[n] = 1; }); });
+      return Object.keys(names).reduce(function (p, name) {
+        return p.then(function () { return getPhoto(name); }).then(function (ph) {
+          if (!ph) throw new Error("A new photo is missing from this browser. Undo it and add it again.");
+          var files = [{ path: "assets/photos/" + name + ".jpg", blob: ph.jpg }].concat(ph.webps.map(function (x) { return { path: "assets/photos/" + name + "-" + x.w + ".webp", blob: x.blob }; }));
+          return files.reduce(function (q, f) {
+            return q.then(function () { return b64(f.blob); }).then(function (data) { return gh("POST", R + "/git/blobs", { content: data, encoding: "base64" }); })
+              .then(function (bl) { tree.push({ path: f.path, mode: "100644", type: "blob", sha: bl.sha }); });
+          }, Promise.resolve());
+        });
+      }, Promise.resolve()).then(function () { return tree; });
+    }).then(function (tree) {
+      return gh("POST", R + "/git/trees", { base_tree: baseTree, tree: tree });
+    }).then(function (t) {
+      var pagesTouched = {}; placed.forEach(function (e) { pagesTouched[e.page === "*" ? "header/footer" : e.page] = 1; });
+      return gh("POST", R + "/git/commits", { message: "Hand edits from /edit: " + placed.length + " change" + (placed.length === 1 ? "" : "s") + " (" + Object.keys(pagesTouched).join(", ") + ")", tree: t.sha, parents: [sha] });
+    }).then(function (c) {
+      return gh("PATCH", R + "/git/refs/heads/" + BRANCH, { sha: c.sha, force: false });
+    }).then(function () {
+      placed.forEach(function (e) { photoNames(e).forEach(delPhoto); });
+      pending = pending.filter(function (e) { return placed.indexOf(e) < 0; });
+      failed.forEach(function (e) { stuck[e.id] = true; });
+      savePending(); closePanels();
+      var where = current ? current.path : "/";
+      show("Published " + placed.length + " change" + (placed.length === 1 ? "" : "s") + ". The live site shows " + (placed.length === 1 ? "it" : "them") + " in about a minute: <a href='" + where + "' target='_blank' rel='noopener'>open the page</a>." +
+        (failed.length ? " " + failed.length + " change" + (failed.length === 1 ? "" : "s") + " no longer fit and stayed in Changes." : ""), false, 15000);
+      if (current) loadPage(current.path);
+    }).catch(function (err) {
+      if (err && err.status === 422 && attempt < 3) return publishNow(attempt + 1);   // the site changed while publishing: start again from the newest copy
+      if (err && err.stuckAll) { show("None of the changes fit the page anymore, because it changed since. Open Changes to undo them and make them again.", true, 9000); renderChanges(); return; }
+      var msg = err && err.status === 401 ? "GitHub stopped accepting the key. Sign out and in again." : err && err.status === 403 ? "This key isn't allowed to change the website. Make a key with Contents set to Read and write." : (err && err.message) || "Publishing didn't work. Your changes are still here; try again in a minute.";
+      show(msg, true, 10000);
+    });
+  }
+  function publish() {
+    finishEditing();
+    if (!pending.length) return;
+    var pagesN = {}; pending.forEach(function (e) { pagesN[e.page] = 1; });
+    modal("<h2 id='modal-h'>Publish " + pending.length + " change" + (pending.length === 1 ? "" : "s") + "?</h2><p>They go live on fulllotushealth.com about a minute after you publish" + (pagesN["*"] ? ", including the menu or footer on every page" : "") + ".</p><div class='row'><button type='button' data-no>Not yet</button><button type='button' class='primary' data-yes>Publish</button></div>",
+      function () { publishNow(1); });
+  }
+
+  /* ---------- start ---------- */
+  function startApp() {
+    $("signin").hidden = true; $("app").hidden = false;
+    var sel = $("page"); sel.innerHTML = "";
+    var groups = { main: [], post: [], book: [], other: [] };
+    SITE.pages.forEach(function (p) {
+      var g = p.path.indexOf("/post/") === 0 ? "post" : p.path.indexOf("/book/") === 0 ? "book" : p.path === "/404" || p.path.indexOf("/service-page/") === 0 ? "other" : "main";
+      groups[g].push(p);
+    });
+    [["main", "Pages"], ["post", "Blog posts"], ["other", "Service pages and more"], ["book", "Booking steps"]].forEach(function (g) {
+      if (!groups[g[0]].length) return;
+      var og = document.createElement("optgroup"); og.label = g[1];
+      groups[g[0]].forEach(function (p) { var o = document.createElement("option"); o.value = p.path; o.textContent = p.title.replace(/\s*\|\s*Full Lotus Health\s*$/, "") + "  (" + p.path + ")"; og.appendChild(o); });
+      sel.appendChild(og);
+    });
+    var want = decodeURIComponent(location.hash.slice(1)) || "/";
+    if (!SITE.pages.some(function (p) { return p.path === want; })) want = "/";
+    sel.value = want;
+    refreshCount();
+    loadPage(want);
+  }
+  function signedOut(msg) {
+    $("app").hidden = true; $("signin").hidden = false;
+    $("signin-msg").textContent = msg || ""; $("signin-msg").className = msg ? "err" : "";
+    setTimeout(function () { $("key").focus(); }, 50);
+  }
+
+  $("signin-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var k = $("key").value.trim(); if (!k) return;
+    $("signin-msg").className = ""; $("signin-msg").textContent = "Checking…";
+    checkKey(k).then(function () { localStorage.setItem(KEY_STORE, k); $("key").value = ""; startApp(); }, function (err) { token = ""; signedOut(err.message); });
+  });
+  $("page").addEventListener("change", function () { loadPage(this.value); });
+  $("btn-view").addEventListener("click", function () { var on = $("stage").classList.toggle("phone"); this.textContent = on ? "Computer view" : "Phone view"; setTimeout(reposition, 250); });
+  $("btn-meta").addEventListener("click", openMeta);
+  $("meta-title").addEventListener("input", countMeta); $("meta-desc").addEventListener("input", countMeta);
+  $("btn-meta-save").addEventListener("click", saveMeta);
+  $("btn-changes").addEventListener("click", function () { openPanel("panel-changes"); });
+  $("btn-publish").addEventListener("click", publish); $("btn-publish2").addEventListener("click", publish);
+  $("btn-discard").addEventListener("click", function () {
+    modal("<h2 id='modal-h'>Discard all " + pending.length + " changes?</h2><p>Nothing has been published, so the live site stays as it is.</p><div class='row'><button type='button' data-no>Keep them</button><button type='button' class='primary' data-yes>Discard</button></div>",
+      function () { pending.forEach(function (e) { photoNames(e).forEach(delPhoto); }); pending = []; stuck = {}; savePending(); closePanels(); if (current) loadPage(current.path); });
+  });
+  $("btn-out").addEventListener("click", function () { localStorage.removeItem(KEY_STORE); token = ""; signedOut(pending.length ? "Signed out. Your " + pending.length + " unpublished changes stay in this browser." : "Signed out."); });
+  document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closePanels); });
+  window.addEventListener("resize", reposition);
+  window.addEventListener("hashchange", function () { var p = decodeURIComponent(location.hash.slice(1)); if (current && p && p !== current.path && SITE.pages.some(function (x) { return x.path === p; })) { $("page").value = p; loadPage(p); } });
+  window.addEventListener("beforeunload", function () { finishEditing(); });
+
+  if (token) {
+    checkKey(token).then(startApp, function (err) { localStorage.removeItem(KEY_STORE); token = ""; signedOut(err.message); });
+  } else signedOut("");
+})();
+</script>
+</body>
+</html>

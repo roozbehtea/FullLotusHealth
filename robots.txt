@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /edit
 
 # /microneedling-burbank-offer is a Google Ads landing page. It carries a noindex meta tag
 # and is omitted from the sitemap so it does not compete with /microneedling-burbank.

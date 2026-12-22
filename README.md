@@ -19,6 +19,16 @@ A chat bubble on every page answers from the same prices and clinic facts as the
 Logos in `assets/`: `logo-horizontal.svg` (header), `logo-badge.svg` (home hero), `logo-ring.svg` (spare), `logo-seal.svg` / `logo-seal.png` (footer, social image, structured data), `favicon-64.png`, `apple-touch-icon.png`. `favicon.ico` at the site root answers the browser's request for `/favicon.ico`.
 The SVGs are auto-traced from the design-system files. Have a designer redraw them before any trademark filing.
 
+## Page editor (/edit, private)
+
+`/edit` lets the owner change words and photos on the live pages by hand. It loads each page from GitHub, so what he edits is the real page, and Publish commits straight to `main` (live about a minute later).
+
+- Sign-in is a GitHub fine-grained key for this repository only (Contents: read and write), pasted once and kept in that browser. Without it the page shows only the sign-in box and can't save. `/edit` is `noindex`, disallowed in `robots.txt`, and not linked anywhere.
+- Each publish appends the changes to `_src/site-edits.json`, patches the built HTML, and adds any new photos to `assets/photos/` as `hand-*.jpg` plus WebP sizes.
+- `build.py` reapplies `_src/site-edits.json` over the pages just before writing them (`_src/site_edits.py`), so later rebuilds keep his edits. **Always rebuild from an up-to-date `main`**: a branch built from an older `main` and pushed over it would drop edits he published in between. If the source text an edit points at changes, the build prints a warning and skips that edit.
+- To make a hand edit part of the source, change `build.py` (or the post's `.md`), then remove that entry from `_src/site-edits.json`.
+- The editor page is `_src/edit/edit.html`; the edit rules are `assets/site-edits.js` (used when publishing) and `_src/site_edits.py` (used by the build). Keep them in step and run `node _src/edit/test_parity.js` after a build.
+
 ## Clinic tools (unlisted)
 
 `/clinic-tools/` holds Formula Maker and Point Finder, private working tools for the clinic. They are not linked from any page, not in the sitemap, and every page carries `noindex, nofollow`. Anyone with the address can still open them, and the source is public in this repo. Saved formulas and plans stay in the visitor's browser only.

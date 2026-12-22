@@ -2902,7 +2902,7 @@ def seo_files():
     sm.append("</urlset>")
     OUT["sitemap.xml"] = "\n".join(sm) + "\n"
     OUT["robots.txt"] = (
-        "User-agent: *\nAllow: /\n\n"
+        "User-agent: *\nAllow: /\nDisallow: /edit\n\n"   # /edit is the owner's private page editor
         f"# {ADS_MICRO_PATH} is a Google Ads landing page. It carries a noindex meta tag\n"
         "# and is omitted from the sitemap so it does not compete with /microneedling-burbank.\n"
         "# It is not disallowed: crawlers need to fetch the page to see the noindex tag.\n\n"
@@ -3309,6 +3309,13 @@ slash_redirects()
 check_legacy_redirects()
 check_public_urls()
 validate_structured_data()
+
+# Hand edits made on /edit (the private page editor), then the editor itself with the list of pages.
+import site_edits
+site_edits.apply_to_out(OUT, ROOT / "_src" / "site-edits.json")
+OUT["edit.html"] = (ROOT / "_src" / "edit" / "edit.html").read_text(encoding="utf-8").replace(
+    '/*PAGES*/{"pages":[],"chrome":[]}', json.dumps(site_edits.page_index(OUT), ensure_ascii=False).replace("</", "<\\/"))
+OUT["edit/index.html"] = instant_redirect("/edit", f"Edit | {NAME}", "Continue")
 
 for rel, content in OUT.items():
     p = ROOT / rel
