@@ -412,3 +412,8 @@ main section:not(.home-hero):not(.deep-l):not(.hero-band):not(.series-feature) .
   -webkit-backdrop-filter: none; backdrop-filter: none;
   width: min(72rem, 100% - 2 * var(--gutter));
 }
+
+/* the tatami edge sat over the Natural beauty dropdown: lift the dropdown above it */
+@media (min-width: 70.01rem) {
+  .nav .nav-group ul { z-index: 5; box-shadow: 0 10px 24px rgba(30, 27, 24, 0.12); }
+}
