@@ -331,3 +331,7 @@ body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-
 .site-footer { background-color: var(--pepper); }
 .home-hero :focus-visible, .menu-check:focus-visible ~ .menu-toggle { outline-color: var(--pepper); }
 main > section.deep-l, .deep-l, .cta, .hero-band[class*="tone-"] { background-image: none; }
+/* readability: paper shows fully only in the header and the hero panel; behind reading text it is a faint hint */
+body, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):not(.deep-l) { background-image: linear-gradient(rgba(236, 227, 207, .86), rgba(236, 227, 207, .86)), var(--washi); background-size: auto, 768px; }
+.sand { background-image: linear-gradient(rgba(226, 213, 184, .86), rgba(226, 213, 184, .86)), var(--washi); }
+.hh-panel { background-image: linear-gradient(rgba(236, 227, 207, .55), rgba(236, 227, 207, .55)), var(--washi-pale); background-size: auto, 768px; }
