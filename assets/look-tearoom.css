@@ -150,3 +150,7 @@ h3 { font-weight: 400; }
 /* paintings in one even row */
 .series-feature .el-dots { max-width: 30rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .series-feature .el-dots img { width: 100%; }
+@media (min-width: 56rem) {
+  .hh-photo img { min-height: clamp(28rem, 38vw, 36rem); }
+  .hh-panel { display: flex; flex-direction: column; justify-content: center; }
+}

@@ -129,3 +129,7 @@ h1 { font-weight: 600; }
   .hh-photo img { height: 100%; min-height: clamp(30rem, 42vw, 40rem); }
   .hh-panel { display: flex; flex-direction: column; justify-content: center; }
 }
+@media (min-width: 56rem) {
+  .hh-photo img { min-height: clamp(28rem, 38vw, 36rem); }
+  .hh-panel { display: flex; flex-direction: column; justify-content: center; }
+}
