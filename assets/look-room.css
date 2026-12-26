@@ -366,3 +366,7 @@ main .signup-band .wrap {
 :root { --heri: url("photos/look/heri-gold.svg"); }
 /* tea page: keep the night-black behind the gold clouds, as on the live site */
 .hero-band.tone-n, .hero-band[class*="tone-"].clouds { background-color: #1e1b18; }
+/* rounded text boxes */
+main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { border-radius: 16px; }
+.ways .path::before { border-radius: 10px; }
+@media (max-width: 39.99rem) { main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { border-radius: 12px; } }
