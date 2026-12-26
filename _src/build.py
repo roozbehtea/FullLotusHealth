@@ -1101,9 +1101,6 @@ HOME_WAYS = [
      "Microneedling, nanoneedling and cosmetic acupuncture, with custom serums and red light therapy. Scalp microneedling for thinning hair.",
      [("Microneedling", "/microneedling-burbank"), ("Nanoneedling", "/nanoneedling-burbank"),
       ("Cosmetic acupuncture", "/cosmetic-acupuncture-burbank")]),
-    ("Chinese Medicine Dermatology", "/skin-conditions-burbank",
-     "Herbal medicine and acupuncture for acne, eczema, psoriasis, rosacea and other skin conditions, treating the pattern underneath, not just the rash.",
-     [("Skin conditions", "/skin-conditions-burbank"), ("Online consultation", "/service-page/initial-consultation-online")]),
 ]
 
 
@@ -1160,8 +1157,8 @@ def home():
 
 <section class="sand" aria-labelledby="ways-h"><div class="wrap">
   <p class="eyebrow">Where to start</p>
-  <h2 id="ways-h">Four ways in</h2>
-  <div class="paths four ways">{"".join(ways)}</div>
+  <h2 id="ways-h">Three ways in</h2>
+  <div class="paths three ways">{"".join(ways)}</div>
 </div></section>
 
 <section class="series-feature" aria-labelledby="sf-h"><div class="wrap sf-grid">
