@@ -362,3 +362,5 @@ main .signup-band .wrap {
 @media (max-width: 34rem) { .brand img { height: 56px; } }
 @media (max-width: 24rem) { .brand img { height: 50px; } }
 @media (max-width: 21rem) { .brand img { height: 40px; } }
+/* tatami edge drawn: black with gold stars and diamonds */
+:root { --heri: url("photos/look/heri-gold.svg"); }
