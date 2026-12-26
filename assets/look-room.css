@@ -356,3 +356,9 @@ main .signup-band .wrap {
 @media (max-width: 39.99rem) {
   main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { width: calc(100% - 1.5rem); padding: 1.25rem; }
 }
+/* logo a little bigger */
+.brand img { height: 94px; }
+@media (max-width: 70rem) { .brand img { height: 74px; } }
+@media (max-width: 30rem) { .brand img { height: 58px; } }
+@media (max-width: 24rem) { .brand img { height: 50px; } }
+@media (max-width: 21rem) { .brand img { height: 40px; } }
