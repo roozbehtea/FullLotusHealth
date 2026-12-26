@@ -89,7 +89,7 @@ h1 { font-weight: 600; }
 .ways .path:nth-child(2) { --el: var(--fire);  --el-deep: var(--fire-deep);  --el-img: url("photos/elements/fire-320.webp"); }
 .ways .path:nth-child(3) { --el: var(--water); --el-deep: var(--water-deep); --el-img: url("photos/elements/water-320.webp"); }
 .ways .path:nth-child(4) { --el: var(--metal); --el-deep: var(--metal-deep); --el-img: url("photos/elements/metal-320.webp"); }
-.ways .path { border-top-color: var(--el); }
+.ways .path:nth-child(n) { border-top-color: var(--el); }
 .ways .path { padding-top: 6rem; background: var(--el-img) left 0 top 1.1rem / 4rem 4rem no-repeat; }
 .paths .path:nth-child(n) h3 { color: var(--el-deep, var(--ink)); }
 .way-links { border-top-color: var(--surface-300); }
