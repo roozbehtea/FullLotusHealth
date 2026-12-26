@@ -40,6 +40,18 @@ for (const pg of index.pages) {
   }
   cases.push({ kind: "meta", page: pg.path, field: "title", before: pg.title, after: "New title \u2019 & <ok>" });
 }
+// newer kinds: attributes on a section, insert before, scheduled edits (one due, one later)
+{
+  const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const secs = SE.scan(home).filter(el => el.tag === "section");
+  const pick = secs[Math.min(2, secs.length - 1)], key = SE.textOf(home.slice(pick.s1, pick.e0));
+  cases.push({ kind: "attrs", page: "/", tag: "section", text: key, n: 0, attrs: { class: "flh-bg flh-bg-dark", style: "background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(/assets/photos/hand-x.gif)" } });
+  cases.push({ kind: "insert", where: "before", page: "/", tag: "section", text: key, n: 0, html: '<p class="g-actions"><a class="btn" href="/book">Book \u2019 now</a></p>' });
+  cases.push({ kind: "text", page: "/", tag: "section", text: key, n: 0, html: "<p>x</p>", publishAt: "2999-01-01T00:00:00.000Z" });
+  cases.push({ kind: "remove", page: "/", tag: "section", text: key, n: 0, publishAt: "2001-01-01T00:00:00.000Z" });
+  const a = SE.scan(home).find(el => el.tag === "a" && SE.textOf(home.slice(el.s1, el.e0)));
+  cases.push({ kind: "attrs", page: "/", tag: "a", text: SE.textOf(home.slice(a.s1, a.e0)), n: 0, attrs: { href: "/tea-sits?x=1&y=2" } });
+}
 // header and footer edits that apply to every page
 cases.push({ kind: "text", page: "*", within: "site-footer", tag: "h2", text: "Contact", n: 0, html: "Get in touch" });
 cases.push({ kind: "text", page: "*", within: "site-header", tag: "a", text: "Home", n: 0, html: "Start" });

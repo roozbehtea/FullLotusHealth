@@ -8,7 +8,12 @@ _src/edit/test_parity.js checks that both give the same pages.
 An edit finds its spot by tag, the element's visible text and which match it is (n, from 0).
 If the copy in build.py changes so the text is gone, the edit is skipped and the build prints
 a warning. To make an edit permanent in the source, change build.py and delete the edit here.
+
+Kinds: text, remove, insert (after, or before with where "before"), image (img found by src),
+attrs (attributes on any element found like text), meta. An edit with publishAt waits until
+that time; the scheduled rebuild (.github/workflows/rebuild.yml) picks it up when it comes.
 """
+import datetime as _dt
 import html as _html
 import json
 import re
@@ -181,7 +186,11 @@ def apply_one(page, edit):
     if kind == "remove":
         return page[:el.s0] + page[el.e1:], True
     if kind == "insert":
+        if edit.get("where") == "before":
+            return page[:el.s0] + edit["html"] + page[el.s0:], True
         return page[:el.e1] + edit["html"] + page[el.e1:], True
+    if kind == "attrs":
+        return page[:el.s0] + set_attrs(page[el.s0:el.s1], edit.get("attrs") or {}) + page[el.s1:], True
     if kind == "image":
         attrs = edit.get("attrs") or {}
         tag_text = set_attrs(page[el.s0:el.s1], attrs)
@@ -208,11 +217,34 @@ def chrome_rels(pages):
             if rel.endswith(".html") and 'class="site-header' in content and 'http-equiv="refresh"' not in content]
 
 
-def apply_all(pages, edits):
-    """pages: {rel: html}, changed in place. Returns the edits that could not be placed."""
+def _ms(iso):
+    try:
+        t = _dt.datetime.fromisoformat(str(iso).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        return None
+    return t.timestamp() * 1000
+
+
+def waiting(edit, now=None):
+    """True when the edit is scheduled for later than now (milliseconds since 1970, UTC)."""
+    if not edit.get("publishAt"):
+        return False
+    t = _ms(edit["publishAt"])
+    if now is None:
+        now = _dt.datetime.now(_dt.timezone.utc).timestamp() * 1000
+    return t is not None and t > now
+
+
+def apply_all(pages, edits, now=None):
+    """pages: {rel: html}, changed in place. Returns the edits that could not be placed.
+    Edits scheduled for later than now are skipped and not counted as failed."""
     chrome = chrome_rels(pages)
     failed = []
     for edit in edits:
+        if waiting(edit, now):
+            continue
         rels = chrome if edit.get("page") == "*" else [rel_of(edit.get("page", "/"))]
         placed = False
         for rel in rels:
@@ -239,8 +271,10 @@ def apply_to_out(out, path):
     edits = load(path)
     if not edits:
         return
+    later = sum(1 for ed in edits if waiting(ed))
     failed = apply_all(out, edits)
-    print(f"Hand edits from /edit: {len(edits) - len(failed)} applied" + (f", {len(failed)} no longer match:" if failed else "."))
+    print(f"Hand edits from /edit: {len(edits) - len(failed) - later} applied" + (f", {later} scheduled for later" if later else "")
+          + (f", {len(failed)} no longer match:" if failed else "."))
     for ed in failed:
         what = ed.get("text") or ed.get("src") or ed.get("before") or ""
         print(f"  - {ed.get('kind')} on {ed.get('page')} <{ed.get('tag', '')}> {what[:70]!r}")

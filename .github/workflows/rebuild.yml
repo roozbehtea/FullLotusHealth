@@ -1,0 +1,46 @@
+# Rebuilds the site after the page editor (edit.fulllotushealth.com) changes its source:
+# hand edits in _src/site-edits.json, and blog posts in _src/posts. It also runs every half
+# hour to publish anything the editor scheduled for later. It commits only when a page really
+# changes, not when only today's date moved (the sitemap and the insurance form carry it).
+name: Rebuild site
+on:
+  push:
+    branches: [main]
+    paths: ["_src/site-edits.json", "_src/posts/**"]
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown
+      - name: Build, commit and push
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          EVENT: ${{ github.event_name }}
+        run: |
+          git config user.name "Website editor"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            if [ "$EVENT" = "schedule" ] && ! python3 _src/edit/due.py; then echo "Nothing scheduled is due."; exit 0; fi
+            python3 _src/build.py
+            python3 _src/edit/only_dates.py && { echo "No page changed."; git reset -q --hard; exit 0; }
+            git add -A
+            git commit -q -m "Rebuild after page editor changes"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "main moved while building; starting again"
+          done
+          exit 1

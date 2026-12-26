@@ -1036,6 +1036,9 @@ except ImportError:  # pip install markdown
     sys.exit("The blog needs the 'markdown' package: pip install markdown")
 
 
+import site_edits
+
+
 def load_posts():
     posts = []
     for f in sorted(p for p in (ROOT / "_src" / "posts").glob("*.md") if p.name.lower() != "readme.md"):
@@ -1050,6 +1053,8 @@ def load_posts():
                 meta[k.strip()] = v.strip()
         if meta.get("draft", "").lower() in ("true", "yes"):
             continue
+        if meta.get("publish_at") and site_edits.waiting({"publishAt": meta["publish_at"]}):
+            continue   # scheduled from the editor; the scheduled rebuild publishes it when the time comes
         for k in ("title", "description", "date"):
             if not meta.get(k):
                 sys.exit(f"{f.name}: front matter needs {k}")

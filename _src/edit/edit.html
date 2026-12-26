@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.fulllotushealth.com; style-src 'self' 'unsafe-inline' https://www.fulllotushealth.com https://fonts.googleapis.com; font-src 'self' https://www.fulllotushealth.com https://fonts.gstatic.com; img-src 'self' blob: data: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://maps.google.com https://www.google.com; base-uri 'self' https://www.fulllotushealth.com; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.fulllotushealth.com; style-src 'self' 'unsafe-inline' https://www.fulllotushealth.com https://fonts.googleapis.com; font-src 'self' https://www.fulllotushealth.com https://fonts.gstatic.com; img-src 'self' blob: data: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob: https://www.fulllotushealth.com; base-uri 'self' https://www.fulllotushealth.com; form-action 'none'">
 <title>Edit the site | Full Lotus Health</title>
 <link rel="icon" href="https://www.fulllotushealth.com/assets/favicon-64.png" type="image/png" sizes="64x64">
 <style>
@@ -91,6 +91,61 @@ button:disabled { opacity: .5; cursor: default; }
 .modal .row { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
 .empty { color: var(--muted); }
 @media (max-width: 640px) { .bar .brand { display: none; } .bar .hide-sm { display: none; } }
+/* added with the bigger editor */
+.bar { gap: .4rem; } .bar button { padding: .38rem .62rem; font-size: .9rem; } .bar select { max-width: 17rem; flex: 1 1 11rem; }
+#sel.block { outline: 2px solid #a8843e; outline-offset: 2px; }
+#tools .tag { color: #e7cf9c; font-size: .8rem; padding: .35rem .4rem; align-self: center; }
+.panel.wide { width: min(58rem, 100%); }
+.tabs { display: flex; gap: .4rem; margin: 0 0 1rem; flex-wrap: wrap; }
+.tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.check { display: grid; grid-template-columns: 1.6rem 1fr; gap: .2rem .5rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.check .mark { font-weight: 700; text-align: center; border-radius: 50%; width: 1.4rem; height: 1.4rem; line-height: 1.4rem; font-size: .85rem; }
+.check.ok .mark { background: #dbe8e1; color: var(--ok); }
+.check.warn .mark { background: #f4e5c8; color: var(--warn); }
+.check.info .mark { background: #dde3ee; color: var(--lapis); }
+.check b { display: block; }
+.check .d { grid-column: 2; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; margin: .4rem 0 .2rem; }
+.choices button { text-align: left; padding: .6rem .7rem; }
+.choices button small { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+.modal.wide { width: min(46rem, 100%); }
+.modal label.l { display: block; font-weight: 600; margin: .8rem 0 .3rem; }
+.modal select, .modal input[type=datetime-local], .modal input[type=date], .modal input[type=url] { width: 100%; padding: .55rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.modal .note { font-size: .88rem; color: var(--muted); margin: .3rem 0 0; }
+.modal .warnbox { background: #fbf4e6; border: 1px solid #e6cf9f; color: var(--warn); border-radius: 8px; padding: .55rem .7rem; margin: .6rem 0 0; font-size: .92rem; }
+.radios label { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin: .35rem 0; }
+.swatches { display: flex; flex-wrap: wrap; gap: .4rem; }
+.swatches button { width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%; border: 2px solid var(--line); }
+.swatches button[aria-pressed=true] { border-color: var(--ink); box-shadow: 0 0 0 2px #fff inset; }
+.swatches .none { background: #fff linear-gradient(135deg, transparent 46%, var(--red) 46% 54%, transparent 54%); }
+.crop-wrap { position: relative; margin: .6rem auto 0; user-select: none; touch-action: none; background: #222; border-radius: 8px; overflow: hidden; }
+.crop-wrap canvas { display: block; }
+.crop-box { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,.5); cursor: move; }
+.crop-box i { position: absolute; width: 14px; height: 14px; background: #fff; border-radius: 3px; }
+.crop-box i[data-h=nw] { left: -8px; top: -8px; cursor: nwse-resize; } .crop-box i[data-h=ne] { right: -8px; top: -8px; cursor: nesw-resize; }
+.crop-box i[data-h=sw] { left: -8px; bottom: -8px; cursor: nesw-resize; } .crop-box i[data-h=se] { right: -8px; bottom: -8px; cursor: nwse-resize; }
+.croprow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .6rem; }
+.croprow button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.hit { border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; margin: 0 0 .4rem; font-size: .92rem; }
+.hit mark { background: #f4e5c8; padding: 0 .1em; }
+.hit .pg { font-size: .78rem; color: var(--muted); }
+.post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.post-grid .full { grid-column: 1 / -1; }
+.field input[type=text], .field input[type=date], .field input[type=datetime-local], .field select { width: 100%; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.rte-bar { display: flex; flex-wrap: wrap; gap: .3rem; padding: .4rem; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--paper); position: sticky; top: -1rem; z-index: 2; }
+.rte-bar button { padding: .3rem .55rem; font-size: .88rem; }
+.rte { min-height: 18rem; border: 1px solid var(--line); border-radius: 0 0 8px 8px; padding: .8rem 1rem; background: #fff; font: 17px/1.6 Georgia, serif; outline: none; }
+.rte h2 { font: 500 1.5rem/1.25 Georgia, serif; margin: 1.2rem 0 .4rem; } .rte h3 { font: 500 1.2rem/1.3 Georgia, serif; margin: 1rem 0 .3rem; }
+.rte p { margin: 0 0 .8rem; } .rte img { max-width: 100%; height: auto; border-radius: 8px; display: block; }
+.rte figure { margin: 1rem 0; } .rte .video-embed, .rte .video-file { margin: 1rem 0; background: #222; color: #fff; border-radius: 8px; padding: 1rem; font: 14px var(--sans); }
+.rte:empty::before { content: "Write your post here. Use Heading for section titles."; color: var(--muted); }
+.thumb { display: flex; gap: .7rem; align-items: center; }
+.thumb img { width: 6rem; height: 4.5rem; object-fit: cover; border-radius: 6px; }
+.list-row { display: flex; gap: .5rem; align-items: flex-start; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; margin: 0 0 .5rem; }
+.list-row .t { flex: 1; min-width: 0; overflow-wrap: anywhere; } .list-row .t small { display: block; color: var(--muted); }
+.list-row .b { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: flex-end; }
+h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:first-child { margin-top: 0; }
+@media (max-width: 640px) { .post-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -98,7 +153,7 @@ button:disabled { opacity: .5; cursor: default; }
 <section id="signin" hidden>
   <div class="card">
     <h1>Edit your website</h1>
-    <p>Sign in with your GitHub key to change words and photos on fulllotushealth.com. The key stays in this browser only.</p>
+    <p>Sign in with your GitHub key to change fulllotushealth.com. The key stays in this browser, so you only do this once on each browser.</p>
     <form id="signin-form" autocomplete="off">
       <label for="key">GitHub key</label>
       <input id="key" type="password" spellcheck="false" autocomplete="off" placeholder="github_pat_…" required>
@@ -108,7 +163,7 @@ button:disabled { opacity: .5; cursor: default; }
       <summary>How to make a key (once)</summary>
       <ol>
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, Fine-grained token</a>, signed in as roozbehtea.</li>
-        <li>Name it "Website editor" and pick an expiration (one year is fine).</li>
+        <li>Name it "Website editor" and pick the longest expiration, or No expiration if it's offered.</li>
         <li>Under Repository access choose <b>Only select repositories</b> and pick <b>fulllotushealth</b>.</li>
         <li>Under Permissions, Repository permissions, set <b>Contents</b> to <b>Read and write</b>. Leave everything else as it is.</li>
         <li>Press Generate token, copy it, and paste it above.</li>
@@ -120,11 +175,14 @@ button:disabled { opacity: .5; cursor: default; }
 <div id="app" hidden>
   <div class="bar">
     <span class="brand">Edit the site</span>
-    <label class="hide-sm" for="page" style="position:absolute;left:-9999px">Page</label>
     <select id="page" aria-label="Page to edit"></select>
     <button id="btn-view" type="button" class="hide-sm" title="Switch between computer and phone width">Phone view</button>
     <button id="btn-meta" type="button">Google title</button>
+    <button id="btn-check" type="button">Page check</button>
+    <button id="btn-find" type="button">Find and replace</button>
+    <button id="btn-post" type="button">New blog post</button>
     <span class="grow"></span>
+    <button id="btn-history" type="button">History</button>
     <button id="btn-changes" type="button">Changes<span class="count" id="count">0</span></button>
     <button id="btn-publish" type="button" class="primary" disabled>Publish</button>
     <button id="btn-out" type="button" class="quiet hide-sm" title="Forget the key in this browser">Sign out</button>
@@ -155,8 +213,47 @@ button:disabled { opacity: .5; cursor: default; }
   <div class="foot"><button type="button" data-close>Cancel</button><button type="button" class="primary" id="btn-meta-save">Keep these words</button></div>
 </aside>
 
+<aside class="panel" id="panel-check" hidden aria-label="Page check">
+  <header><h2>Page check for Google</h2><button type="button" class="quiet" data-close>Close</button></header>
+  <div class="body" id="check-list"></div>
+</aside>
+
+<aside class="panel" id="panel-history" hidden aria-label="History">
+  <header><h2>History</h2><button type="button" class="quiet" data-close>Close</button></header>
+  <div class="body" id="history-list"></div>
+</aside>
+
+<aside class="panel wide" id="panel-post" hidden aria-label="Blog post">
+  <header><h2 id="post-h">New blog post</h2><button type="button" class="quiet" id="post-close">Close</button></header>
+  <div class="body">
+    <div class="post-grid">
+      <div class="field full"><label for="post-title">Headline</label><input type="text" id="post-title"><div class="hint" id="post-title-n">Aim for 60 characters or fewer.</div></div>
+      <div class="field full"><label for="post-desc">Short description for Google and link previews</label><textarea id="post-desc" rows="2"></textarea><div class="hint" id="post-desc-n">Aim for 120 to 160 characters.</div></div>
+      <div class="field"><label for="post-date">Date on the post</label><input type="date" id="post-date"></div>
+      <div class="field"><label>Main photo</label><div class="thumb" id="post-photo"><button type="button" id="post-photo-btn">Choose photo</button></div></div>
+    </div>
+    <div class="field">
+      <label id="post-body-l">The post</label>
+      <div class="rte-bar" role="toolbar" aria-label="Formatting">
+        <button type="button" data-cmd="p">Paragraph</button><button type="button" data-cmd="h2">Heading</button><button type="button" data-cmd="h3">Small heading</button>
+        <button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-cmd="link">Link</button>
+        <button type="button" data-cmd="ul">Bullets</button><button type="button" data-cmd="ol">Numbers</button><button type="button" data-cmd="photo">Photo</button><button type="button" data-cmd="video">Video</button>
+      </div>
+      <div class="rte" id="post-body" contenteditable="true" aria-labelledby="post-body-l" spellcheck="true"></div>
+      <div class="hint">Keep patient stories and health details out. Link to your own pages, like /acupuncture, where it helps.</div>
+    </div>
+    <div class="field radios" id="post-when">
+      <label><input type="radio" name="post-when" value="now" checked> Publish now</label>
+      <label><input type="radio" name="post-when" value="later"> Publish later: <input type="datetime-local" id="post-at" style="width:auto"></label>
+      <label><input type="radio" name="post-when" value="draft"> Save as a draft (not on the site)</label>
+    </div>
+  </div>
+  <div class="foot"><span id="post-msg" class="hint" style="margin-right:auto"></span><button type="button" id="post-cancel">Cancel</button><button type="button" class="primary" id="post-save">Publish post</button></div>
+</aside>
+
 <div class="scrim" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" id="modal-box"></div></div>
-<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" hidden>
+<input type="file" id="vfile" accept="video/mp4,video/webm,video/quicktime" hidden>
 
 <script src="https://www.fulllotushealth.com/assets/site-edits.js"></script>
 <script>
@@ -164,38 +261,56 @@ button:disabled { opacity: .5; cursor: default; }
   "use strict";
   var SITE = { pages: [], chrome: [] };   // filled from assets/edit-pages.json in the site repo after sign-in
   var ORIGIN = window.EDIT_SITE || "https://www.fulllotushealth.com";
-  var OWNER = "roozbehtea", REPO = "fulllotushealth", BRANCH = "main";
+  var OWNER = "roozbehtea", REPO = "fulllotushealth", BRANCH = "main", R = "/repos/" + OWNER + "/" + REPO;
   var API = window.EDIT_API || "https://api.github.com";
-  var KEY_STORE = "flh-edit-key", PENDING_STORE = "flh-edit-pending";
+  var KEY_STORE = "flh-edit-key", PENDING_STORE = "flh-edit-pending", POST_STORE = "flh-edit-post";
   var TEXT_TAGS = { H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, P: 1, LI: 1, BLOCKQUOTE: 1, FIGCAPTION: 1, DT: 1, DD: 1, TD: 1, TH: 1, SUMMARY: 1, CAPTION: 1, LABEL: 1 };
   var INLINE_TAGS = { A: 1, BUTTON: 1, SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, SMALL: 1 };
   var BLOCK_INSIDE = "p,div,section,article,ul,ol,dl,table,h1,h2,h3,h4,h5,h6,figure,form,blockquote,header,footer,nav,details";
   var NOT_ANCHOR = { LI: 1, DT: 1, DD: 1, TD: 1, TH: 1, TR: 1, SUMMARY: 1, CAPTION: 1, FIGCAPTION: 1, A: 1, SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, SMALL: 1, LABEL: 1, BUTTON: 1 };
+  var BLOCKS = { SECTION: "Section", DIV: "Box", ARTICLE: "Box", ASIDE: "Box", FIGURE: "Photo", UL: "List", OL: "List", DL: "List", DETAILS: "Question", FORM: "Form", BLOCKQUOTE: "Quote", TABLE: "Table", P: "Paragraph", VIDEO: "Video", H1: "Heading", H2: "Heading", H3: "Heading", H4: "Heading", LI: "List item", NAV: "Box", HEADER: "Box" };
   var $ = function (id) { return document.getElementById(id); };
   var SE = window.SiteEdits;
 
-  var token = localStorage.getItem(KEY_STORE) || "";
+  var store = (function () { try { localStorage.setItem("flh-t", "1"); localStorage.removeItem("flh-t"); return localStorage; } catch (e) { var m = {}; return { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; } })();
+  var token = store.getItem(KEY_STORE) || "";
   var pending = [];
-  try { pending = JSON.parse(localStorage.getItem(PENDING_STORE) || "[]"); } catch (e) { pending = []; }
+  try { pending = JSON.parse(store.getItem(PENDING_STORE) || "[]"); } catch (e) { pending = []; }
   var stuck = {};            // edit id -> true when it no longer fits the page
   var current = null;        // { path, rel, source, html, doc }
-  var editing = null;        // { el, before, edit }
-  var picked = null;         // selected image or block
-  var blobUrls = {};         // photo name -> object URL
+  var editing = null;        // { el, before, loc, root }
+  var picked = null;         // selected photo
+  var block = null;          // selected section or box
+  var blobUrls = {};         // photo or video name -> object URL
+  var blobPaths = {};        // object URL -> the site address it will have
+  var treeCache = {};        // commit sha -> { path: size }
 
   /* ---------- small helpers ---------- */
-  function savePending() { localStorage.setItem(PENDING_STORE, JSON.stringify(pending)); refreshCount(); }
+  function savePending() { store.setItem(PENDING_STORE, JSON.stringify(pending)); refreshCount(); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function now() { return new Date().toISOString(); }
   function show(msg, bad, ms) {
     var s = $("status"); s.innerHTML = msg; s.className = "status" + (bad ? " bad" : ""); s.hidden = false;
     clearTimeout(show.t); if (ms !== 0) show.t = setTimeout(function () { s.hidden = true; }, ms || 4000);
   }
   function escHtml(s) { return SE.esc(s); }
   function short(s, n) { s = s || ""; n = n || 90; return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
+  function titleOf(p) { return p.title.replace(/\s*\|\s*Full Lotus Health\s*$/, ""); }
   function pageLabel(path) {
     if (path === "*") return "Every page (header and footer)";
     var p = SITE.pages.filter(function (x) { return x.path === path; })[0];
-    return p ? p.title.replace(/\s*\|\s*Full Lotus Health\s*$/, "") + " (" + path + ")" : path;
+    return p ? titleOf(p) + " (" + path + ")" : path;
+  }
+  function when(iso) {
+    var d = new Date(iso);
+    return d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+  function localInput(d) { var p = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()); }
+  function today() { var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+  function push(edit, extra) {
+    var e = Object.assign({ id: uid(), at: now() }, edit, extra || {});
+    pending.push(e); return e;
   }
 
   /* ---------- GitHub ---------- */
@@ -204,21 +319,77 @@ button:disabled { opacity: .5; cursor: default; }
     if (body !== undefined) headers["Content-Type"] = "application/json";
     return fetch(API + path, { method: method, headers: headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store" })
       .then(function (r) {
-        if (accept === "raw") return r.ok ? r.text() : r.status === 404 ? null : Promise.reject(r);
         if (!r.ok) return Promise.reject(r);
         return r.status === 204 ? null : r.json();
       });
   }
+  function contentsUrl(path, ref) { return API + R + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(ref); }
+  function rawHeaders() { return { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" }; }
   gh.rawText = function (path, ref) {
-    var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" };
-    return fetch(API + "/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(ref), { headers: headers, cache: "no-store" })
+    return fetch(contentsUrl(path, ref), { headers: rawHeaders(), cache: "no-store" })
       .then(function (r) { if (r.status === 404) return null; if (!r.ok) return Promise.reject(r); return r.text(); });
   };
-  function headSha() { return gh("GET", "/repos/" + OWNER + "/" + REPO + "/git/ref/heads/" + BRANCH).then(function (r) { return r.object.sha; }); }
+  gh.rawBlob = function (path, ref) {
+    return fetch(contentsUrl(path, ref), { headers: rawHeaders(), cache: "no-store" })
+      .then(function (r) { if (r.status === 404) return null; if (!r.ok) return Promise.reject(r); return r.blob(); });
+  };
+  function headSha() { return gh("GET", R + "/git/ref/heads/" + BRANCH).then(function (r) { return r.object.sha; }); }
+  function tree(sha) {   // every file in the site at a commit, with its size
+    if (treeCache[sha]) return Promise.resolve(treeCache[sha]);
+    return gh("GET", R + "/git/trees/" + sha + "?recursive=1").then(function (t) {
+      var out = {}; (t.tree || []).forEach(function (x) { if (x.type === "blob") out[x.path] = x.size || 0; });
+      treeCache[sha] = out; return out;
+    });
+  }
+  function readLog(sha) {
+    return gh.rawText("_src/site-edits.json", sha).then(function (t) {
+      var log = null; try { log = t ? JSON.parse(t) : null; } catch (e) { log = null; }
+      if (!log || !Array.isArray(log.edits)) log = { about: "Hand edits made on /edit. build.py applies them over the built pages (see _src/site_edits.py).", edits: [] };
+      return log;
+    });
+  }
+  function logText(log) { return JSON.stringify(log, null, 1) + "\n"; }
+  function b64(blob) {
+    return new Promise(function (res) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(",")[1]); }; r.readAsDataURL(blob); });
+  }
+  /* One commit on main: text files ({path: text or null to delete}) and media files (from this browser). Retries if main moved. */
+  function commit(build, message, attempt) {
+    attempt = attempt || 1;
+    var sha, baseTree;
+    return headSha().then(function (s) { sha = s; return gh("GET", R + "/git/commits/" + sha); }).then(function (c) {
+      baseTree = c.tree.sha;
+      return build(sha);
+    }).then(function (plan) {
+      var tree = [];
+      Object.keys(plan.text || {}).forEach(function (p) {
+        var v = plan.text[p];
+        tree.push(v === null ? { path: p, mode: "100644", type: "blob", sha: null } : { path: p, mode: "100644", type: "blob", content: v });
+      });
+      return (plan.media || []).reduce(function (q, f) {
+        return q.then(function () { return b64(f.blob); }).then(function (data) { return gh("POST", R + "/git/blobs", { content: data, encoding: "base64" }); })
+          .then(function (bl) { tree.push({ path: f.path, mode: "100644", type: "blob", sha: bl.sha }); });
+      }, Promise.resolve()).then(function () {
+        if (!tree.length) throw { nothing: true };
+        return gh("POST", R + "/git/trees", { base_tree: baseTree, tree: tree });
+      }).then(function (t) {
+        return gh("POST", R + "/git/commits", { message: typeof message === "function" ? message(plan) : message, tree: t.sha, parents: [sha] });
+      }).then(function (c) {
+        return gh("PATCH", R + "/git/refs/heads/" + BRANCH, { sha: c.sha, force: false }).then(function () { return Object.assign({ commit: c.sha }, plan); });
+      });
+    }).catch(function (err) {
+      if (err && err.status === 422 && attempt < 4) return commit(build, message, attempt + 1);
+      throw err;
+    });
+  }
+  function ghError(err, fallback) {
+    if (err && err.status === 401) return "GitHub stopped accepting the key. Sign out and in again.";
+    if (err && err.status === 403) return "This key isn't allowed to change the website. Make a key with Contents set to Read and write.";
+    return (err && err.message) || fallback || "That didn't work. Your work is still here; try again in a minute.";
+  }
 
   function checkKey(k) {
     token = k;
-    return Promise.all([gh("GET", "/user"), gh("GET", "/repos/" + OWNER + "/" + REPO)]).then(function (res) {
+    return Promise.all([gh("GET", "/user"), gh("GET", R)]).then(function (res) {
       var user = res[0], repo = res[1];
       if (user.login.toLowerCase() !== OWNER) throw new Error("This key belongs to " + user.login + ", not " + OWNER + ".");
       if (repo.permissions && repo.permissions.push === false) throw new Error("This key can't change the website.");
@@ -228,7 +399,7 @@ button:disabled { opacity: .5; cursor: default; }
     });
   }
 
-  /* ---------- photos kept in this browser until published ---------- */
+  /* ---------- photos, GIFs and videos kept in this browser until published ---------- */
   var idb = null;
   function db() {
     if (idb) return idb;
@@ -242,48 +413,89 @@ button:disabled { opacity: .5; cursor: default; }
   function putPhoto(p) { return db().then(function (d) { return new Promise(function (res, rej) { var t = d.transaction("photos", "readwrite"); t.objectStore("photos").put(p); t.oncomplete = res; t.onerror = function () { rej(t.error); }; }); }); }
   function getPhoto(name) { return db().then(function (d) { return new Promise(function (res) { var q = d.transaction("photos").objectStore("photos").get(name); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; }); }); }
   function delPhoto(name) { return db().then(function (d) { return new Promise(function (res) { var t = d.transaction("photos", "readwrite"); t.objectStore("photos").delete(name); t.oncomplete = res; t.onerror = res; }); }); }
-  function photoNames(edit) {
-    var s = (edit.html || "") + " " + (edit.attrs ? (edit.attrs.src || "") + " " + (edit.attrs.srcset || "") : "");
-    var out = {}, m, re = /\/assets\/photos\/(hand-[a-z0-9]+)(?:-\d+)?\.(?:jpg|webp)/g;
-    while ((m = re.exec(s))) out[m[1]] = 1;
+  var MEDIA_RE = /\/assets\/(?:photos|video)\/(hand-[a-z0-9]+)(?:-\d+)?\.(?:jpg|webp|gif|mp4|webm|mov)/g;
+  function mediaNames(text) {
+    var out = {}, m; MEDIA_RE.lastIndex = 0;
+    while ((m = MEDIA_RE.exec(text || ""))) out[m[1]] = 1;
     return Object.keys(out);
   }
+  function photoNames(edit) {
+    var s = (edit.html || "") + " " + (edit.attrs ? Object.keys(edit.attrs).map(function (k) { return edit.attrs[k] || ""; }).join(" ") : "");
+    return mediaNames(s);
+  }
+  function mainFile(p) { return p.video ? p.video : p.gif ? p.gif : p.jpg; }
+  function mediaPath(p) { return p.video ? "/assets/video/" + p.name + "." + p.ext : "/assets/photos/" + p.name + (p.gif ? ".gif" : ".jpg"); }
+  function mediaFiles(p) {
+    var files = [{ path: mediaPath(p).slice(1), blob: mainFile(p) }];
+    (p.webps || []).forEach(function (x) { files.push({ path: "assets/photos/" + p.name + "-" + x.w + ".webp", blob: x.blob }); });
+    return files;
+  }
+  function setBlob(p) { var u = URL.createObjectURL(mainFile(p)); blobUrls[p.name] = u; blobPaths[u] = mediaPath(p); return u; }
   function blobUrl(name) {
     if (blobUrls[name]) return Promise.resolve(blobUrls[name]);
-    return getPhoto(name).then(function (p) { if (!p) return null; blobUrls[name] = URL.createObjectURL(p.jpg); return blobUrls[name]; });
+    return getPhoto(name).then(function (p) { return p ? setBlob(p) : null; });
+  }
+  function filesMaybe(names) {   // like filesFor, skipping media already on the site
+    return Promise.all(names.map(getPhoto)).then(function (list) {
+      return list.reduce(function (all, ph) { return ph ? all.concat(mediaFiles(ph)) : all; }, []);
+    });
+  }
+  function filesFor(names) {   // everything to upload for these media names
+    return names.reduce(function (q, name) {
+      return q.then(function (all) {
+        return getPhoto(name).then(function (ph) {
+          if (!ph) throw new Error("A new photo or video is missing from this browser. Undo it and add it again.");
+          return all.concat(mediaFiles(ph));
+        });
+      });
+    }, Promise.resolve([]));
+  }
+  function stamp() {
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    return "hand-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "t" + pad(d.getHours()) + pad(d.getMinutes()) + Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 3);
   }
 
   function canvasBlob(canvas, type, q) { return new Promise(function (res) { canvas.toBlob(res, type, q); }); }
-  function makePhoto(file) {
+  function openImage(file) {
     var load = window.createImageBitmap ? createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () { return createImageBitmap(file); }) : Promise.reject();
     return load.catch(function () {
       return new Promise(function (res, rej) { var img = new Image(); img.onload = function () { res(img); }; img.onerror = function () { rej(new Error("This photo type can't be opened here. Try a JPG.")); }; img.src = URL.createObjectURL(file); });
-    }).then(function (bmp) {
-      var w0 = bmp.width, h0 = bmp.height, W = Math.min(1600, w0), H = Math.round(h0 * W / w0);
-      var c = document.createElement("canvas"); c.width = W; c.height = H;
-      var g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(bmp, 0, 0, W, H);
-      var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
-      var name = "hand-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "t" + pad(d.getHours()) + pad(d.getMinutes()) + Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 3);
-      return canvasBlob(c, "image/jpeg", 0.85).then(function (jpg) {
-        var widths = [], tw;
-        [640, 1024, 1600].some(function (x) { tw = x > W ? W : x; widths.push(tw); return tw === W; });
-        var webps = [];
-        return widths.reduce(function (p, w) {
-          return p.then(function () {
-            if (webps === null) return;
-            var cc = document.createElement("canvas"); cc.width = w; cc.height = Math.round(H * w / W);
-            var gg = cc.getContext("2d"); gg.imageSmoothingQuality = "high"; gg.drawImage(c, 0, 0, cc.width, cc.height);
-            return canvasBlob(cc, "image/webp", 0.78).then(function (b) { if (!b || b.type !== "image/webp") webps = null; else webps.push({ w: w, blob: b }); });
-          });
-        }, Promise.resolve()).then(function () {
-          return { name: name, jpg: jpg, webps: webps || [], w: W, h: H };
+    });
+  }
+  /* src: a canvas or image with the final crop. Makes the 1600px JPG and the WebP sizes. */
+  function makePhoto(src) {
+    var w0 = src.width, h0 = src.height, W = Math.min(1600, w0), H = Math.round(h0 * W / w0);
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(src, 0, 0, W, H);
+    var name = stamp();
+    return canvasBlob(c, "image/jpeg", 0.85).then(function (jpg) {
+      var widths = [], tw;
+      [640, 1024, 1600].some(function (x) { tw = x > W ? W : x; widths.push(tw); return tw === W; });
+      var webps = [];
+      return widths.reduce(function (p, w) {
+        return p.then(function () {
+          if (webps === null) return;
+          var cc = document.createElement("canvas"); cc.width = w; cc.height = Math.round(H * w / W);
+          var gg = cc.getContext("2d"); gg.imageSmoothingQuality = "high"; gg.drawImage(c, 0, 0, cc.width, cc.height);
+          return canvasBlob(cc, "image/webp", 0.78).then(function (b) { if (!b || b.type !== "image/webp") webps = null; else webps.push({ w: w, blob: b }); });
         });
+      }, Promise.resolve()).then(function () {
+        return { name: name, jpg: jpg, webps: webps || [], w: W, h: H, light: lightness(c) };
       });
     });
   }
+  function lightness(canvas) {   // 0 dark to 1 light, for picking word colour over a photo
+    try {
+      var s = document.createElement("canvas"); s.width = 24; s.height = 24;
+      var g = s.getContext("2d"); g.drawImage(canvas, 0, 0, 24, 24);
+      var d = g.getImageData(0, 0, 24, 24).data, t = 0;
+      for (var i = 0; i < d.length; i += 4) t += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+      return t / (d.length / 4);
+    } catch (e) { return 0.5; }
+  }
   function photoAttrs(p, alt) {
-    var a = { src: "/assets/photos/" + p.name + ".jpg", alt: alt, width: String(p.w), height: String(p.h) };
-    a.srcset = p.webps.length ? p.webps.map(function (x) { return "/assets/photos/" + p.name + "-" + x.w + ".webp " + x.w + "w"; }).join(", ") : null;
+    var a = { src: mediaPath(p), alt: alt, width: String(p.w), height: String(p.h) };
+    a.srcset = p.webps && p.webps.length ? p.webps.map(function (x) { return "/assets/photos/" + p.name + "-" + x.w + ".webp " + x.w + "w"; }).join(", ") : null;
     return a;
   }
   function figureHtml(p, alt) {
@@ -292,14 +504,151 @@ button:disabled { opacity: .5; cursor: default; }
       ' alt="' + escHtml(alt) + '" width="' + p.w + '" height="' + p.h + '" loading="lazy"></figure>';
   }
 
+  /* Choose a photo or GIF, crop and turn it, and keep it in this browser.
+   * opts.gif: GIFs allowed (they keep their motion, so they can't be cropped). */
+  function choosePhoto(cb, opts) {
+    opts = opts || {};
+    var f = $("file"); f.value = "";
+    f.accept = "image/jpeg,image/png,image/webp,image/heic,image/heif" + (opts.gif === false ? "" : ",image/gif");
+    f.onchange = function () {
+      var file = f.files && f.files[0]; if (!file) return;
+      if (file.type === "image/gif") return takeGif(file, cb);
+      show("Opening the photo…", false, 0);
+      openImage(file).then(function (bmp) {
+        $("status").hidden = true;
+        cropper(bmp, opts, function (canvas) {
+          show("Getting the photo ready…", false, 0);
+          makePhoto(canvas).then(function (p) { return putPhoto(p).then(function () { return p; }); }).then(function (p) {
+            $("status").hidden = true; setBlob(p); cb(p);
+          }, function (err) { show((err && err.message) || "Couldn't get that photo ready. Try a JPG.", true, 6000); });
+        });
+      }, function (err) { show((err && err.message) || "Couldn't open that photo. Try a JPG.", true, 6000); });
+    };
+    f.click();
+  }
+  function takeGif(file, cb) {
+    var mb = file.size / 1048576;
+    if (mb > 20) { show("This GIF is " + mb.toFixed(1) + " MB, which is too big for a web page. Try one under 5 MB.", true, 8000); return; }
+    function go() {
+      openImage(file).then(function (bmp) {
+        var p = { name: stamp(), gif: file, w: bmp.width, h: bmp.height, webps: [], light: lightness(bmp) };
+        return putPhoto(p).then(function () { setBlob(p); cb(p); });
+      }).catch(function () { show("Couldn't open that GIF.", true, 6000); });
+    }
+    if (mb <= 5) return go();
+    modal("<h2 id='modal-h'>This GIF is " + mb.toFixed(1) + " MB</h2><p>GIFs this size make the page slow to load, especially on phones. Under 5 MB is better.</p><div class='row'><button type='button' data-no>Pick another</button><button type='button' class='primary' data-yes>Use it anyway</button></div>", go);
+  }
+
+  /* ---------- crop and turn ---------- */
+  var ASPECTS = [["Whole photo", 0], ["Free", -1], ["Square", 1], ["4:3", 4 / 3], ["3:2", 3 / 2], ["16:9", 16 / 9], ["Tall 4:5", 4 / 5], ["Tall 2:3", 2 / 3]];
+  function cropper(bmp, opts, done) {
+    var src = document.createElement("canvas"); src.width = bmp.width; src.height = bmp.height; src.getContext("2d").drawImage(bmp, 0, 0);
+    var aspect = 0, rect = null, scale = 1, disp, wrap, boxEl;
+    modal("<h2 id='modal-h'>" + (opts.title || "Crop or turn the photo") + "</h2><p>Drag the box to choose what shows, or keep the whole photo.</p>" +
+      "<div class='croprow' id='c-aspects'></div><div class='crop-wrap' id='c-wrap'><canvas id='c-canvas'></canvas><div class='crop-box' id='c-box'><i data-h='nw'></i><i data-h='ne'></i><i data-h='sw'></i><i data-h='se'></i></div></div>" +
+      "<div class='croprow'><button type='button' id='c-left'>Turn left</button><button type='button' id='c-right'>Turn right</button></div>" +
+      "<div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Use photo</button></div>",
+      function () {
+        var r = rect, out = document.createElement("canvas");
+        out.width = Math.max(1, Math.round(r.w)); out.height = Math.max(1, Math.round(r.h));
+        out.getContext("2d").drawImage(src, r.x, r.y, r.w, r.h, 0, 0, out.width, out.height);
+        done(out);
+      }, null, "wide");
+    var row = $("c-aspects");
+    ASPECTS.forEach(function (a) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = a[0]; b.setAttribute("aria-pressed", String(a[1] === aspect));
+      b.onclick = function () { aspect = a[1]; row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); resetRect(); draw(); };
+      row.appendChild(b);
+    });
+    wrap = $("c-wrap"); boxEl = $("c-box");
+    function layout() {
+      disp = $("c-canvas");
+      var maxW = Math.min(wrap.parentNode.clientWidth || 600, 680), maxH = Math.min(window.innerHeight * 0.55, 460);
+      scale = Math.min(maxW / src.width, maxH / src.height, 1);
+      disp.width = Math.round(src.width * scale); disp.height = Math.round(src.height * scale);
+      wrap.style.width = disp.width + "px"; wrap.style.height = disp.height + "px";
+      disp.getContext("2d").drawImage(src, 0, 0, disp.width, disp.height);
+    }
+    function resetRect() {
+      var W = src.width, H = src.height;
+      if (aspect <= 0) { rect = { x: 0, y: 0, w: W, h: H }; return; }
+      var w = W, h = w / aspect; if (h > H) { h = H; w = h * aspect; }
+      rect = { x: (W - w) / 2, y: (H - h) / 2, w: w, h: h };
+    }
+    function draw() {
+      boxEl.style.left = rect.x * scale + "px"; boxEl.style.top = rect.y * scale + "px";
+      boxEl.style.width = rect.w * scale + "px"; boxEl.style.height = rect.h * scale + "px";
+    }
+    function turn(dir) {
+      var c = document.createElement("canvas"); c.width = src.height; c.height = src.width;
+      var g = c.getContext("2d"); g.translate(c.width / 2, c.height / 2); g.rotate(dir * Math.PI / 2); g.drawImage(src, -src.width / 2, -src.height / 2);
+      src = c; layout(); resetRect(); draw();
+    }
+    $("c-left").onclick = function () { turn(-1); }; $("c-right").onclick = function () { turn(1); };
+    var drag = null;
+    boxEl.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault(); boxEl.setPointerCapture(ev.pointerId);
+      if (aspect === 0) { aspect = -1; row.querySelectorAll("button").forEach(function (x, i) { x.setAttribute("aria-pressed", String(i === 1)); }); }
+      drag = { h: ev.target.dataset.h || "move", x: ev.clientX, y: ev.clientY, r: Object.assign({}, rect) };
+    });
+    boxEl.addEventListener("pointermove", function (ev) {
+      if (!drag) return;
+      var dx = (ev.clientX - drag.x) / scale, dy = (ev.clientY - drag.y) / scale, r = Object.assign({}, drag.r), W = src.width, H = src.height, min = 40;
+      if (drag.h === "move") { r.x = Math.max(0, Math.min(W - r.w, r.x + dx)); r.y = Math.max(0, Math.min(H - r.h, r.y + dy)); }
+      else {
+        var left = drag.h.indexOf("w") >= 0, top = drag.h.indexOf("n") >= 0;
+        var x0 = left ? r.x + dx : r.x, x1 = left ? r.x + r.w : r.x + r.w + dx;
+        var y0 = top ? r.y + dy : r.y, y1 = top ? r.y + r.h : r.y + r.h + dy;
+        x0 = Math.max(0, Math.min(x0, x1 - min)); x1 = Math.min(W, Math.max(x1, x0 + min));
+        y0 = Math.max(0, Math.min(y0, y1 - min)); y1 = Math.min(H, Math.max(y1, y0 + min));
+        if (aspect > 0) {
+          var w = x1 - x0, h = w / aspect;
+          if (top) y0 = y1 - h; else y1 = y0 + h;
+          if (y0 < 0 || y1 > H) { h = top ? y1 : H - y0; if (top) y0 = 0; else y1 = H; w = h * aspect; if (left) x0 = x1 - w; else x1 = x0 + w; }
+        }
+        r = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      }
+      rect = r; draw();
+    });
+    boxEl.addEventListener("pointerup", function () { drag = null; });
+    setTimeout(function () { layout(); resetRect(); draw(); }, 0);
+  }
+
   /* ---------- page loading ---------- */
   function previewHtml(html, path) {
     var out = html.replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, "")
       .replace(/<link rel="preload"[^>]*>/gi, "");
+    // photos, GIFs and videos not yet published show from this browser
+    out = out.replace(/(url\(|src=")\/assets\/(?:photos|video)\/(hand-[a-z0-9]+)(?:-\d+)?\.(?:jpg|webp|gif|mp4|webm|mov)/g, function (all, pre, name) { return blobUrls[name] ? pre + blobUrls[name] : all; });
     var style = "<style>[contenteditable]{outline:none;caret-color:#8b3a3a}" +
-      ".sticky-cta,.flh-chat{display:none!important}a,summary,button,label{cursor:text}</style>";
+      ".sticky-cta,.flh-chat{display:none!important}a,summary,button,label{cursor:text}.video-embed iframe{pointer-events:none}</style>";
     return out.replace(/<head>/i, '<head><base href="' + ORIGIN + path.replace(/[^/]*$/, "") + '">' + style);
   }
+  function mine(path) { return pending.filter(function (e) { return e.page === path || e.page === "*"; }); }
+  function recompute() {
+    if (!current) return [];
+    var pages = {}; pages[current.rel] = current.source;
+    var list = mine(current.path);
+    var failed = SE.applyAll(pages, list, SE.relOf, SITE.chrome.indexOf(current.rel) >= 0 ? [current.rel] : [], Infinity);
+    list.forEach(function (e) { if (e.page === current.path) delete stuck[e.id]; });
+    failed.forEach(function (e) { if (e.page === current.path) stuck[e.id] = true; });
+    current.html = pages[current.rel];
+    return failed;
+  }
+  function render(keep, after) {
+    var frame = $("frame"), y = keep && current.doc && current.doc.defaultView ? current.doc.defaultView.scrollY : 0;
+    var names = {}; pending.forEach(function (e) { photoNames(e).forEach(function (n) { names[n] = 1; }); });
+    Promise.all(Object.keys(names).map(blobUrl)).then(function () {
+      frame.onload = function () {
+        wireFrame(frame.contentDocument);
+        if (y) current.doc.defaultView.scrollTo(0, y);
+        $("loading").hidden = true;
+        if (after) setTimeout(after, 30);
+      };
+      frame.srcdoc = previewHtml(current.html, current.path);
+    });
+  }
+  function refresh(keep, after) { finishEditing(); pick(null); recompute(); render(keep, after); refreshCount(); }
 
   function loadPage(path) {
     finishEditing(); pick(null);
@@ -309,15 +658,9 @@ button:disabled { opacity: .5; cursor: default; }
     history.replaceState(null, "", "#" + path);
     return headSha().then(function (sha) { return gh.rawText(info.rel, sha); }).then(function (src) {
       if (src === null) throw new Error("missing");
-      var pages = {}; pages[info.rel] = src;
-      var mine = pending.filter(function (e) { return e.page === path || e.page === "*"; });
-      var failed = SE.applyAll(pages, mine, SE.relOf, SITE.chrome.indexOf(info.rel) >= 0 ? [info.rel] : []);
-      mine.forEach(function (e) { if (e.page === path) delete stuck[e.id]; });
-      failed.forEach(function (e) { if (e.page === path) stuck[e.id] = true; });
-      current = { path: path, rel: info.rel, source: src, html: pages[info.rel], doc: null };
-      var frame = $("frame");
-      frame.onload = function () { wireFrame(frame.contentDocument); $("loading").hidden = true; };
-      frame.srcdoc = previewHtml(current.html, path);
+      current = { path: path, rel: info.rel, source: src, html: src, doc: null };
+      var failed = recompute();
+      render(false);
       refreshCount();
       if (failed.some(function (e) { return e.page === path; })) show("Some changes on this page no longer fit, because the page changed since. They are marked in Changes.", true, 7000);
     }).catch(function (err) {
@@ -328,13 +671,13 @@ button:disabled { opacity: .5; cursor: default; }
   function wireFrame(doc) {
     current.doc = doc;
     doc.querySelectorAll("main details").forEach(function (d) { d.open = true; });   // answers inside FAQs show, menus stay shut
-    doc.querySelectorAll("img").forEach(function (img) {
-      var src = img.getAttribute("src") || "", m = /^\/assets\/photos\/(hand-[a-z0-9]+)\.jpg$/.exec(src);
-      if (!m) return;
-      img.dataset.editSrc = src;
-      blobUrl(m[1]).then(function (u) { if (u) { img.removeAttribute("srcset"); img.src = u; } });
+    doc.querySelectorAll("img,video").forEach(function (m) {   // new photos show from this browser; remember their site address
+      var src = m.getAttribute("src") || "";
+      if (!blobPaths[src]) return;
+      m.removeAttribute("srcset"); m.dataset.editSrc = blobPaths[src];
     });
-    doc.addEventListener("mouseover", function (ev) { var t = target(ev.target); box($("hover"), t && t !== (editing && editing.el) ? t : null); }, true);
+    ensureEditorCss();
+    doc.addEventListener("mouseover", function (ev) { var t = target(ev.target, ev.altKey); box($("hover"), t && t !== (editing && editing.el) ? t : null); }, true);
     doc.addEventListener("mouseleave", function () { box($("hover"), null); }, true);
     doc.addEventListener("click", onFrameClick, true);
     doc.addEventListener("submit", function (ev) { ev.preventDefault(); }, true);
@@ -346,9 +689,13 @@ button:disabled { opacity: .5; cursor: default; }
 
   /* ---------- picking what to edit ---------- */
   function hasBlockInside(el) { return !!el.querySelector(BLOCK_INSIDE); }
-  function target(node) {
+  function inBody(el) { return el && el !== current.doc.body && el !== current.doc.documentElement && el.tagName !== "MAIN"; }
+  function target(node, wholeBox) {
     if (!node || node.nodeType !== 1) node = node && node.parentElement;
     if (!node || !current || !current.doc) return null;
+    var vid = node.closest(".video-embed,video");
+    if (vid) return vid.closest(".site-header,.site-footer") ? null : vid;
+    if (wholeBox) return blockOf(node);
     if (node.tagName === "IMG") return node.closest(".site-header,.site-footer") ? null : node;
     if (node.closest("iframe,svg,input,select,textarea,.flh-chat")) return null;
     var el = node;
@@ -358,6 +705,14 @@ button:disabled { opacity: .5; cursor: default; }
     el = node;
     if (el && el !== current.doc.body && !hasBlockInside(el) && SE.norm(el.textContent) && /^(DIV|SPAN|P)$/.test(el.tagName)) return el;
     return null;
+  }
+  /* The section or box around something, for moving, copying and backgrounds. */
+  function blockOf(el, bigger) {
+    if (!el) return null;
+    if (el.closest(".site-header,.site-footer")) return null;
+    var b = bigger ? el.parentElement : (el.tagName === "IMG" ? el.closest("figure") || el : el);
+    while (b && inBody(b) && !(BLOCKS[b.tagName] && (bigger || !TEXT_TAGS[b.tagName] || b.tagName === "P" || /^H[1-4]$/.test(b.tagName)))) b = b.parentElement;
+    return b && inBody(b) && !b.closest(".site-header,.site-footer") ? b : null;
   }
 
   function regionOf(el) {
@@ -375,6 +730,19 @@ button:disabled { opacity: .5; cursor: default; }
     if (tag === "img") loc.src = key; else loc.text = key;
     return loc;
   }
+  function domFind(loc) {
+    var root = loc.within ? current.doc.querySelector("." + loc.within) : current.doc;
+    if (!root) return null;
+    var key = loc.tag === "img" ? loc.src : loc.text, list = root.querySelectorAll(loc.tag), n = 0;
+    for (var i = 0; i < list.length; i++) { if (keyOf(list[i]) === key) { if (n === (loc.n || 0)) return list[i]; n++; } }
+    return null;
+  }
+  /* The page's own HTML for an element (not the preview's), for moving and copying it. */
+  function sourceOf(loc) {
+    recompute();
+    var el = SE.find(current.html, loc);
+    return el ? current.html.slice(el.s0, el.e1) : null;
+  }
 
   function box(div, el) {
     if (!el || !el.isConnected) { div.hidden = true; return; }
@@ -387,18 +755,21 @@ button:disabled { opacity: .5; cursor: default; }
     t.hidden = false;
     var r = el.getBoundingClientRect(), f = $("frame").getBoundingClientRect(), s = $("stage").getBoundingClientRect();
     var top = r.top + f.top - s.top - t.offsetHeight - 10;
-    if (top < 6) top = Math.min(r.bottom + f.top - s.top + 10, s.height - t.offsetHeight - 6);
+    if (top < 6) top = Math.min(Math.max(6, r.bottom + f.top - s.top + 10), s.height - t.offsetHeight - 6);
+    if (top < 6) top = 6;
     var left = Math.max(6, Math.min(r.left + f.left - s.left, s.width - t.offsetWidth - 6));
     t.style.top = top + "px"; t.style.left = left + "px";
   }
   function reposition() {
-    var el = editing ? editing.el : picked;
+    var el = editing ? editing.el : picked || block;
+    $("sel").className = block && !editing && !picked ? "block" : "";
     box($("sel"), el); placeTools(el); box($("hover"), null);
   }
 
   function tools(buttons) {
     var t = $("tools"); t.innerHTML = "";
     buttons.forEach(function (b) {
+      if (b[0].charAt(0) === "#") { var s = document.createElement("span"); s.className = "tag"; s.textContent = b[0].slice(1); t.appendChild(s); return; }
       var x = document.createElement("button"); x.type = "button"; x.textContent = b[0]; if (b[2]) x.className = b[2];
       x.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
       x.addEventListener("click", b[1]); t.appendChild(x);
@@ -408,45 +779,308 @@ button:disabled { opacity: .5; cursor: default; }
   function onFrameClick(ev) {
     var a = ev.target.closest && ev.target.closest("a,summary,button,label");
     if (a) ev.preventDefault();
-    var el = target(ev.target);
+    var el = target(ev.target, ev.altKey);
     if (editing && el === editing.el) return;
     finishEditing();
     if (!el) { pick(null); return; }
+    if (ev.altKey || el.tagName === "VIDEO" || (el.classList && el.classList.contains("video-embed"))) { pickBlock(el); return; }
     if (el.tagName === "IMG") { pick(el); return; }
     startEditing(el, ev.clientX, ev.clientY);
   }
 
   function pick(el) {
-    picked = el;
+    picked = el; block = null;
     if (!el) { $("sel").hidden = true; $("tools").hidden = true; return; }
     tools([
       ["Replace photo", function () { choosePhoto(function (p) { askAlt(p, el.getAttribute("alt") || "", function (alt) { replacePhoto(el, p, alt); }); }); }],
+      ["Crop or turn", function () { cropExisting(el); }],
       ["Describe photo", function () { editAlt(el); }],
-      ["Add photo below", function () { addPhotoBelow(el); }],
+      ["Add below", function () { addBelow(anchorFor(el)); }],
+      ["Whole box", function () { pickBlock(blockOf(el, true)); }],
       ["Remove photo", function () { removeEl(el.closest("figure.photo") || el); }, "danger"],
       ["Close", function () { pick(null); }]
     ]);
     reposition();
   }
 
+  /* ---------- sections and boxes ---------- */
+  function pickBlock(el) {
+    finishEditing(); picked = null; block = el;
+    if (!el) { block = null; $("sel").hidden = true; $("tools").hidden = true; show("Sections can be moved, copied or coloured in the page itself, not in the menu or footer.", true); return; }
+    var name = el.classList.contains("video-embed") ? "Video" : (BLOCKS[el.tagName] || "Box");
+    var list = [["#" + name]];
+    var up = blockOf(el, true);
+    if (up) list.push(["Bigger", function () { pickBlock(up); }]);
+    list.push(["Move up", function () { moveBlock(el, -1); }], ["Move down", function () { moveBlock(el, 1); }], ["Copy", function () { copyBlock(el); }]);
+    if (!/^(VIDEO|FIGURE|LI|P|H1|H2|H3|H4)$/.test(el.tagName) && !el.classList.contains("video-embed")) list.push(["Background", function () { background(el); }]);
+    list.push(["Add below", function () { addBelow(el); }], ["Remove", function () { removeEl(el); }, "danger"], ["Close", function () { pickBlock(null); $("sel").hidden = true; $("tools").hidden = true; }]);
+    tools(list); reposition();
+  }
+  function prevEl(el) { var s = el.previousElementSibling; while (s && /^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(s.tagName)) s = s.previousElementSibling; return s; }
+  function nextEl(el) { var s = el.nextElementSibling; while (s && /^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(s.tagName)) s = s.nextElementSibling; return s; }
+  function blockName(el) { return el.classList && el.classList.contains("video-embed") ? "video" : (BLOCKS[el.tagName] || "box").toLowerCase(); }
+  function blockPreview(el) {
+    var h = el.querySelector && el.querySelector("h1,h2,h3,h4"), t = SE.norm((h || el).innerText || (h || el).textContent);
+    return t ? short(t, 90) : "a " + blockName(el);
+  }
+  function moveBlock(el, dir) {
+    var sib = dir < 0 ? prevEl(el) : nextEl(el);
+    if (!sib) { show("This is already the " + (dir < 0 ? "first" : "last") + " thing in its box. Press Bigger to move the whole box.", true, 5000); return; }
+    var loc = locate(el), html = sourceOf(loc);
+    if (!html || !SE.norm(SE.textOf(html)) && !/<(img|iframe|video)\b/i.test(html)) { show("This one can't be moved here.", true); return; }
+    var group = uid(), label = "Moved " + (dir < 0 ? "up" : "down") + ": " + blockPreview(el);
+    push(Object.assign({ kind: "remove", group: group, label: label }, loc));
+    el.remove();
+    var sloc = locate(sib);
+    push(Object.assign({ kind: "insert", html: html, where: dir < 0 ? "before" : "after", group: group, label: label }, sloc));
+    savePending();
+    refresh(true, function () { var s2 = domFind(sloc), moved = s2 && (dir < 0 ? prevEl(s2) : nextEl(s2)); if (moved) pickBlock(moved); });
+    show("Moved. Publish when you're ready.", false, 2000);
+  }
+  function copyBlock(el) {
+    var loc = locate(el), html = sourceOf(loc);
+    if (!html) { show("This one can't be copied here.", true); return; }
+    push(Object.assign({ kind: "insert", html: html, label: "Copied: " + blockPreview(el) }, loc));
+    savePending();
+    refresh(true, function () { var s = domFind(loc), c = s && nextEl(s); if (c) pickBlock(c); });
+    show("Copied just below. Change the words in the copy, or move it.", false, 4000);
+  }
+
+  /* ---------- adding text, buttons, photos and videos ---------- */
+  function anchorFor(el) {
+    if (el.tagName === "IMG") return el.closest("figure") || el;
+    var a = el;
+    while (a.parentElement && a.parentElement !== current.doc.body && NOT_ANCHOR[a.tagName]) a = a.parentElement;
+    return a;
+  }
+  function addBelow(anchor) {
+    if (!anchor || anchor.closest(".site-header,.site-footer")) { show("New things can't go in the menu or footer.", true); return; }
+    var opts = [["text", "Paragraph", "Plain words"], ["h2", "Heading", "A section title"], ["h3", "Small heading", "A smaller title"], ["list", "Bullet list", "Points in a list"],
+      ["button", "Button", "Book, text us, a page"], ["photo", "Photo", "Or a GIF"], ["video", "Video", "YouTube, Vimeo or a file"]];
+    modal("<h2 id='modal-h'>Add below</h2><div class='choices'>" + opts.map(function (o) { return "<button type='button' data-k='" + o[0] + "'>" + o[1] + "<small>" + o[2] + "</small></button>"; }).join("") +
+      "</div><div class='row'><button type='button' data-no>Cancel</button></div>");
+    topBox().querySelectorAll("[data-k]").forEach(function (b) {
+      b.onclick = function () {
+        var k = b.dataset.k; closeModal();
+        if (k === "photo") return addPhotoBelow(anchor);
+        if (k === "video") return addVideo(anchor);
+        if (k === "button") return addButton(anchor);
+        var html = k === "text" ? "<p>New paragraph. Click here to write.</p>" : k === "h2" ? "<h2>New heading</h2>" : k === "h3" ? "<h3>New small heading</h3>" : "<ul class=\"checks\"><li>First point</li></ul>";
+        insertAndEdit(anchor, html, k === "list" ? "Added a list" : k === "text" ? "Added words" : "Added a heading");
+      };
+    });
+  }
+  function insertAndEdit(anchor, html, label) {
+    var loc = locate(anchor);
+    var edit = push(Object.assign({ kind: "insert", html: html, label: label, fresh: true }, loc));
+    savePending();
+    refresh(true, function () {
+      var a = domFind(loc), el = a && nextEl(a);
+      if (!el) return;
+      el.__insert = edit;
+      var first = TEXT_TAGS[el.tagName] ? el : el.querySelector("li,p,h2,h3");
+      if (first) { startEditing(first); var s = current.doc.getSelection(), r = current.doc.createRange(); r.selectNodeContents(first); s.removeAllRanges(); s.addRange(r); }
+    });
+  }
+  function insertRootOf(el) {
+    for (var x = el; x && x !== current.doc.body; x = x.parentElement) if (x.__insert && pending.indexOf(x.__insert) >= 0) return x;
+    return null;
+  }
+  function outerClean(root) {
+    var c = root.cloneNode(true);
+    c.removeAttribute("contenteditable"); c.removeAttribute("spellcheck");
+    c.querySelectorAll("[contenteditable],[spellcheck]").forEach(function (n) { n.removeAttribute("contenteditable"); n.removeAttribute("spellcheck"); });
+    return c.outerHTML;
+  }
+
+  function sitePages() {
+    return SITE.pages.filter(function (p) { return p.path.indexOf("/book/") !== 0 && p.path !== "/404"; }).map(function (p) { return [p.path, titleOf(p)]; });
+  }
+  function phoneLinks() {
+    var sms = current.doc && current.doc.querySelector('a[href^="sms:"]'), tel = current.doc && current.doc.querySelector('a[href^="tel:"]');
+    return { sms: sms ? sms.getAttribute("href") : "", tel: tel ? tel.getAttribute("href") : "" };
+  }
+  function linkPicker(currentHref) {
+    var ph = phoneLinks(), opts = [["/book", "Booking page"]];
+    if (ph.sms) opts.push([ph.sms, "Text message to the clinic"]);
+    if (ph.tel) opts.push([ph.tel, "Phone call to the clinic"]);
+    opts = opts.concat(sitePages());
+    var known = opts.some(function (o) { return o[0] === currentHref; });
+    return "<label class='l' for='m-to'>Goes to</label><select id='m-to'>" + opts.map(function (o) { return "<option value='" + escHtml(o[0]) + "'" + (o[0] === currentHref ? " selected" : "") + ">" + escHtml(o[1]) + (o[0].charAt(0) === "/" ? " (" + escHtml(o[0]) + ")" : "") + "</option>"; }).join("") +
+      "<option value='other'" + (currentHref && !known ? " selected" : "") + ">Another address…</option></select>" +
+      "<input type='text' id='m-url' spellcheck='false' placeholder='https://… or mailto:…' style='margin-top:.5rem;width:100%;padding:.55rem .6rem;border:1px solid var(--line);border-radius:8px' value='" + (currentHref && !known ? escHtml(currentHref) : "") + "'" + (currentHref && !known ? "" : " hidden") + ">";
+  }
+  function wirePicker(box2) { var s = box2.querySelector("#m-to"), u = box2.querySelector("#m-url"); s.onchange = function () { u.hidden = s.value !== "other"; if (!u.hidden) u.focus(); }; }
+  function pickedHref(box2) {
+    var s = box2.querySelector("#m-to").value;
+    if (s !== "other") return s;
+    var url = box2.querySelector("#m-url").value.trim();
+    if (!url) return "";
+    if (!/^(https?:\/\/|\/|mailto:|tel:|sms:|#)/i.test(url)) url = (/@/.test(url) ? "mailto:" : "https://") + url;
+    return url;
+  }
+  function addButton(anchor) {
+    modal("<h2 id='modal-h'>Add a button</h2><label class='l' for='m-words'>Words on the button</label><input type='text' id='m-words' value='Book a visit'>" + linkPicker("/book") +
+      "<label class='l'>Look</label><div class='radios'><label><input type='radio' name='m-look' value='btn' checked> Filled (for the main action)</label><label><input type='radio' name='m-look' value='btn ghost'> Outline (for a second choice)</label></div>" +
+      "<div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Add button</button></div>",
+      function (b) {
+        var words = SE.norm(b.querySelector("#m-words").value), href = pickedHref(b), look = b.querySelector("input[name=m-look]:checked").value;
+        if (!words || !href) return false;
+        var html = '<p class="btn-row"><a class="' + look + '" href="' + escHtml(href) + '">' + escHtml(words) + "</a></p>";
+        var loc = locate(anchor);
+        push(Object.assign({ kind: "insert", html: html, label: "Added a button: " + words }, loc)); savePending();
+        refresh(true); show("Button added. Publish when you're ready.", false, 2500);
+      });
+    wirePicker(topBox());
+  }
+  function videoHtml(url, title) {
+    var m, src = null;
+    if ((m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(url))) src = "https://www.youtube-nocookie.com/embed/" + m[1];
+    else if ((m = /vimeo\.com\/(?:video\/)?(\d+)/i.exec(url))) src = "https://player.vimeo.com/video/" + m[1];
+    if (!src) return null;
+    return '<div class="video-embed"><iframe src="' + src + '" title="' + escHtml(title || "Video") + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  }
+  function chooseVideo(cb) {
+    var f = $("vfile"); f.value = "";
+    f.onchange = function () {
+      var file = f.files && f.files[0]; if (!file) return;
+      var mb = file.size / 1048576;
+      if (mb > 25) { show("This video is " + mb.toFixed(0) + " MB. Files over 25 MB are too big for the site; put it on YouTube and paste the link instead.", true, 9000); return; }
+      var ext = /webm/.test(file.type) ? "webm" : /quicktime/.test(file.type) ? "mov" : "mp4";
+      var p = { name: stamp(), video: file, ext: ext };
+      putPhoto(p).then(function () { setBlob(p); cb(p, mb); });
+    };
+    f.click();
+  }
+  function addVideo(anchor, intoPost) {
+    modal("<h2 id='modal-h'>Add a video</h2><label class='l' for='m-vurl'>YouTube or Vimeo link</label><input type='text' id='m-vurl' spellcheck='false' placeholder='https://www.youtube.com/watch?v=…'>" +
+      "<label class='l' for='m-vt'>What it shows (for people who can't see it)</label><input type='text' id='m-vt' placeholder='Roozbeh explains nanoneedling'>" +
+      "<p class='note'>Or <button type='button' id='m-vfile' style='padding:.2rem .5rem'>upload a video file</button> up to 25 MB. YouTube plays faster for most people.</p>" +
+      "<div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Add video</button></div>",
+      function (b) {
+        var html = videoHtml(b.querySelector("#m-vurl").value.trim(), SE.norm(b.querySelector("#m-vt").value));
+        if (!html) { show("That doesn't look like a YouTube or Vimeo link.", true); return false; }
+        placeVideo(anchor, html, intoPost);
+      });
+    topBox().querySelector("#m-vfile").onclick = function () {
+      var title = SE.norm(topBox().querySelector("#m-vt").value) || "Video"; closeModal();
+      chooseVideo(function (p, mb) {
+        var html = '<video class="video-file" src="' + mediaPath(p) + '" controls playsinline preload="metadata" aria-label="' + escHtml(title) + '"></video>';
+        placeVideo(anchor, html, intoPost);
+        if (mb > 10) show("Added. At " + mb.toFixed(0) + " MB it may load slowly on phones.", false, 6000);
+      });
+    };
+  }
+  function placeVideo(anchor, html, intoPost) {
+    if (intoPost) return intoPost(html);
+    var loc = locate(anchor);
+    push(Object.assign({ kind: "insert", html: html, label: "Added a video" }, loc)); savePending();
+    refresh(true); show("Video added. Publish when you're ready.", false, 2500);
+  }
+
+  /* ---------- section backgrounds ---------- */
+  var SWATCHES = [["#f4ecdf", "Rice paper"], ["#eae0d2", "Sand"], ["#efe3c3", "Gold wash"], ["#ecd6cf", "Cinnabar wash"], ["#d9e3dc", "Jade wash"], ["#d8dfeb", "Lapis wash"], ["#ffffff", "White"],
+    ["#2e4a7a", "Lapis"], ["#8b3a3a", "Cinnabar"], ["#2f5d4e", "Malachite"], ["#a8843e", "Gold"], ["#1e1b18", "Ink"]];
+  function hexLight(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return 1;
+    var n = parseInt(m[1], 16), f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(n >> 16 & 255) + 0.7152 * f(n >> 8 & 255) + 0.0722 * f(n & 255);
+  }
+  function stripBg(style) { return (style || "").split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x && !/^background/i.test(x); }).join(";"); }
+  function stripBgClass(cls) { return (cls || "").split(/\s+/).filter(function (c) { return c && !/^flh-bg/.test(c); }).join(" "); }
+  function background(el) {
+    var loc = locate(el);
+    var orig = { class: el.getAttribute("class") || "", style: el.getAttribute("style") || "" };
+    var hadOurs = /(^|\s)flh-bg/.test(orig.class);
+    var state = { color: null, photo: null, fade: 35, words: "auto" };
+    var box2 = modal("<h2 id='modal-h'>Background for this " + blockName(el) + "</h2>" +
+      "<label class='l'>Colour</label><div class='swatches' id='m-sw'><button type='button' class='none' title='As it was before' aria-label='As it was before' data-c=''></button>" +
+      SWATCHES.map(function (s) { return "<button type='button' title='" + s[1] + "' aria-label='" + s[1] + "' data-c='" + s[0] + "' style='background:" + s[0] + "'></button>"; }).join("") +
+      "<label style='display:flex;align-items:center;gap:.3rem;font-weight:400'><input type='color' id='m-color' value='#efe3c3'> Any colour</label></div>" +
+      "<label class='l'>Photo or GIF</label><div class='thumb' id='m-bgp'><button type='button' id='m-photo'>Choose photo or GIF</button></div>" +
+      "<label class='l' for='m-fade'>Fade the photo so words stand out: <span id='m-fade-n'>35%</span></label><input type='range' id='m-fade' min='0' max='85' value='35' style='width:100%'>" +
+      "<label class='l'>Words</label><div class='radios'><label><input type='radio' name='m-w' value='auto' checked> Pick light or dark for me</label><label><input type='radio' name='m-w' value='light'> Light words</label><label><input type='radio' name='m-w' value='dark'> Dark words</label></div>" +
+      "<div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Keep</button></div>",
+      function () {
+        restore();
+        var a = attrsFor();
+        if (a.class === orig.class && a.style === orig.style) return;
+        push(Object.assign({ kind: "attrs", attrs: { class: a.class || null, style: a.style || null }, label: state.color === "" && !state.photo ? "Background back to how it was: " + blockPreview(el) : "New background: " + blockPreview(el) }, loc));
+        savePending(); refresh(true); show("Background kept. Publish when you're ready.", false, 2500);
+      }, restore, "wide");
+    function attrsFor() {
+      var cls = stripBgClass(orig.class), st = stripBg(orig.style);
+      if (state.color === null && !state.photo) return orig;
+      if (state.color === "" && !state.photo) return hadOurs ? { class: cls, style: st } : orig;
+      var light;
+      if (state.words === "auto") light = state.photo ? state.photo.light < (state.fade > 0 ? 0.62 : 0.55) : hexLight(state.color) < 0.4;
+      else light = state.words === "light";
+      var bg;
+      if (state.photo) {
+        var a = (state.fade / 100).toFixed(2), ov = light ? "rgba(20,18,16," + a + ")" : "rgba(244,236,223," + a + ")";
+        bg = "background-image:" + (state.fade > 0 ? "linear-gradient(" + ov + "," + ov + ")," : "") + "url(" + mediaPath(state.photo) + ");background-color:" + (light ? "#1e1b18" : "#f4ecdf");
+      } else bg = "background-color:" + state.color + ";background-image:none";
+      return { class: (cls + " flh-bg " + (light ? "flh-bg-dark" : "flh-bg-light")).trim(), style: (st ? st + ";" : "") + bg };
+    }
+    function preview() {
+      var a = attrsFor();
+      if (a.class) el.setAttribute("class", a.class); else el.removeAttribute("class");
+      if (a.style) el.setAttribute("style", a.style.replace(/url\(\/assets\/photos\/(hand-[a-z0-9]+)\.(?:jpg|gif)\)/, function (all, n) { return blobUrls[n] ? "url(" + blobUrls[n] + ")" : all; })); else el.removeAttribute("style");
+      ensureEditorCss();
+    }
+    function restore() {
+      if (orig.class) el.setAttribute("class", orig.class); else el.removeAttribute("class");
+      if (orig.style) el.setAttribute("style", orig.style); else el.removeAttribute("style");
+    }
+    function mark(b) { box2.querySelectorAll("#m-sw button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }
+    box2.querySelectorAll("#m-sw [data-c]").forEach(function (b) {
+      b.onclick = function () { state.color = b.dataset.c; state.photo = null; box2.querySelector("#m-bgp").innerHTML = "<button type='button' id='m-photo'>Choose photo or GIF</button>"; wirePhoto(); mark(b); preview(); };
+    });
+    box2.querySelector("#m-color").oninput = function () { state.color = this.value; state.photo = null; mark(null); preview(); };
+    function wirePhoto() {
+      box2.querySelector("#m-photo").onclick = function () {
+        choosePhoto(function (p) {
+          state.photo = p; state.color = null; mark(null);
+          box2.querySelector("#m-bgp").innerHTML = "<img alt='' src='" + blobUrls[p.name] + "'><button type='button' id='m-photo'>Choose another</button>"; wirePhoto(); preview();
+        }, { title: "Crop the background photo" });
+      };
+    }
+    wirePhoto();
+    box2.querySelector("#m-fade").oninput = function () { state.fade = +this.value; box2.querySelector("#m-fade-n").textContent = this.value + "%"; preview(); };
+    box2.querySelectorAll("input[name=m-w]").forEach(function (r) { r.onchange = function () { state.words = r.value; preview(); }; });
+  }
+  function ensureEditorCss() {   // the live site has these rules; the preview may load an older style sheet before publishing
+    if (!current.doc || current.doc.getElementById("flh-ed-css")) return;
+    var s = current.doc.createElement("style"); s.id = "flh-ed-css";
+    s.textContent = ".flh-bg{background-size:cover;background-position:center;background-repeat:no-repeat}.flh-bg-dark,.flh-bg-dark h1,.flh-bg-dark h2,.flh-bg-dark h3,.flh-bg-dark h4,.flh-bg-dark p,.flh-bg-dark li,.flh-bg-dark blockquote,.flh-bg-dark figcaption,.flh-bg-dark summary,.flh-bg-dark cite{color:#f4ecdf}.flh-bg-dark a:not(.btn){color:#e7cf9c}.flh-bg-light,.flh-bg-light h1,.flh-bg-light h2,.flh-bg-light h3,.flh-bg-light h4,.flh-bg-light p,.flh-bg-light li,.flh-bg-light blockquote,.flh-bg-light figcaption,.flh-bg-light summary,.flh-bg-light cite{color:#1e1b18}.flh-bg-light a:not(.btn){color:#8b3a3a}.video-embed{position:relative;aspect-ratio:16/9;margin:1.5rem 0 0;border-radius:12px;overflow:hidden;background:#1e1b18}.video-embed iframe,.video-embed video{position:absolute;inset:0;width:100%;height:100%;border:0}.video-file{display:block;width:100%;height:auto;margin:1.5rem 0 0;border-radius:12px;background:#1e1b18}.btn-row{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem}";
+    current.doc.head.appendChild(s);
+  }
+
   /* ---------- text editing ---------- */
   function startEditing(el, x, y) {
     pick(null);
-    editing = { el: el, before: el.innerHTML, loc: locate(el) };
+    editing = { el: el, before: el.innerHTML, loc: locate(el), root: insertRootOf(el) };
     el.contentEditable = "true"; el.spellcheck = true;
     el.focus();
-    var doc = current.doc, range = doc.caretRangeFromPoint ? doc.caretRangeFromPoint(x, y) : null;
-    if (!range && doc.caretPositionFromPoint) { var p = doc.caretPositionFromPoint(x, y); if (p) { range = doc.createRange(); range.setStart(p.offsetNode, p.offset); } }
-    if (range && el.contains(range.startContainer)) { var s = doc.getSelection(); s.removeAllRanges(); s.addRange(range); }
+    var doc = current.doc;
+    if (x !== undefined) {
+      var range = doc.caretRangeFromPoint ? doc.caretRangeFromPoint(x, y) : null;
+      if (!range && doc.caretPositionFromPoint) { var p = doc.caretPositionFromPoint(x, y); if (p) { range = doc.createRange(); range.setStart(p.offsetNode, p.offset); } }
+      if (range && el.contains(range.startContainer)) { var s = doc.getSelection(); s.removeAllRanges(); s.addRange(range); }
+    }
     var list = [
       ["Bold", function () { doc.execCommand("bold"); }],
       ["Italic", function () { doc.execCommand("italic"); }],
-      ["Link", function () { addLink(); }],
-      ["Add photo below", function () { var target2 = el; finishEditing(); addPhotoBelow(target2); }],
+      ["Link", function () { addLink(); }]
+    ];
+    if (el.tagName === "LI") list.push(["Add item", function () { addItem(el); }]);
+    list.push(
+      ["Add below", function () { var t2 = el; finishEditing(); addBelow(anchorFor(t2)); }],
+      ["Whole box", function () { var t2 = el; finishEditing(); pickBlock(blockOf(t2, true) || blockOf(t2)); }],
       ["Remove", function () { var t2 = el; cancelEditing(); removeEl(t2); }, "danger"],
       ["Undo", function () { cancelEditing(); }],
       ["Done", function () { finishEditing(); }, "done"]
-    ];
+    );
     tools(list); reposition();
   }
 
@@ -466,18 +1100,25 @@ button:disabled { opacity: .5; cursor: default; }
     current.doc.getSelection().removeAllRanges();
     $("tools").hidden = true; $("sel").hidden = true;
     var after = clean(el);
+    if (ed.root) {   // words inside something added in this browser: change the addition itself
+      var ins = ed.root.__insert;
+      if (!SE.norm(el.textContent) && el !== ed.root) { el.remove(); }
+      else el.innerHTML = after;
+      if (!SE.norm(ed.root.textContent)) { pending.splice(pending.indexOf(ins), 1); ed.root.remove(); savePending(); recompute(); return; }
+      ins.html = outerClean(ed.root); ins.at = now(); delete ins.fresh;
+      savePending(); recompute(); return;
+    }
     if (after === ed.before) return;
     if (!SE.norm(el.textContent)) { el.innerHTML = ed.before; removeEl(el); return; }
     el.innerHTML = after;
     var prior = el.__edit && pending.indexOf(el.__edit) >= 0 ? el.__edit : null;
     if (prior) {
       if (SE.norm(SE.textOf(after)) === prior.text && after.replace(/\s+/g, " ") === (prior.origHtml || "").replace(/\s+/g, " ")) { pending.splice(pending.indexOf(prior), 1); el.__edit = null; }
-      else { prior.html = after; prior.at = new Date().toISOString(); }
+      else { prior.html = after; prior.at = now(); }
     } else {
-      var edit = Object.assign({ id: uid(), at: new Date().toISOString(), kind: "text", html: after, origHtml: ed.before }, ed.loc);
-      pending.push(edit); el.__edit = edit;
+      el.__edit = push(Object.assign({ kind: "text", html: after, origHtml: ed.before }, ed.loc));
     }
-    savePending();
+    savePending(); recompute();
     show("Change kept. Publish when you're ready.", false, 2200);
   }
   function cancelEditing() {
@@ -486,13 +1127,26 @@ button:disabled { opacity: .5; cursor: default; }
     ed.el.innerHTML = ed.before; ed.el.removeAttribute("contenteditable");
     $("tools").hidden = true; $("sel").hidden = true;
   }
+  function addItem(li) {
+    var root = editing && editing.root;
+    finishEditing();
+    if (root && root.contains(li) && pending.indexOf(root.__insert) >= 0) {
+      var n = current.doc.createElement("li"); n.textContent = "New point"; li.insertAdjacentElement("afterend", n);
+      root.__insert.html = outerClean(root); savePending(); recompute();
+      startEditing(n); var s = current.doc.getSelection(), r = current.doc.createRange(); r.selectNodeContents(n); s.removeAllRanges(); s.addRange(r);
+      return;
+    }
+    if (!li.isConnected) return;
+    insertAndEdit(li, "<li>New point</li>", "Added a point");
+  }
 
   function onKey(ev) {
-    if (!editing) { if (ev.key === "Escape") pick(null); return; }
+    if (!editing) { if (ev.key === "Escape") { pick(null); pickBlock(null); $("sel").hidden = true; $("tools").hidden = true; } return; }
     if (ev.key === "Escape") { ev.preventDefault(); finishEditing(); return; }
     if (ev.key === "Enter") {
       ev.preventDefault();
       if (ev.shiftKey) current.doc.execCommand("insertLineBreak");
+      else if (editing.el.tagName === "LI") addItem(editing.el);
       else finishEditing();
     }
   }
@@ -503,40 +1157,55 @@ button:disabled { opacity: .5; cursor: default; }
     current.doc.execCommand("insertText", false, text.replace(/\s*\n\s*/g, " "));
   }
 
-  function addLink() {
-    var doc = current.doc, sel = doc.getSelection();
-    if (!sel || sel.isCollapsed) { show("Select the words for the link first.", true); return; }
-    var range = sel.getRangeAt(0).cloneRange();
-    modal("<h2 id='modal-h'>Add a link</h2><p>Paste the address, like /acupuncture or https://….</p><input type='text' id='m-url' spellcheck='false'><div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Add link</button></div>",
-      function (box2) {
-        var url = box2.querySelector("#m-url").value.trim();
-        if (!url) return;
-        if (!/^(https?:\/\/|\/|mailto:|tel:|sms:|#)/i.test(url)) url = "https://" + url;
-        sel.removeAllRanges(); sel.addRange(range); doc.execCommand("createLink", false, url);
-        if (editing) editing.el.focus();
-      }, function () { if (editing) editing.el.focus(); });
+  /* Add a link to the selected words, or change or remove the link the cursor is in. */
+  function addLink(doc, focusEl) {
+    doc = doc || current.doc; focusEl = focusEl || (editing && editing.el);
+    var sel = doc.getSelection();
+    var node = sel && sel.anchorNode, a = node && (node.nodeType === 1 ? node : node.parentElement);
+    a = a && a.closest ? a.closest("a") : null;
+    if (a && focusEl && !focusEl.contains(a) && a !== focusEl) a = null;
+    if (!a && (!sel || sel.isCollapsed)) { show("Select the words for the link first.", true); return; }
+    var range = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+    var box2 = modal("<h2 id='modal-h'>" + (a ? "Change this link" : "Add a link") + "</h2>" + linkPicker(a ? a.getAttribute("href") : "other") +
+      "<div class='row'>" + (a ? "<button type='button' id='m-unlink'>Remove link</button>" : "") + "<button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>" + (a ? "Change link" : "Add link") + "</button></div>",
+      function (b) {
+        var url = pickedHref(b); if (!url) return false;
+        if (a) {
+          if (a === focusEl) { a.setAttribute("href", url); linkAttr(a, url); }
+          else a.setAttribute("href", url);
+        } else { sel.removeAllRanges(); if (range) sel.addRange(range); doc.execCommand("createLink", false, url); }
+        if (focusEl) focusEl.focus();
+      }, function () { if (focusEl) focusEl.focus(); });
+    if (!a) { box2.querySelector("#m-to").value = "other"; box2.querySelector("#m-url").hidden = false; }
+    wirePicker(box2);
+    var un = box2.querySelector("#m-unlink");
+    if (un) un.onclick = function () {
+      closeModal();
+      if (a === focusEl) { show("This whole item is a link. Remove it instead, or change where it goes.", true, 5000); return; }
+      while (a.firstChild) a.parentNode.insertBefore(a.firstChild, a); a.remove(); if (focusEl) focusEl.focus();
+    };
+  }
+  /* The element being edited is itself a link: its address is an attribute, saved on its own. */
+  function linkAttr(a, url) {
+    var ed = editing; finishEditing();
+    var loc = locate(a);
+    push(Object.assign({ kind: "attrs", attrs: { href: url }, label: "Link now goes to " + url }, loc));
+    savePending(); recompute(); show("Link changed. Publish when you're ready.", false, 2500);
+    if (ed) startEditing(a);
   }
 
-  /* ---------- blocks and photos ---------- */
+  /* ---------- removing, photos ---------- */
   function removeEl(el) {
     var loc = locate(el);
-    modal("<h2 id='modal-h'>Remove this from the page?</h2><p>" + escHtml(short(el.tagName === "IMG" || el.tagName === "FIGURE" ? "This photo" : SE.norm(el.textContent), 160)) + "</p><div class='row'><button type='button' data-no>Keep it</button><button type='button' class='primary' data-yes>Remove</button></div>",
+    var what = el.tagName === "IMG" || el.tagName === "FIGURE" ? "This photo" : el.classList.contains("video-embed") || el.tagName === "VIDEO" ? "This video" : short(SE.norm(el.textContent), 160);
+    modal("<h2 id='modal-h'>Remove this from the page?</h2><p>" + escHtml(what) + "</p><div class='row'><button type='button' data-no>Keep it</button><button type='button' class='primary' data-yes>Remove</button></div>",
       function () {
-        var edit = Object.assign({ id: uid(), at: new Date().toISOString(), kind: "remove", preview: el.tagName === "IMG" || el.tagName === "FIGURE" ? "a photo" : short(SE.norm(el.textContent), 120) }, loc);
-        pending.push(edit); savePending(); pick(null); el.remove(); show("Removed. Publish when you're ready.", false, 2200);
+        var root = insertRootOf(el);
+        if (root === el) { pending.splice(pending.indexOf(el.__insert), 1); savePending(); refresh(true); return; }
+        push(Object.assign({ kind: "remove", preview: what === "This photo" ? "a photo" : what === "This video" ? "a video" : short(SE.norm(el.textContent), 120) }, loc));
+        savePending(); pick(null); el.remove(); recompute(); $("sel").hidden = true; $("tools").hidden = true; block = null;
+        show("Removed. Publish when you're ready.", false, 2200);
       });
-  }
-
-  function choosePhoto(cb) {
-    var f = $("file"); f.value = "";
-    f.onchange = function () {
-      var file = f.files && f.files[0]; if (!file) return;
-      show("Getting the photo ready…", false, 0);
-      makePhoto(file).then(function (p) { return putPhoto(p).then(function () { return p; }); }).then(function (p) {
-        $("status").hidden = true; blobUrls[p.name] = URL.createObjectURL(p.jpg); cb(p);
-      }, function (err) { show((err && err.message) || "Couldn't open that photo. Try a JPG.", true, 6000); });
-    };
-    f.click();
   }
   function askAlt(p, current0, cb) {
     modal("<h2 id='modal-h'>Describe the photo</h2><img alt='' src='" + blobUrls[p.name] + "'><p>A short line for people who can't see it, and for Google. For example: Roozbeh pouring tea in the clinic's tea room.</p><input type='text' id='m-alt' value='" + escHtml(current0) + "'><div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Use this photo</button></div>",
@@ -544,67 +1213,263 @@ button:disabled { opacity: .5; cursor: default; }
   }
   function replacePhoto(img, p, alt) {
     var loc = locate(img), attrs = photoAttrs(p, alt);
-    var edit = Object.assign({ id: uid(), at: new Date().toISOString(), kind: "image", attrs: attrs, preview: alt }, loc);
-    pending.push(edit); savePending();
+    push(Object.assign({ kind: "image", attrs: attrs, preview: alt }, loc)); savePending();
     img.removeAttribute("srcset"); img.dataset.editSrc = attrs.src; img.src = blobUrls[p.name];
     img.setAttribute("width", p.w); img.setAttribute("height", p.h); img.alt = alt;
-    pick(null); show("New photo in place. Publish when you're ready.", false, 2500);
+    recompute(); pick(null); show("New photo in place. Publish when you're ready.", false, 2500);
   }
   function editAlt(img) {
     var loc = locate(img), old = img.getAttribute("alt") || "";
     modal("<h2 id='modal-h'>Describe the photo</h2><p>A short line for people who can't see it, and for Google.</p><input type='text' id='m-alt' value='" + escHtml(old) + "'><div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Keep</button></div>",
       function (b) {
         var alt = b.querySelector("#m-alt").value.trim(); if (alt === old) return;
-        pending.push(Object.assign({ id: uid(), at: new Date().toISOString(), kind: "image", attrs: { alt: alt }, preview: alt }, loc));
-        savePending(); img.alt = alt; show("Description kept.", false, 2000);
+        push(Object.assign({ kind: "image", attrs: { alt: alt }, preview: alt }, loc));
+        savePending(); img.alt = alt; recompute(); show("Description kept.", false, 2000);
       });
   }
-  function anchorFor(el) {
-    if (el.tagName === "IMG") return el.closest("figure") || el;
-    var a = el;
-    while (a.parentElement && a.parentElement !== current.doc.body && NOT_ANCHOR[a.tagName]) a = a.parentElement;
-    return a;
-  }
   function addPhotoBelow(el) {
-    var anchor = anchorFor(el);
+    var anchor = el;
     if (anchor.closest(".site-header,.site-footer")) { show("Photos can't go in the menu or footer.", true); return; }
     var loc = locate(anchor);
     choosePhoto(function (p) {
       askAlt(p, "", function (alt) {
-        var html = figureHtml(p, alt);
-        var edit = Object.assign({ id: uid(), at: new Date().toISOString(), kind: "insert", html: html, preview: alt }, loc);
-        pending.push(edit); savePending();
-        var tmp = current.doc.createElement("div"); tmp.innerHTML = html;
-        var fig = tmp.firstChild, img = fig.querySelector("img");
-        img.dataset.editSrc = img.getAttribute("src"); img.removeAttribute("srcset"); img.src = blobUrls[p.name];
-        anchor.insertAdjacentElement("afterend", fig);
-        pick(null); show("Photo added. Publish when you're ready.", false, 2500);
+        push(Object.assign({ kind: "insert", html: figureHtml(p, alt), preview: alt }, loc)); savePending();
+        refresh(true); show("Photo added. Publish when you're ready.", false, 2500);
       });
     });
   }
+  function cropExisting(img) {
+    var src = img.dataset.editSrc || img.getAttribute("src") || "", m = /^\/assets\/photos\/(.+)\.(jpe?g|png|webp)$/i.exec(src);
+    var name = /^\/assets\/photos\/(hand-[a-z0-9]+)\.jpg$/.exec(src);
+    var getting = name && blobUrls[name[1]] ? getPhoto(name[1]).then(function (p) { return p && p.jpg; })
+      : m ? headSha().then(function (sha) { return gh.rawBlob(src.slice(1), sha); }) : Promise.resolve(null);
+    show("Opening the photo…", false, 0);
+    getting.then(function (blob) {
+      if (!blob) throw new Error("This photo can't be cropped here. Replace it with a cropped copy instead.");
+      return openImage(blob);
+    }).then(function (bmp) {
+      $("status").hidden = true;
+      cropper(bmp, { title: "Crop or turn this photo" }, function (canvas) {
+        show("Getting the photo ready…", false, 0);
+        makePhoto(canvas).then(function (p) { return putPhoto(p).then(function () { return p; }); }).then(function (p) {
+          $("status").hidden = true; setBlob(p); replacePhoto(img, p, img.getAttribute("alt") || "");
+        });
+      });
+    }).catch(function (err) { show((err && err.message) || "Couldn't open that photo.", true, 6000); });
+  }
 
   /* ---------- Google title and description ---------- */
-  function metaNow() {
-    var d = new DOMParser().parseFromString(current.html, "text/html");
+  function metaOf(html) {
+    var d = new DOMParser().parseFromString(html, "text/html");
     var desc = d.querySelector('meta[name="description"]');
     return { title: d.title, desc: desc ? desc.getAttribute("content") : "" };
   }
   function openMeta() {
     if (!current) return;
-    var m = metaNow();
+    var m = metaOf(current.html);
     $("meta-title").value = m.title; $("meta-desc").value = m.desc; countMeta();
     openPanel("panel-meta");
   }
   function countMeta() {
-    $("meta-title-n").textContent = $("meta-title").value.length + " characters";
-    $("meta-desc-n").textContent = $("meta-desc").value.length + " characters";
+    var t = $("meta-title").value.length, d = $("meta-desc").value.length;
+    $("meta-title-n").textContent = t + " characters" + (t > 60 ? ", Google may cut the end" : "");
+    $("meta-desc-n").textContent = d + " characters" + (d > 160 ? ", Google may cut the end" : d < 120 ? ", a little more helps" : "");
   }
   function saveMeta() {
-    var m = metaNow(), t = SE.norm($("meta-title").value), d = SE.norm($("meta-desc").value), added = 0;
-    if (t && t !== SE.norm(m.title)) { pending.push({ id: uid(), at: new Date().toISOString(), kind: "meta", page: current.path, field: "title", before: SE.norm(m.title), after: t }); added++; }
-    if (d && d !== SE.norm(m.desc)) { pending.push({ id: uid(), at: new Date().toISOString(), kind: "meta", page: current.path, field: "description", before: SE.norm(m.desc), after: d }); added++; }
+    var m = metaOf(current.html), t = SE.norm($("meta-title").value), d = SE.norm($("meta-desc").value), added = 0;
+    if (t && t !== SE.norm(m.title)) { push({ kind: "meta", page: current.path, field: "title", before: SE.norm(m.title), after: t }); added++; }
+    if (d && d !== SE.norm(m.desc)) { push({ kind: "meta", page: current.path, field: "description", before: SE.norm(m.desc), after: d }); added++; }
     closePanels();
-    if (added) { savePending(); show("Kept. Publish when you're ready.", false, 2200); loadPage(current.path); }
+    if (added) { savePending(); show("Kept. Publish when you're ready.", false, 2200); refresh(true); }
+  }
+
+  /* ---------- find and replace ---------- */
+  function loadAllPages(sha) {
+    var out = {}, list = SITE.pages.slice(), i = 0;
+    function next() {
+      if (i >= list.length) return Promise.resolve(out);
+      var batch = list.slice(i, i + 6); i += 6;
+      return Promise.all(batch.map(function (p) {
+        return gh.rawText(p.rel, sha).then(function (t) {
+          if (t === null) return;
+          var pages = {}; pages[p.rel] = t;
+          SE.applyAll(pages, mine(p.path), SE.relOf, SITE.chrome.indexOf(p.rel) >= 0 ? [p.rel] : [], Infinity);
+          out[p.rel] = { path: p.path, html: pages[p.rel] };
+        });
+      })).then(next);
+    }
+    return next();
+  }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  /* Replaces the words in an element's text, leaving its tags as they are. Null if a tag splits them. */
+  function replaceRuns(inner, rx, rep) {
+    var parts = inner.split(/(<[^>]*>)/), hit = false;
+    for (var i = 0; i < parts.length; i += 2) {
+      var raw = parts[i]; if (!raw) continue;
+      var txt = SE.textOf(raw) === SE.norm(raw) ? raw.replace(/&[^;\s]+;/g, function (e) { var t = document.createElement("textarea"); t.innerHTML = e; return t.value; }) : raw;
+      rx.lastIndex = 0;
+      if (!rx.test(txt)) continue;
+      rx.lastIndex = 0;
+      parts[i] = txt.replace(rx, function () { return rep; }).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\u00a0/g, "&nbsp;");
+      hit = true;
+    }
+    return hit ? parts.join("") : null;
+  }
+  function findMatches(all, needle, rep, opts) {
+    var flags = opts.caseSensitive ? "g" : "gi", rx = new RegExp(escRe(needle), flags), test = new RegExp(escRe(needle), opts.caseSensitive ? "" : "i");
+    var hits = [], edits = [], split = 0, chromeDone = false;
+    Object.keys(all).forEach(function (rel) {
+      if (opts.onlyPath && all[rel].path !== opts.onlyPath) return;
+      var H = all[rel].html, path = all[rel].path;
+      var els = SE.scan(H), body = els.filter(function (e) { return e.tag === "body"; })[0];
+      if (!body) return;
+      var regions = els.filter(function (e) { return / class="[^"]*\bsite-(header|footer)\b/.test(" " + e.attrs); });
+      function regionFor(e) { for (var i = 0; i < regions.length; i++) if (e.s0 >= regions[i].s1 && e.e1 <= regions[i].e0) return /site-header/.test(regions[i].attrs) ? "site-header" : "site-footer"; return null; }
+      var doChrome = !chromeDone && SITE.chrome.indexOf(rel) >= 0;
+      if (doChrome) chromeDone = true;
+      var cands = els.filter(function (e) {
+        if (e.s0 < body.s1 || e.e1 > body.e0 || e.s1 === e.e0 || /^(svg|text|tspan|option|textarea|noscript|template)$/.test(e.tag)) return false;
+        if (regions.some(function (g) { return e.s0 <= g.s0 && e.e1 >= g.e1; })) return false;   // the menu or footer itself, or a box around it
+        var r = regionFor(e); if (r && !doChrome) return false;
+        return test.test(SE.textOf(H.slice(e.s1, e.e0)));
+      });
+      var deepest = cands.filter(function (e, i) { var n = cands[i + 1]; return !(n && n.s0 < e.e1); });
+      for (var k = deepest.length - 1; k >= 0; k--) {
+        var e = deepest[k], within = regionFor(e);
+        var fresh = SE.scan(H).filter(function (x) { return x.s0 === e.s0 && x.tag === e.tag; })[0] || e;
+        var inner = H.slice(fresh.s1, fresh.e0), text = SE.textOf(inner);
+        var newInner = replaceRuns(inner, rx, rep);
+        hits.push({ path: within ? "*" : path, text: text, ok: newInner !== null });
+        if (newInner === null) { split++; continue; }
+        var reg = within ? regions.filter(function (g) { return g.attrs.indexOf(within) >= 0; })[0] : null, n = 0;
+        SE.scan(H).forEach(function (x) { if (x.s0 < fresh.s0 && x.tag === fresh.tag && (!reg || x.s0 >= reg.s1 && x.e1 <= reg.e0) && SE.textOf(H.slice(x.s1, x.e0)) === text) n++; });
+        var ed = { kind: "text", page: within ? "*" : path, tag: fresh.tag, text: text, n: n, html: newInner, origHtml: inner };
+        if (within) ed.within = within;
+        var r2 = SE.applyOne(H, ed); if (!r2.ok) continue;
+        H = r2.html; edits.push(ed);
+      }
+      if (opts.meta) {
+        var m = metaOf(H);
+        [["title", m.title], ["description", m.desc]].forEach(function (f) {
+          if (!f[1] || !test.test(f[1])) return;
+          rx.lastIndex = 0;
+          var after = f[1].replace(rx, function () { return rep; });
+          hits.push({ path: path, text: (f[0] === "title" ? "Google title: " : "Google description: ") + f[1], ok: true });
+          edits.push({ kind: "meta", page: path, field: f[0], before: SE.norm(f[1]), after: SE.norm(after) });
+        });
+      }
+    });
+    return { hits: hits, edits: edits, split: split };
+  }
+  function openFind() {
+    finishEditing();
+    var box2 = modal("<h2 id='modal-h'>Find and replace</h2><label class='l' for='m-find'>Find</label><input type='text' id='m-find'>" +
+      "<label class='l' for='m-rep'>Replace with</label><input type='text' id='m-rep'>" +
+      "<div class='radios'><label><input type='radio' name='m-scope' value='all' checked> Every page</label><label><input type='radio' name='m-scope' value='one'> Only this page</label>" +
+      "<label><input type='checkbox' id='m-case'> Match capital letters exactly</label><label><input type='checkbox' id='m-meta' checked> Also Google titles and descriptions</label></div>" +
+      "<p class='note'>It changes words you can see on the pages. Web addresses and the hidden details Google reads stay as they are.</p>" +
+      "<div id='m-hits' style='max-height:16rem;overflow:auto;margin-top:.6rem'></div>" +
+      "<div class='row'><button type='button' data-no>Close</button><button type='button' id='m-look'>Find</button><button type='button' class='primary' data-yes disabled>Replace all</button></div>",
+      function () { return doReplace(); }, null, "wide");
+    var found = null, yes = box2.querySelector("[data-yes]");
+    function opts() { return { caseSensitive: box2.querySelector("#m-case").checked, meta: box2.querySelector("#m-meta").checked, onlyPath: box2.querySelector("input[name=m-scope]:checked").value === "one" ? current.path : null }; }
+    function look() {
+      var needle = box2.querySelector("#m-find").value, rep = box2.querySelector("#m-rep").value, list = box2.querySelector("#m-hits");
+      if (!SE.norm(needle)) return;
+      finishEditing();
+      list.innerHTML = "<p class='note'>Looking through the pages…</p>"; yes.disabled = true;
+      headSha().then(loadAllPages).then(function (all) {
+        found = findMatches(all, needle, rep, opts()); found.needle = needle; found.rep = rep;
+        var ok = found.hits.filter(function (h) { return h.ok; }).length;
+        if (!found.hits.length) { list.innerHTML = "<p class='note'>No matches.</p>"; return; }
+        var hl = new RegExp("(" + escRe(escHtml(needle)) + ")", opts().caseSensitive ? "g" : "gi");
+        list.innerHTML = "<p class='note'>" + plural(ok, "place") + " to change" + (found.split ? ". " + plural(found.split, "place has", "places have") + " formatting in the middle of the words, so change " + (found.split === 1 ? "it" : "them") + " by hand." : ".") + "</p>" +
+          found.hits.slice(0, 60).map(function (h) { return "<div class='hit'><div class='pg'>" + escHtml(pageLabel(h.path)) + (h.ok ? "" : " · change by hand") + "</div>" + escHtml(short(h.text, 180)).replace(hl, "<mark>$1</mark>") + "</div>"; }).join("") +
+          (found.hits.length > 60 ? "<p class='note'>And " + (found.hits.length - 60) + " more.</p>" : "");
+        yes.disabled = !found.edits.length; yes.textContent = "Replace " + plural(found.edits.length, "place");
+      }, function () { list.innerHTML = "<p class='note'>Couldn't load the pages from GitHub. Try again in a minute.</p>"; });
+    }
+    box2.querySelector("#m-look").onclick = look;
+    box2.querySelectorAll("input").forEach(function (i) { i.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); ev.stopPropagation(); look(); } }, true); });
+    function doReplace() {
+      if (!found || !found.edits.length) return false;
+      var group = uid(), label = "Replaced “" + found.needle + "” with “" + found.rep + "”";
+      found.edits.forEach(function (e) { push(Object.assign({ group: group, label: label }, e)); });
+      savePending(); refresh(true);
+      show("Replaced in " + plural(found.edits.length, "place") + ". Check the pages, then publish.", false, 5000);
+    }
+  }
+
+  /* ---------- page check for Google ---------- */
+  function openCheck() {
+    if (!current) return;
+    openPanel("panel-check");
+    var list = $("check-list"); list.innerHTML = "<p class='empty'>Checking…</p>";
+    headSha().then(tree).then(function (files) { list.innerHTML = runChecks(files); }, function () { list.innerHTML = runChecks(null); });
+  }
+  function fileFor(href, files) {
+    var p = href.split("#")[0].split("?")[0]; if (!p || p === "/") return "index.html";
+    p = decodeURIComponent(p.replace(/^\//, ""));
+    if (files[p] !== undefined) return p;
+    if (files[p.replace(/\/$/, "") + ".html"] !== undefined) return p.replace(/\/$/, "") + ".html";
+    if (files[p.replace(/\/$/, "") + "/index.html"] !== undefined) return p.replace(/\/$/, "") + "/index.html";
+    return null;
+  }
+  function runChecks(files) {
+    var d = new DOMParser().parseFromString(current.html, "text/html"), main = d.querySelector("main") || d.body, out = [];
+    function add(state, title, detail) { out.push("<div class='check " + state + "'><span class='mark'>" + (state === "ok" ? "✓" : state === "warn" ? "!" : "i") + "</span><div><b>" + escHtml(title) + "</b></div>" + (detail ? "<div class='d'>" + detail + "</div>" : "") + "</div>"); }
+    var t = (d.title || "").trim(), desc = ((d.querySelector('meta[name="description"]') || {}).content || "").trim();
+    if (t.length > 60) add("warn", "Google title is " + t.length + " characters", "Google shows about 60, so the end may be cut. Open Google title to shorten it.");
+    else if (t.length < 25) add("warn", "Google title is short (" + t.length + " characters)", "A few more words about what the page offers and where helps people find it.");
+    else add("ok", "Google title is a good length (" + t.length + ")", escHtml(t));
+    if (!desc) add("warn", "No Google description", "Add one in Google title, so Google doesn't pick random words from the page.");
+    else if (desc.length > 160) add("warn", "Google description is " + desc.length + " characters", "Google shows about 155, so the end may be cut.");
+    else if (desc.length < 110) add("warn", "Google description is short (" + desc.length + ")", "Aim for 120 to 160 characters.");
+    else add("ok", "Google description is a good length (" + desc.length + ")");
+    var h1 = main.querySelectorAll("h1");
+    if (h1.length === 1) add("ok", "One main heading", escHtml(short(SE.norm(h1[0].textContent), 100)));
+    else add("warn", h1.length ? h1.length + " main headings" : "No main heading", "Each page should have one main heading (the biggest title). Google reads it to learn what the page is about.");
+    var last = 1, jumps = [];
+    main.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(function (h) { var lv = +h.tagName[1]; if (lv > last + 1) jumps.push(SE.norm(h.textContent)); last = lv; });
+    if (jumps.length) add("warn", "Headings skip a level", "These come straight after a much bigger heading: " + jumps.slice(0, 3).map(function (x) { return "“" + escHtml(short(x, 50)) + "”"; }).join(", ") + ". It's a small thing; Google likes headings in order.");
+    else add("ok", "Headings are in order");
+    var noAlt = [].filter.call(main.querySelectorAll("img"), function (i) {   // alt="" marks a decorative picture on purpose, except on real photos
+      var alt = i.getAttribute("alt"); return alt === null || (!alt.trim() && (i.closest("figure.photo") || /\/hand-/.test(i.getAttribute("src") || "")));
+    });
+    if (noAlt.length) add("warn", plural(noAlt.length, "photo has", "photos have") + " no description", "Click the photo, then Describe photo. Google uses these words, and so do people who can't see the photo.");
+    else add("ok", "Every photo has a description");
+    var words = SE.norm(main.textContent).split(" ").filter(Boolean).length;
+    if (words < 300) add("warn", "About " + words + " words on the page", "Pages with under 300 words often rank lower. A few more paragraphs about what to expect, who it helps, and Burbank can help.");
+    else add("ok", "About " + words + " words on the page");
+    var links = {}, broken = [], heavy = [];
+    [].forEach.call(main.querySelectorAll("a[href]"), function (a) {
+      var h = a.getAttribute("href");
+      if (h.charAt(0) === "/" && h.indexOf("//") !== 0 && !/^\/assets\//.test(h)) {
+        links[h.split("#")[0]] = 1;
+        if (files && !fileFor(h, files)) broken.push(h);
+      }
+    });
+    var n = Object.keys(links).filter(function (h) { return h && h !== current.path; }).length;
+    if (n < 2) add("warn", "Links to " + plural(n, "other page") + " of the site", "Linking to two or three related pages, like your treatments or booking page, helps Google and readers.");
+    else add("ok", "Links to " + n + " other pages of the site");
+    if (files) {
+      if (broken.length) add("warn", plural(broken.length, "link goes", "links go") + " to a page that doesn't exist", broken.slice(0, 5).map(escHtml).join(", "));
+      else add("ok", "No broken links");
+      [].forEach.call(d.querySelectorAll("img[src],video[src]"), function (i) {
+        var s = i.getAttribute("src"); if (!s || s.charAt(0) !== "/") return;
+        var f = fileFor(s, files), size = f ? files[f] : 0;
+        if (size > (/\.gif$/i.test(s) ? 5 : /\.(mp4|webm|mov)$/i.test(s) ? 15 : 0.6) * 1048576) heavy.push(s.split("/").pop() + " (" + (size / 1048576).toFixed(1) + " MB)");
+      });
+      [].forEach.call(d.querySelectorAll("[style*='url(']"), function (el) {
+        var m = /url\((\/[^)]+)\)/.exec(el.getAttribute("style")), f = m && fileFor(m[1], files), size = f ? files[f] : 0;
+        if (size > (/\.gif$/i.test(m && m[1]) ? 5 : 0.6) * 1048576) heavy.push(m[1].split("/").pop() + " (" + (size / 1048576).toFixed(1) + " MB)");
+      });
+      if (heavy.length) add("warn", "Heavy " + (heavy.length === 1 ? "file" : "files") + " slow the page", heavy.map(escHtml).join(", ") + ". Replace with a smaller version if you can.");
+      else add("ok", "Photos are a good size for phones");
+    }
+    var waitingN = mine(current.path).length;
+    if (waitingN) add("info", plural(waitingN, "change") + " here not published yet", "This check includes them.");
+    return out.join("");
   }
 
   /* ---------- changes list ---------- */
@@ -613,61 +1478,455 @@ button:disabled { opacity: .5; cursor: default; }
     $("btn-publish").disabled = !pending.length; $("btn-publish2").disabled = !pending.length;
   }
   function describe(e) {
+    if (e.label) return escHtml(e.label);
     if (e.kind === "text") return "<del>" + escHtml(short(e.text, 110)) + "</del><br>" + escHtml(short(SE.textOf(e.html), 160));
     if (e.kind === "remove") return "Removed: " + escHtml(e.preview || short(e.text, 110));
-    if (e.kind === "insert") return "New photo: " + escHtml(e.preview || "");
+    if (e.kind === "insert") return (/<video|video-embed/.test(e.html) ? "New video" : /<img/.test(e.html) ? "New photo: " : "Added: ") + escHtml(e.preview || (/<img|<video|video-embed/.test(e.html) ? "" : short(SE.textOf(e.html), 120)));
     if (e.kind === "image") return (e.attrs && e.attrs.src ? "Photo replaced: " : "Photo description: ") + escHtml(e.preview || "");
+    if (e.kind === "attrs") return "Changed: " + escHtml(short(e.text || e.src, 100));
     if (e.kind === "meta") return (e.field === "title" ? "Google title: " : "Google description: ") + escHtml(short(e.after, 160));
     return "";
   }
-  var KIND = { text: "Words", remove: "Removed", insert: "Photo added", image: "Photo", meta: "Google" };
+  var KIND = { text: "Words", remove: "Removed", insert: "Added", image: "Photo", attrs: "Look or link", meta: "Google" };
+  function groupsOf(list) {   // edits that belong together (a move, a find and replace) show and undo as one
+    var out = [], seen = {};
+    list.forEach(function (e) { var k = e.group || e.id; if (seen[k]) seen[k].push(e); else { seen[k] = [e]; out.push(seen[k]); } });
+    return out;
+  }
+  function undoGroup(g) {
+    g.forEach(function (e) { var i = pending.indexOf(e); if (i >= 0) pending.splice(i, 1); delete stuck[e.id]; photoNames(e).forEach(delPhoto); });
+    savePending();
+  }
   function renderChanges() {
     var box2 = $("changes-list");
-    if (!pending.length) { box2.innerHTML = "<p class='empty'>Nothing waiting. Click any words or photo on the page to change them.</p>"; return; }
-    var groups = {};
-    pending.forEach(function (e) { (groups[e.page] = groups[e.page] || []).push(e); });
+    if (!pending.length) { box2.innerHTML = "<p class='empty'>Nothing waiting. Click any words or photo on the page to change them. Hold Option and click to pick a whole section.</p>"; return; }
     box2.innerHTML = "";
-    Object.keys(groups).forEach(function (pg) {
-      var h = document.createElement("div"); h.className = "pagegroup"; h.textContent = pageLabel(pg); box2.appendChild(h);
-      groups[pg].forEach(function (e) {
-        var d = document.createElement("div"); d.className = "change" + (stuck[e.id] ? " stuck" : "");
-        d.innerHTML = "<div class='what'>" + KIND[e.kind] + "</div>" + (stuck[e.id] ? "<p class='stuckmsg'>The page changed since, so this no longer fits. Undo it and make it again.</p>" : "") + "<div class='txt'>" + describe(e) + "</div>";
+    var byPage = {}, order = [];
+    groupsOf(pending).forEach(function (g) {
+      var pages = {}; g.forEach(function (e) { pages[e.page] = 1; });
+      var key = Object.keys(pages).length > 1 ? "several" : g[0].page;
+      if (!byPage[key]) { byPage[key] = []; order.push(key); }
+      byPage[key].push(g);
+    });
+    order.forEach(function (pg) {
+      var h = document.createElement("div"); h.className = "pagegroup"; h.textContent = pg === "several" ? "Several pages" : pageLabel(pg); box2.appendChild(h);
+      byPage[pg].forEach(function (g) {
+        var e = g[0], isStuck = g.some(function (x) { return stuck[x.id]; });
+        var d = document.createElement("div"); d.className = "change" + (isStuck ? " stuck" : "");
+        d.innerHTML = "<div class='what'>" + (g.length > 1 ? plural(g.length, "change") : KIND[e.kind]) + "</div>" + (isStuck ? "<p class='stuckmsg'>The page changed since, so this no longer fits. Undo it and make it again.</p>" : "") + "<div class='txt'>" + describe(e) + "</div>";
         var row = document.createElement("div");
-        if (pg !== "*" && (!current || current.path !== pg)) { var go = document.createElement("button"); go.type = "button"; go.textContent = "Show page"; go.onclick = function () { closePanels(); $("page").value = pg; loadPage(pg); }; row.appendChild(go); row.appendChild(document.createTextNode(" ")); }
+        if (pg !== "*" && pg !== "several" && (!current || current.path !== pg)) { var go = document.createElement("button"); go.type = "button"; go.textContent = "Show page"; go.onclick = function () { closePanels(); $("page").value = pg; loadPage(pg); }; row.appendChild(go); row.appendChild(document.createTextNode(" ")); }
         var undo = document.createElement("button"); undo.type = "button"; undo.textContent = "Undo";
-        undo.onclick = function () { pending.splice(pending.indexOf(e), 1); delete stuck[e.id]; savePending(); photoNames(e).forEach(delPhoto); renderChanges(); if (current && (e.page === current.path || e.page === "*")) loadPage(current.path); };
+        undo.onclick = function () { undoGroup(g); renderChanges(); if (current) refresh(true); };
         row.appendChild(undo); d.appendChild(row); box2.appendChild(d);
       });
     });
   }
   function openPanel(id) { closePanels(); finishEditing(); pick(null); $(id).hidden = false; if (id === "panel-changes") renderChanges(); }
-  function closePanels() { $("panel-changes").hidden = true; $("panel-meta").hidden = true; }
+  function closePanels() { ["panel-changes", "panel-meta", "panel-check", "panel-history"].forEach(function (p) { $(p).hidden = true; }); }
 
-  /* ---------- dialogs ---------- */
-  function modal(html, onYes, onNo) {
-    var scrim = $("modal"), box2 = $("modal-box");
-    box2.innerHTML = html; scrim.hidden = false;
-    var first = box2.querySelector("input,textarea") || box2.querySelector("[data-yes]");
+  /* ---------- dialogs (they can stack: a crop over a background, say) ---------- */
+  var stack = [];
+  function topBox() { return stack.length ? stack[stack.length - 1].box : null; }
+  function modal(html, onYes, onNo, cls) {
+    var scrim = document.createElement("div"); scrim.className = "scrim";
+    var box2 = document.createElement("div"); box2.className = "modal" + (cls ? " " + cls : ""); box2.setAttribute("role", "dialog"); box2.setAttribute("aria-modal", "true"); box2.setAttribute("aria-labelledby", "modal-h");
+    box2.innerHTML = html; scrim.appendChild(box2); document.body.appendChild(scrim);
+    var entry = { scrim: scrim, box: box2, onNo: onNo };
+    stack.push(entry);
+    var first = box2.querySelector("input[type=text],textarea") || box2.querySelector("[data-yes]");
     setTimeout(function () { first && first.focus(); }, 30);
-    function close() { scrim.hidden = true; box2.innerHTML = ""; document.removeEventListener("keydown", key, true); }
-    function key(ev) { if (ev.key === "Escape") { close(); onNo && onNo(); } if (ev.key === "Enter" && ev.target.tagName === "INPUT") { ev.preventDefault(); var b = box2; onYes && onYes(b); close(); } }
-    document.addEventListener("keydown", key, true);
-    box2.querySelector("[data-yes]").onclick = function () { var b = box2; onYes && onYes(b); close(); };
-    var no = box2.querySelector("[data-no]"); if (no) no.onclick = function () { close(); onNo && onNo(); };
+    function yes() { if (onYes && onYes(box2) === false) return; close(entry); }
+    var y = box2.querySelector("[data-yes]"); if (y) y.onclick = yes;
+    var no = box2.querySelector("[data-no]"); if (no) no.onclick = function () { close(entry); onNo && onNo(); };
+    entry.key = function (ev) {
+      if (topBox() !== box2) return;
+      if (ev.key === "Escape") { ev.preventDefault(); close(entry); onNo && onNo(); }
+      if (ev.key === "Enter" && ev.target.tagName === "INPUT" && ev.target.type === "text" && y && !y.disabled) { ev.preventDefault(); yes(); }
+    };
+    document.addEventListener("keydown", entry.key, true);
+    return box2;
+  }
+  function close(entry) { var i = stack.indexOf(entry); if (i < 0) return; stack.splice(i, 1); entry.scrim.remove(); document.removeEventListener("keydown", entry.key, true); }
+  function closeModal() { if (stack.length) close(stack[stack.length - 1]); }
+
+  /* ---------- history: coming up, drafts and past publishes ---------- */
+  function postSlug(file, md) { var m = /^slug:\s*(.+)$/m.exec(md || ""); return m ? m[1].trim() : file.split("/").pop().replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, ""); }
+  function frontMatter(md) {
+    var m = /^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/.exec(md || ""), meta = {};
+    if (!m) return { meta: meta, body: md || "" };
+    m[1].split("\n").forEach(function (l) { var i = l.indexOf(":"); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+    return { meta: meta, body: m[2] };
+  }
+  function postsState(sha) {   // posts not yet on the site: scheduled, drafts, or just published and building
+    return tree(sha).then(function (files) {
+      var built = {}, mds = [];
+      Object.keys(files).forEach(function (p) {
+        var b = /^post\/(.+)\.html$/.exec(p); if (b) built[b[1]] = 1;
+        if (/^_src\/posts\/[^/]+\.md$/.test(p) && !/readme\.md$/i.test(p)) mds.push(p);
+      });
+      var guess = mds.filter(function (p) { return !built[p.split("/").pop().replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "")]; });
+      return Promise.all(guess.map(function (p) { return gh.rawText(p, sha).then(function (md) { var fm = frontMatter(md); return { path: p, md: md, meta: fm.meta, slug: postSlug(p, md) }; }); }))
+        .then(function (list) { return { files: files, built: built, posts: list.filter(function (x) { return !built[x.slug]; }), all: mds }; });
+    });
+  }
+  function editorCommits() {
+    return gh("GET", R + "/commits?sha=" + BRANCH + "&per_page=80").then(function (list) {
+      return list.filter(function (c) { return /^(Hand edits from \/edit|Editor: )/.test(c.commit.message); });
+    });
+  }
+  function openHistory() {
+    openPanel("panel-history");
+    var box2 = $("history-list"); box2.innerHTML = "<p class='empty'>Loading…</p>";
+    var sha;
+    headSha().then(function (s) { sha = s; return Promise.all([readLog(sha), postsState(sha), editorCommits()]); }).then(function (res) {
+      var log = res[0], ps = res[1], commits = res[2], html = [];
+      var later = groupsOf(log.edits.filter(function (e) { return SE.waiting(e); }));
+      var sched = ps.posts.filter(function (p) { return p.meta.publish_at && SE.waiting({ publishAt: p.meta.publish_at }) && !/^(true|yes)$/i.test(p.meta.draft || ""); });
+      var drafts = ps.posts.filter(function (p) { return /^(true|yes)$/i.test(p.meta.draft || ""); });
+      var building = ps.posts.filter(function (p) { return sched.indexOf(p) < 0 && drafts.indexOf(p) < 0; });
+      html.push("<h3 class='sub'>Coming up</h3>");
+      if (!later.length && !sched.length && !building.length) html.push("<p class='empty'>Nothing scheduled. Choose Publish later when you publish to set a time.</p>");
+      later.forEach(function (g, i) {
+        html.push("<div class='list-row'><div class='t'>" + describe(g[0]) + (g.length > 1 ? " and " + plural(g.length - 1, "more change") : "") + "<small>" + escHtml(when(g[0].publishAt)) + " · " + escHtml(pageLabel(g[0].page)) + "</small></div><div class='b'><button type='button' data-later='" + i + "' data-act='now'>Publish now</button><button type='button' data-later='" + i + "' data-act='cancel'>Cancel</button></div></div>");
+      });
+      sched.forEach(function (p, i) {
+        html.push("<div class='list-row'><div class='t'>Blog post: " + escHtml(p.meta.title || p.slug) + "<small>" + escHtml(when(p.meta.publish_at)) + "</small></div><div class='b'><button type='button' data-post='" + p.path + "' data-act='edit'>Edit</button><button type='button' data-post='" + p.path + "' data-act='now'>Publish now</button><button type='button' data-post='" + p.path + "' data-act='draft'>Cancel</button></div></div>");
+      });
+      building.forEach(function (p) { html.push("<div class='list-row'><div class='t'>Blog post: " + escHtml(p.meta.title || p.slug) + "<small>Going live now. It shows on the site a couple of minutes after publishing.</small></div></div>"); });
+      html.push("<h3 class='sub'>Blog drafts</h3>");
+      if (!drafts.length) html.push("<p class='empty'>No drafts.</p>");
+      drafts.forEach(function (p) {
+        html.push("<div class='list-row'><div class='t'>" + escHtml(p.meta.title || p.slug) + "<small>Draft, not on the site</small></div><div class='b'><button type='button' data-post='" + p.path + "' data-act='edit'>Open</button><button type='button' data-post='" + p.path + "' data-act='delete'>Delete</button></div></div>");
+      });
+      html.push("<h3 class='sub'>Past publishes</h3><p class='hint'>Undo takes one publish back off the site. Go back undoes it and everything published after it. Your own writing in the site's code isn't touched.</p>");
+      if (!commits.length) html.push("<p class='empty'>Nothing published from the editor yet.</p>");
+      commits.slice(0, 30).forEach(function (c, i) {
+        var msg = c.commit.message.split("\n")[0].replace(/^Hand edits from \/edit: /, "").replace(/^Editor: /, "").replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, function (iso) { return when(iso); })
+          .replace(/\(([^)]*)\)$/, function (all, inner) { var l = inner.split(", "); return l.length > 3 ? "(" + l.slice(0, 3).join(", ") + " and " + (l.length - 3) + " more)" : all; });
+        html.push("<div class='list-row'><div class='t'>" + escHtml(msg) + "<small>" + escHtml(when(c.commit.author.date)) + "</small></div><div class='b'><button type='button' data-undo='" + i + "'>Undo</button>" + (i > 0 ? "<button type='button' data-back='" + i + "'>Go back to before this</button>" : "") + "</div></div>");
+      });
+      box2.innerHTML = html.join("");
+      box2.querySelectorAll("[data-later]").forEach(function (b) { b.onclick = function () { laterAction(later[+b.dataset.later], b.dataset.act); }; });
+      box2.querySelectorAll("[data-post]").forEach(function (b) { b.onclick = function () { postAction(ps.posts.filter(function (p) { return p.path === b.dataset.post; })[0], b.dataset.act); }; });
+      box2.querySelectorAll("[data-undo]").forEach(function (b) { b.onclick = function () { askUndo([commits[+b.dataset.undo]], false); }; });
+      box2.querySelectorAll("[data-back]").forEach(function (b) { b.onclick = function () { askUndo(commits.slice(0, +b.dataset.back + 1), true); }; });
+    }).catch(function (err) { box2.innerHTML = "<p class='empty'>" + escHtml(ghError(err, "Couldn't load the history from GitHub. Try again in a minute.")) + "</p>"; });
+  }
+  function laterAction(g, act) {
+    var ids = g.map(function (e) { return e.id; });
+    modal("<h2 id='modal-h'>" + (act === "now" ? "Publish this now?" : "Cancel this scheduled change?") + "</h2><p>" + describe(g[0]) + (g.length > 1 ? " and " + plural(g.length - 1, "more change") : "") + "</p>" + (act === "now" ? "<p>It goes live a couple of minutes from now, once the site rebuilds.</p>" : "") +
+      "<div class='row'><button type='button' data-no>Not now</button><button type='button' class='primary' data-yes>" + (act === "now" ? "Publish now" : "Cancel it") + "</button></div>",
+      function () {
+        show("Saving…", false, 0);
+        commit(function (sha) {
+          return readLog(sha).then(function (log) {
+            if (act === "now") log.edits.forEach(function (e) { if (ids.indexOf(e.id) >= 0) delete e.publishAt; });
+            else log.edits = log.edits.filter(function (e) { return ids.indexOf(e.id) < 0; });
+            return { text: { "_src/site-edits.json": logText(log) } };
+          });
+        }, act === "now" ? "Editor: published a scheduled change now" : "Editor: cancelled a scheduled change").then(function () {
+          show(act === "now" ? "Done. It shows on the site in a couple of minutes." : "Cancelled.", false, 6000); openHistory();
+        }, function (err) { show(ghError(err), true, 8000); });
+      });
+  }
+  function setMeta(md, key, val) {
+    var fm = /^(---\s*\n)([\s\S]*?)(\n---)/.exec(md); if (!fm) return md;
+    var lines = fm[2].split("\n").filter(function (l) { return l.split(":")[0].trim() !== key; });
+    if (val !== null) lines.push(key + ": " + val);
+    return fm[1] + lines.join("\n") + fm[3] + md.slice(fm[0].length);
+  }
+  function postAction(p, act) {
+    if (!p) return;
+    if (act === "edit") { closePanels(); openPost(p); return; }
+    var title = p.meta.title || p.slug;
+    var words = { now: ["Publish “" + title + "” now?", "It goes live a couple of minutes from now.", "Publish now"], draft: ["Cancel the schedule for “" + title + "”?", "It stays as a draft, so you can open it later.", "Keep as draft"], delete: ["Delete the draft “" + title + "”?", "It isn't on the site. Deleting removes the draft for good, though History can undo it.", "Delete"] }[act];
+    modal("<h2 id='modal-h'>" + escHtml(words[0]) + "</h2><p>" + words[1] + "</p><div class='row'><button type='button' data-no>Not now</button><button type='button' class='primary' data-yes>" + words[2] + "</button></div>", function () {
+      show("Saving…", false, 0);
+      commit(function (sha) {
+        return gh.rawText(p.path, sha).then(function (md) {
+          var t = {};
+          if (act === "delete") t[p.path] = null;
+          else if (act === "now") t[p.path] = setMeta(setMeta(md, "publish_at", null), "draft", null);
+          else t[p.path] = setMeta(setMeta(md, "publish_at", null), "draft", "true");
+          return { text: t };
+        });
+      }, "Editor: blog post “" + title + "” " + (act === "now" ? "published now" : act === "draft" ? "back to a draft" : "draft deleted")).then(function () {
+        show(act === "now" ? "Publishing. It shows on the site in a couple of minutes." : "Done.", false, 6000); openHistory();
+      }, function (err) { show(ghError(err), true, 8000); });
+    });
+  }
+  function keyOfEdit(e) { return e.id || JSON.stringify(e); }
+  /* Takes one publish's changes back out of the current list: what it added goes, what it removed or changed comes back. */
+  function invert(log, C, P) {
+    var cMap = {}, pMap = {}, cur = {};
+    C.edits.forEach(function (e) { cMap[keyOfEdit(e)] = e; });
+    P.edits.forEach(function (e) { pMap[keyOfEdit(e)] = e; });
+    log.edits = log.edits.filter(function (e) { var k = keyOfEdit(e); return !(cMap[k] && !pMap[k]); });
+    log.edits.forEach(function (e, i) { cur[keyOfEdit(e)] = i; });
+    log.edits = log.edits.map(function (e) { var k = keyOfEdit(e); return cMap[k] && pMap[k] && JSON.stringify(cMap[k]) !== JSON.stringify(pMap[k]) ? pMap[k] : e; });
+    P.edits.forEach(function (e, i) {
+      var k = keyOfEdit(e); if (cMap[k] || cur[k] !== undefined) return;
+      var at = log.edits.length;
+      for (var j = i + 1; j < P.edits.length; j++) { var idx = log.edits.map(keyOfEdit).indexOf(keyOfEdit(P.edits[j])); if (idx >= 0) { at = idx; break; } }
+      log.edits.splice(at, 0, e);
+    });
+  }
+  function askUndo(list, back) {
+    var first = list[list.length - 1], msg = first.commit.message.split("\n")[0].replace(/^Hand edits from \/edit: /, "").replace(/^Editor: /, "");
+    modal("<h2 id='modal-h'>" + (back ? "Go back to before “" + escHtml(short(msg, 60)) + "”?" : "Undo “" + escHtml(short(msg, 70)) + "”?") + "</h2><p>" +
+      (back ? "This undoes " + plural(list.length, "publish", "publishes") + " from the editor, from " + escHtml(when(first.commit.author.date)) + " on." : "This takes that publish back off the site.") +
+      " The site rebuilds and shows it a couple of minutes later. Photos stay in the site's files, unused.</p><div class='row'><button type='button' data-no>Not now</button><button type='button' class='primary' data-yes>" + (back ? "Go back" : "Undo") + "</button></div>",
+      function () {
+        show("Undoing…", false, 0);
+        commit(function (sha) {
+          var text = {}, log;
+          return Promise.all([readLog(sha), tree(sha)]).then(function (res) {
+            log = res[0]; var files = res[1];
+            return list.reduce(function (q, c) {
+              return q.then(function () { return gh("GET", R + "/commits/" + c.sha); }).then(function (info) {
+                var parent = info.parents[0].sha;
+                return Promise.all([readLog(c.sha), readLog(parent)]).then(function (cp) {
+                  invert(log, cp[0], cp[1]);
+                  var posts = (info.files || []).filter(function (f) { return /^_src\/posts\/[^/]+\.md$/.test(f.filename) && !/readme\.md$/i.test(f.filename); });
+                  return posts.reduce(function (q2, f) {
+                    return q2.then(function () {
+                      if (f.status === "added") return gh.rawText(f.filename, c.sha).then(function (md) {
+                        if (files[f.filename] !== undefined || text[f.filename] !== undefined) text[f.filename] = null;
+                        var built = "post/" + postSlug(f.filename, md) + ".html"; if (files[built] !== undefined) text[built] = null;
+                      });
+                      return gh.rawText(f.previous_filename || f.filename, parent).then(function (md) {
+                        if (md !== null) text[f.previous_filename || f.filename] = md;
+                        if (f.status === "renamed" && files[f.filename] !== undefined) text[f.filename] = null;
+                      });
+                    });
+                  }, Promise.resolve());
+                });
+              });
+            }, Promise.resolve()).then(function () { text["_src/site-edits.json"] = logText(log); return { text: text }; });
+          });
+        }, "Editor: undo “" + short(msg, 80) + "”" + (back ? " and " + plural(list.length - 1, "later publish", "later publishes") : "")).then(function () {
+          show("Undone. The site shows it in a couple of minutes, once it rebuilds.", false, 8000); openHistory(); if (current) loadPage(current.path);
+        }, function (err) { show(err && err.nothing ? "Nothing to undo there." : ghError(err), !(err && err.nothing), 8000); });
+      });
+  }
+
+  /* ---------- blog posts ---------- */
+  var post = null;   // { path, photo: {name?, path, alt}, names }
+  function slugify(t) { return (t || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "post"; }
+  function mdEsc(s) { return s.replace(/([\\`*_\[\]])/g, "\\$1"); }
+  function mdInline(node) {
+    var out = "";
+    node.childNodes.forEach(function (n) {
+      if (n.nodeType === 3) { out += mdEsc(n.nodeValue.replace(/\s+/g, " ")); return; }
+      if (n.nodeType !== 1) return;
+      var t = n.tagName, inner = mdInline(n);
+      if (t === "BR") out += "  \n";
+      else if ((t === "STRONG" || t === "B") && inner.trim()) out += "**" + inner.trim() + "**";
+      else if ((t === "EM" || t === "I") && inner.trim()) out += "*" + inner.trim() + "*";
+      else if (t === "A" && n.getAttribute("href")) out += "[" + inner + "](" + n.getAttribute("href").replace(/\)/g, "%29").replace(/ /g, "%20") + ")";
+      else out += inner;
+    });
+    return out;
+  }
+  function lineSafe(s) { return s.replace(/^(\s*)([#>]|[-+*] |\d+\. )/, "$1\\$2"); }
+  function htmlToMd(root) {
+    var blocks = [], para = [];
+    function flush() { var t = para.join("").trim(); if (t) blocks.push(lineSafe(t)); para = []; }
+    root.childNodes.forEach(function (n) {
+      if (n.nodeType === 3) { para.push(mdEsc(n.nodeValue.replace(/\s+/g, " "))); return; }
+      if (n.nodeType !== 1) return;
+      var t = n.tagName;
+      if (n.dataset && n.dataset.html) { flush(); blocks.push(n.dataset.html); return; }
+      if (/^(B|STRONG|I|EM|A|SPAN|FONT|BR)$/.test(t)) { if (t === "BR") flush(); else { var tmp = document.createElement("div"); tmp.appendChild(n.cloneNode(true)); para.push(mdInline(tmp)); } return; }
+      flush();
+      if (t === "H1" || t === "H2") blocks.push("## " + SE.norm(n.textContent));
+      else if (/^H[3-6]$/.test(t)) blocks.push("### " + SE.norm(n.textContent));
+      else if (t === "UL" || t === "OL") blocks.push([].map.call(n.children, function (li, i) { return (t === "UL" ? "- " : (i + 1) + ". ") + mdInline(li).trim(); }).join("\n"));
+      else if (t === "BLOCKQUOTE") blocks.push("> " + mdInline(n).trim());
+      else if (t === "DIV" && n.querySelector("p,h2,h3,ul,ol,div,blockquote")) { var sub = htmlToMd(n); if (sub) blocks.push(sub); }
+      else { var x = mdInline(n).trim(); if (x) blocks.push(lineSafe(x)); }
+    });
+    flush();
+    return blocks.join("\n\n");
+  }
+  function mdInlineHtml(s) {
+    var keep = [];
+    s = s.replace(/\\([\\`*_\[\]#>+\-.!])/g, function (all, ch) { keep.push(ch); return "\u0000" + (keep.length - 1) + "\u0000"; });
+    s = escHtml(s).replace(/&#x27;/g, "'");
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (all, t, u) { return '<a href="' + u + '">' + t + "</a>"; })
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/(^|[\s(])_([^_]+)_/g, "$1<em>$2</em>").replace(/ {2,}\n/g, "<br>").replace(/\n/g, " ");
+    return s.replace(/\u0000(\d+)\u0000/g, function (all, i) { return escHtml(keep[+i]); });
+  }
+  function mdToHtml(md) {
+    return md.split(/\n\s*\n/).map(function (b) {
+      b = b.replace(/^\n+|\s+$/g, ""); if (!b) return "";
+      if (/^</.test(b)) return mediaBlock(b);
+      var m;
+      if ((m = /^#{3,6}\s+(.*)$/.exec(b))) return "<h3>" + mdInlineHtml(m[1]) + "</h3>";
+      if ((m = /^#{1,2}\s+(.*)$/.exec(b))) return "<h2>" + mdInlineHtml(m[1]) + "</h2>";
+      var lines = b.split("\n");
+      if (lines.every(function (l) { return /^\s*[-*+]\s+/.test(l); })) return "<ul>" + lines.map(function (l) { return "<li>" + mdInlineHtml(l.replace(/^\s*[-*+]\s+/, "")) + "</li>"; }).join("") + "</ul>";
+      if (lines.every(function (l) { return /^\s*\d+\.\s+/.test(l); })) return "<ol>" + lines.map(function (l) { return "<li>" + mdInlineHtml(l.replace(/^\s*\d+\.\s+/, "")) + "</li>"; }).join("") + "</ol>";
+      if (/^>\s?/.test(b)) return "<blockquote>" + mdInlineHtml(b.replace(/^>\s?/gm, "")) + "</blockquote>";
+      return "<p>" + mdInlineHtml(b) + "</p>";
+    }).join("");
+  }
+  function mediaBlock(html) {   // a photo or video in the post editor: shown, but kept exactly as written
+    var view = html.replace(/(src=")\/assets\/(?:photos|video)\/(hand-[a-z0-9]+)(?:-\d+)?\.(?:jpg|webp|gif|mp4|webm|mov)/g, function (all, pre, name) { return blobUrls[name] ? pre + blobUrls[name] : all; })
+      .replace(/(src=")(\/assets\/)/g, "$1" + ORIGIN + "$2").replace(/\ssrcset="[^"]*"/g, "");
+    var isVideo = /video-embed|<video/.test(html);
+    var label = isVideo ? "Video: " + escHtml((/(?:title|aria-label)="([^"]*)"/.exec(html) || [])[1] || "") : "";
+    return isVideo ? '<div class="video-embed" contenteditable="false" data-html="' + escHtml(html) + '">' + label + "</div>"
+      : '<figure contenteditable="false" data-html="' + escHtml(html) + '">' + view.replace(/^<figure[^>]*>|<\/figure>$/g, "") + "</figure>";
+  }
+  var savedRange = null;
+  function keepRange() { var s = document.getSelection(), body = $("post-body"); if (s.rangeCount && body.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange(); }
+  function putAtCaret(html) {
+    var body = $("post-body"); body.focus();
+    var s = document.getSelection(); s.removeAllRanges();
+    if (savedRange && body.contains(savedRange.startContainer)) s.addRange(savedRange); else { var r = document.createRange(); r.selectNodeContents(body); r.collapse(false); s.addRange(r); }
+    document.execCommand("insertHTML", false, html + "<p><br></p>");
+    savePostDraft();
+  }
+  function postCmd(cmd) {
+    var body = $("post-body");
+    if (cmd === "photo") { keepRange(); choosePhoto(function (p) { askAlt(p, "", function (alt) { putAtCaret(mediaBlock(figureHtml(p, alt))); }); }); return; }
+    if (cmd === "video") { keepRange(); addVideo(null, function (html) { putAtCaret(mediaBlock(html)); }); return; }
+    if (cmd === "link") { addLink(document, body); return; }
+    body.focus();
+    if (cmd === "p" || cmd === "h2" || cmd === "h3") document.execCommand("formatBlock", false, "<" + cmd + ">");
+    else if (cmd === "ul") document.execCommand("insertUnorderedList");
+    else if (cmd === "ol") document.execCommand("insertOrderedList");
+    else document.execCommand(cmd);
+    savePostDraft();
+  }
+  function postPhotoView() {
+    var box2 = $("post-photo");
+    if (!post.photo) { box2.innerHTML = "<button type='button' id='post-photo-btn'>Choose photo</button>"; }
+    else {
+      var src = post.photo.name && blobUrls[post.photo.name] ? blobUrls[post.photo.name] : ORIGIN + post.photo.path;
+      box2.innerHTML = "<img alt='' src='" + escHtml(src) + "'><div><button type='button' id='post-photo-btn'>Change</button> <button type='button' id='post-photo-x' class='quiet'>Remove</button></div>";
+      $("post-photo-x").onclick = function () { post.photo = null; postPhotoView(); savePostDraft(); };
+    }
+    $("post-photo-btn").onclick = function () { choosePhoto(function (p) { askAlt(p, post.photo ? post.photo.alt : "", function (alt) { post.photo = { name: p.name, path: mediaPath(p), alt: alt }; postPhotoView(); savePostDraft(); }); }, { gif: false }); };
+  }
+  function savePostDraft() {
+    if (!post) return;
+    store.setItem(POST_STORE, JSON.stringify({ path: post.path, photo: post.photo, title: $("post-title").value, desc: $("post-desc").value, date: $("post-date").value, body: $("post-body").innerHTML, when: (document.querySelector("input[name=post-when]:checked") || {}).value, at: $("post-at").value }));
+    countPost();
+  }
+  function countPost() {
+    var t = $("post-title").value.length, d = $("post-desc").value.length;
+    $("post-title-n").textContent = t + " characters" + (t > 60 ? ". Google may cut the end; aim for 60 or fewer." : ". Aim for 60 or fewer.");
+    $("post-desc-n").textContent = d + " characters" + (d < 120 ? ". Aim for 120 to 160." : d > 160 ? ". Google may cut the end." : ".");
+    var w = (document.querySelector("input[name=post-when]:checked") || {}).value;
+    $("post-save").textContent = w === "later" ? "Schedule post" : w === "draft" ? "Save draft" : "Publish post";
+  }
+  function openPost(existing) {
+    finishEditing(); closePanels();
+    var saved = null; try { saved = JSON.parse(store.getItem(POST_STORE) || "null"); } catch (e) { saved = null; }
+    if (existing) {
+      var fm = frontMatter(existing.md);
+      post = { path: existing.path, photo: fm.meta.image ? { path: fm.meta.image, alt: fm.meta.image_alt || "" } : null };
+      $("post-title").value = fm.meta.title || ""; $("post-desc").value = fm.meta.description || ""; $("post-date").value = fm.meta.date || today();
+      $("post-body").innerHTML = mdToHtml(fm.body);
+      var w = fm.meta.publish_at ? "later" : /^(true|yes)$/i.test(fm.meta.draft || "") ? "draft" : "now";
+      document.querySelector("input[name=post-when][value=" + w + "]").checked = true;
+      $("post-at").value = fm.meta.publish_at ? localInput(new Date(fm.meta.publish_at)) : "";
+      $("post-h").textContent = "Edit blog post";
+    } else if (saved && (saved.title || SE.norm(saved.body.replace(/<[^>]+>/g, " ")))) {
+      post = { path: saved.path || null, photo: saved.photo || null };
+      $("post-title").value = saved.title || ""; $("post-desc").value = saved.desc || ""; $("post-date").value = saved.date || today();
+      $("post-body").innerHTML = saved.body || "";
+      document.querySelector("input[name=post-when][value=" + (saved.when || "now") + "]").checked = true; $("post-at").value = saved.at || "";
+      $("post-h").textContent = saved.path ? "Edit blog post" : "New blog post";
+      $("post-msg").textContent = "Picked up where you left off.";
+    } else {
+      post = { path: null, photo: null };
+      $("post-title").value = ""; $("post-desc").value = ""; $("post-date").value = today(); $("post-body").innerHTML = "";
+      document.querySelector("input[name=post-when][value=now]").checked = true; $("post-at").value = "";
+      $("post-h").textContent = "New blog post"; $("post-msg").textContent = "";
+    }
+    var names = mediaNames($("post-body").innerHTML.replace(/&quot;/g, '"') + " " + (post.photo ? post.photo.path : ""));
+    Promise.all(names.map(blobUrl)).then(function () { if (!existing && saved) $("post-body").innerHTML = $("post-body").innerHTML; postPhotoView(); });
+    postPhotoView(); countPost();
+    $("panel-post").hidden = false; setTimeout(function () { if (!$("panel-post").contains(document.activeElement)) $("post-title").focus(); }, 50);
+  }
+  function closePost(discard) {
+    if (discard) store.removeItem(POST_STORE);
+    $("panel-post").hidden = true; post = null; $("post-msg").textContent = "";
+  }
+  function savePost() {
+    var title = SE.norm($("post-title").value), desc = SE.norm($("post-desc").value), date = $("post-date").value || today();
+    var w = document.querySelector("input[name=post-when]:checked").value, body = $("post-body");
+    var md = htmlToMd(body), at = null;
+    if (!title) { show("Give the post a headline first.", true); $("post-title").focus(); return; }
+    if (!desc) { show("Add the short description for Google first.", true); $("post-desc").focus(); return; }
+    if (!SE.norm(body.textContent) && !body.querySelector("[data-html]")) { show("The post has no words yet.", true); body.focus(); return; }
+    if (w === "later") {
+      var d = $("post-at").value ? new Date($("post-at").value) : null;
+      if (!d || isNaN(d) || d.getTime() < Date.now() + 120000) { show("Pick a time at least a few minutes from now.", true); $("post-at").focus(); return; }
+      at = d.toISOString();
+      if (date === today()) date = localInput(d).slice(0, 10);
+    }
+    var lines = ["---", "title: " + title, "description: " + desc, "date: " + date];
+    if (post.photo) { lines.push("image: " + post.photo.path); if (post.photo.alt) lines.push("image_alt: " + SE.norm(post.photo.alt)); }
+    if (w === "draft") lines.push("draft: true");
+    if (at) lines.push("publish_at: " + at);
+    var text = lines.join("\n") + "\n---\n\n" + md + "\n";
+    var names = mediaNames(md + " " + (post.photo ? post.photo.path : "")), editingPath = post.path;
+    $("post-save").disabled = true; $("post-msg").textContent = "Saving…";
+    var made = null;
+    commit(function (sha) {
+      return Promise.all([tree(sha), filesMaybe(names)]).then(function (res) {
+        var files = res[0], media = res[1], taken = {};
+        Object.keys(files).forEach(function (p) { var m = /^post\/(.+)\.html$/.exec(p); if (m) taken[m[1]] = 1; var n = /^_src\/posts\/\d{4}-\d{2}-\d{2}-(.+)\.md$/.exec(p); if (n && p !== editingPath) taken[n[1]] = 1; });
+        var slug = editingPath ? postSlug(editingPath, "") : slugify(title), base = slug, k = 2;
+        if (!editingPath) while (taken[slug]) slug = base + "-" + (k++);
+        var path = editingPath && editingPath.indexOf("_src/posts/" + date + "-") === 0 ? editingPath : "_src/posts/" + date + "-" + slug + ".md";
+        var t = {}; t[path] = text; if (editingPath && editingPath !== path && files[editingPath] !== undefined) t[editingPath] = null;
+        made = { path: path, slug: slug };
+        return { text: t, media: media.filter(function (f) { return files[f.path] === undefined; }) };
+      });
+    }, "Editor: blog post “" + title + "” " + (w === "draft" ? "saved as a draft" : w === "later" ? "scheduled for " + at : "published")).then(function () {
+      names.forEach(delPhoto);
+      closePost(true);
+      var url = ORIGIN + "/post/" + made.slug;
+      show(w === "draft" ? "Draft saved. Open it any time from History." : w === "later" ? "Scheduled for " + escHtml(when(at)) + ". It goes live within about half an hour of that time. History shows it." : "Published. It shows at <a href='" + url + "' target='_blank' rel='noopener'>/post/" + escHtml(made.slug) + "</a> in a couple of minutes, once the site rebuilds.", false, 15000);
+    }, function (err) { $("post-msg").textContent = ghError(err, "Saving didn't work. Your post is still here; try again in a minute."); })
+      .then(function () { $("post-save").disabled = false; });
   }
 
   /* ---------- publish ---------- */
-  function b64(blob) {
-    return new Promise(function (res) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(",")[1]); }; r.readAsDataURL(blob); });
+  function placeholders() { return pending.filter(function (e) { return e.kind === "insert" && e.fresh; }).length; }
+  function publish() {
+    finishEditing();
+    if (!pending.length) return;
+    var pagesN = {}; pending.forEach(function (e) { pagesN[e.page] = 1; });
+    var ph = placeholders(), soon = new Date(Date.now() + 3600000);
+    var box2 = modal("<h2 id='modal-h'>Publish " + plural(pending.length, "change") + "?</h2>" +
+      "<div class='radios'><label><input type='radio' name='m-when' value='now' checked> Now. Live about a minute after you publish" + (pagesN["*"] ? ", including the menu or footer on every page" : "") + ".</label>" +
+      "<label><input type='radio' name='m-when' value='later'> Later: <input type='datetime-local' id='m-at' value='" + localInput(soon) + "' style='width:auto'></label></div>" +
+      "<p class='note' id='m-later-n' hidden>Goes live within about half an hour after that time. You can publish it sooner or cancel it in History.</p>" +
+      (ph ? "<p class='warnbox'>" + plural(ph, "thing you added still has", "things you added still have") + " the sample words, like “New paragraph”. Click to write over them, or publish as they are.</p>" : "") +
+      "<div class='row'><button type='button' data-no>Not yet</button><button type='button' class='primary' data-yes>Publish</button></div>",
+      function (b) {
+        var later = b.querySelector("input[name=m-when]:checked").value === "later";
+        if (later) {
+          var d = new Date(b.querySelector("#m-at").value);
+          if (isNaN(d) || d.getTime() < Date.now() + 120000) { show("Pick a time at least a few minutes from now.", true); return false; }
+          publishNow(d.toISOString());
+        } else publishNow(null);
+      });
+    box2.querySelectorAll("input[name=m-when]").forEach(function (r) { r.onchange = function () { var l = r.value === "later"; box2.querySelector("#m-later-n").hidden = !l; box2.querySelector("[data-yes]").textContent = l ? "Schedule" : "Publish"; }; });
   }
-  function publishNow(attempt) {
-    attempt = attempt || 1;
-    var R = "/repos/" + OWNER + "/" + REPO;
-    var sha, baseTree, pages = {}, failed, placed, log;
-    show("Publishing…", false, 0);
-    return headSha().then(function (s) { sha = s; return gh("GET", R + "/git/commits/" + sha); }).then(function (c) {
-      baseTree = c.tree.sha;
-      var rels = {};
+  function clean4log(e, at) { var c = Object.assign({}, e); delete c.origHtml; delete c.preview; delete c.fresh; if (at) c.publishAt = at; return c; }
+  function publishNow(at) {
+    var placed = [], failed = [];
+    show(at ? "Scheduling…" : "Publishing…", false, 0);
+    commit(function (sha) {
+      var pages = {}, rels = {};
       pending.forEach(function (e) { (e.page === "*" ? SITE.chrome : [SE.relOf(e.page)]).forEach(function (r) { rels[r] = 1; }); });
       var list = Object.keys(rels), i = 0;
       function next() {
@@ -675,57 +1934,34 @@ button:disabled { opacity: .5; cursor: default; }
         var batch = list.slice(i, i + 6); i += 6;
         return Promise.all(batch.map(function (rel) { return gh.rawText(rel, sha).then(function (t) { if (t !== null) pages[rel] = t; }); })).then(next);
       }
-      return Promise.all([next(), gh.rawText("_src/site-edits.json", sha)]);
-    }).then(function (res) {
-      try { log = res[1] ? JSON.parse(res[1]) : null; } catch (e) { log = null; }
-      if (!log || !Array.isArray(log.edits)) log = { about: "Hand edits made on /edit. build.py applies them over the built pages (see _src/site_edits.py).", edits: [] };
-      var before = {}; Object.keys(pages).forEach(function (r) { before[r] = pages[r]; });
-      failed = SE.applyAll(pages, pending, SE.relOf, SITE.chrome);
-      placed = pending.filter(function (e) { return failed.indexOf(e) < 0; });
-      if (!placed.length) throw { stuckAll: true };
-      placed.forEach(function (e) { var c = Object.assign({}, e); delete c.origHtml; delete c.preview; log.edits.push(c); });
-      var tree = [{ path: "_src/site-edits.json", mode: "100644", type: "blob", content: JSON.stringify(log, null, 1) + "\n" }];
-      Object.keys(pages).forEach(function (r) { if (pages[r] !== before[r]) tree.push({ path: r, mode: "100644", type: "blob", content: pages[r] }); });
-      var names = {}; placed.forEach(function (e) { photoNames(e).forEach(function (n) { names[n] = 1; }); });
-      return Object.keys(names).reduce(function (p, name) {
-        return p.then(function () { return getPhoto(name); }).then(function (ph) {
-          if (!ph) throw new Error("A new photo is missing from this browser. Undo it and add it again.");
-          var files = [{ path: "assets/photos/" + name + ".jpg", blob: ph.jpg }].concat(ph.webps.map(function (x) { return { path: "assets/photos/" + name + "-" + x.w + ".webp", blob: x.blob }; }));
-          return files.reduce(function (q, f) {
-            return q.then(function () { return b64(f.blob); }).then(function (data) { return gh("POST", R + "/git/blobs", { content: data, encoding: "base64" }); })
-              .then(function (bl) { tree.push({ path: f.path, mode: "100644", type: "blob", sha: bl.sha }); });
-          }, Promise.resolve());
-        });
-      }, Promise.resolve()).then(function () { return tree; });
-    }).then(function (tree) {
-      return gh("POST", R + "/git/trees", { base_tree: baseTree, tree: tree });
-    }).then(function (t) {
+      return Promise.all([next(), readLog(sha)]).then(function (res) {
+        var log = res[1], before = {}; Object.keys(pages).forEach(function (r) { before[r] = pages[r]; });
+        failed = SE.applyAll(pages, pending, SE.relOf, SITE.chrome, Infinity);
+        placed = pending.filter(function (e) { return failed.indexOf(e) < 0; });
+        if (!placed.length) throw { stuckAll: true };
+        placed.forEach(function (e) { log.edits.push(clean4log(e, at)); });
+        var text = { "_src/site-edits.json": logText(log) };
+        if (!at) Object.keys(pages).forEach(function (r) { if (pages[r] !== before[r]) text[r] = pages[r]; });   // scheduled changes wait; the rebuild puts them in at their time
+        var names = {}; placed.forEach(function (e) { photoNames(e).forEach(function (n) { names[n] = 1; }); });
+        return filesFor(Object.keys(names)).then(function (media) { return { text: text, media: media }; });
+      });
+    }, function () {
       var pagesTouched = {}; placed.forEach(function (e) { pagesTouched[e.page === "*" ? "header/footer" : e.page] = 1; });
-      return gh("POST", R + "/git/commits", { message: "Hand edits from /edit: " + placed.length + " change" + (placed.length === 1 ? "" : "s") + " (" + Object.keys(pagesTouched).join(", ") + ")", tree: t.sha, parents: [sha] });
-    }).then(function (c) {
-      return gh("PATCH", R + "/git/refs/heads/" + BRANCH, { sha: c.sha, force: false });
+      return (at ? "Editor: " + plural(placed.length, "change") + " scheduled for " + at : "Hand edits from /edit: " + plural(placed.length, "change")) + " (" + Object.keys(pagesTouched).join(", ") + ")";
     }).then(function () {
       placed.forEach(function (e) { photoNames(e).forEach(delPhoto); });
       pending = pending.filter(function (e) { return placed.indexOf(e) < 0; });
       failed.forEach(function (e) { stuck[e.id] = true; });
       savePending(); closePanels();
       var where = current ? current.path : "/";
-      show("Published " + placed.length + " change" + (placed.length === 1 ? "" : "s") + ". The live site shows " + (placed.length === 1 ? "it" : "them") + " in about a minute: <a href='" + ORIGIN + where + "' target='_blank' rel='noopener'>open the page</a>." +
-        (failed.length ? " " + failed.length + " change" + (failed.length === 1 ? "" : "s") + " no longer fit and stayed in Changes." : ""), false, 15000);
+      show((at ? "Scheduled " + plural(placed.length, "change") + " for " + escHtml(when(at)) + ". History shows " + (placed.length === 1 ? "it" : "them") + "." :
+        "Published " + plural(placed.length, "change") + ". The live site shows " + (placed.length === 1 ? "it" : "them") + " in about a minute: <a href='" + ORIGIN + where + "' target='_blank' rel='noopener'>open the page</a>.") +
+        (failed.length ? " " + plural(failed.length, "change") + " no longer fit and stayed in Changes." : ""), false, 15000);
       if (current) loadPage(current.path);
     }).catch(function (err) {
-      if (err && err.status === 422 && attempt < 3) return publishNow(attempt + 1);   // the site changed while publishing: start again from the newest copy
       if (err && err.stuckAll) { show("None of the changes fit the page anymore, because it changed since. Open Changes to undo them and make them again.", true, 9000); renderChanges(); return; }
-      var msg = err && err.status === 401 ? "GitHub stopped accepting the key. Sign out and in again." : err && err.status === 403 ? "This key isn't allowed to change the website. Make a key with Contents set to Read and write." : (err && err.message) || "Publishing didn't work. Your changes are still here; try again in a minute.";
-      show(msg, true, 10000);
+      show(ghError(err, "Publishing didn't work. Your changes are still here; try again in a minute."), true, 10000);
     });
-  }
-  function publish() {
-    finishEditing();
-    if (!pending.length) return;
-    var pagesN = {}; pending.forEach(function (e) { pagesN[e.page] = 1; });
-    modal("<h2 id='modal-h'>Publish " + pending.length + " change" + (pending.length === 1 ? "" : "s") + "?</h2><p>They go live on fulllotushealth.com about a minute after you publish" + (pagesN["*"] ? ", including the menu or footer on every page" : "") + ".</p><div class='row'><button type='button' data-no>Not yet</button><button type='button' class='primary' data-yes>Publish</button></div>",
-      function () { publishNow(1); });
   }
 
   /* ---------- start ---------- */
@@ -747,7 +1983,7 @@ button:disabled { opacity: .5; cursor: default; }
     [["main", "Pages"], ["post", "Blog posts"], ["other", "Service pages and more"], ["book", "Booking steps"]].forEach(function (g) {
       if (!groups[g[0]].length) return;
       var og = document.createElement("optgroup"); og.label = g[1];
-      groups[g[0]].forEach(function (p) { var o = document.createElement("option"); o.value = p.path; o.textContent = p.title.replace(/\s*\|\s*Full Lotus Health\s*$/, "") + "  (" + p.path + ")"; og.appendChild(o); });
+      groups[g[0]].forEach(function (p) { var o = document.createElement("option"); o.value = p.path; o.textContent = titleOf(p) + "  (" + p.path + ")"; og.appendChild(o); });
       sel.appendChild(og);
     });
     var want = decodeURIComponent(location.hash.slice(1)) || "/";
@@ -766,27 +2002,46 @@ button:disabled { opacity: .5; cursor: default; }
     ev.preventDefault();
     var k = $("key").value.trim(); if (!k) return;
     $("signin-msg").className = ""; $("signin-msg").textContent = "Checking…";
-    checkKey(k).then(function () { localStorage.setItem(KEY_STORE, k); $("key").value = ""; startApp(); }, function (err) { token = ""; signedOut(err.message); });
+    checkKey(k).then(function () { store.setItem(KEY_STORE, k); $("key").value = ""; startApp(); }, function (err) { token = ""; signedOut(err.message); });
   });
   $("page").addEventListener("change", function () { loadPage(this.value); });
   $("btn-view").addEventListener("click", function () { var on = $("stage").classList.toggle("phone"); this.textContent = on ? "Computer view" : "Phone view"; setTimeout(reposition, 250); });
   $("btn-meta").addEventListener("click", openMeta);
+  $("btn-check").addEventListener("click", openCheck);
+  $("btn-find").addEventListener("click", openFind);
+  $("btn-post").addEventListener("click", function () { openPost(null); });
+  $("btn-history").addEventListener("click", openHistory);
   $("meta-title").addEventListener("input", countMeta); $("meta-desc").addEventListener("input", countMeta);
   $("btn-meta-save").addEventListener("click", saveMeta);
   $("btn-changes").addEventListener("click", function () { openPanel("panel-changes"); });
   $("btn-publish").addEventListener("click", publish); $("btn-publish2").addEventListener("click", publish);
   $("btn-discard").addEventListener("click", function () {
-    modal("<h2 id='modal-h'>Discard all " + pending.length + " changes?</h2><p>Nothing has been published, so the live site stays as it is.</p><div class='row'><button type='button' data-no>Keep them</button><button type='button' class='primary' data-yes>Discard</button></div>",
-      function () { pending.forEach(function (e) { photoNames(e).forEach(delPhoto); }); pending = []; stuck = {}; savePending(); closePanels(); if (current) loadPage(current.path); });
+    modal("<h2 id='modal-h'>Discard all " + plural(pending.length, "change") + "?</h2><p>Nothing has been published, so the live site stays as it is.</p><div class='row'><button type='button' data-no>Keep them</button><button type='button' class='primary' data-yes>Discard</button></div>",
+      function () { pending.forEach(function (e) { photoNames(e).forEach(delPhoto); }); pending = []; stuck = {}; savePending(); closePanels(); if (current) refresh(true); });
   });
-  $("btn-out").addEventListener("click", function () { localStorage.removeItem(KEY_STORE); token = ""; signedOut(pending.length ? "Signed out. Your " + pending.length + " unpublished changes stay in this browser." : "Signed out."); });
+  $("btn-out").addEventListener("click", function () { store.removeItem(KEY_STORE); token = ""; signedOut(pending.length ? "Signed out. Your " + plural(pending.length, "unpublished change") + " stay in this browser." : "Signed out."); });
   document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closePanels); });
+  document.querySelectorAll(".rte-bar [data-cmd]").forEach(function (b) { b.addEventListener("mousedown", function (ev) { ev.preventDefault(); keepRange(); }); b.addEventListener("click", function () { postCmd(b.dataset.cmd); }); });
+  ["post-title", "post-desc", "post-date", "post-at"].forEach(function (id) { $(id).addEventListener("input", savePostDraft); });
+  document.querySelectorAll("input[name=post-when]").forEach(function (r) { r.addEventListener("change", savePostDraft); });
+  $("post-at").addEventListener("focus", function () { document.querySelector("input[name=post-when][value=later]").checked = true; countPost(); });
+  $("post-body").addEventListener("input", savePostDraft);
+  $("post-body").addEventListener("keyup", keepRange); $("post-body").addEventListener("mouseup", keepRange);
+  $("post-body").addEventListener("paste", function (ev) { ev.preventDefault(); var t = (ev.clipboardData || window.clipboardData).getData("text/plain"); document.execCommand("insertText", false, t); });
+  $("post-save").addEventListener("click", savePost);
+  $("post-close").addEventListener("click", function () { closePost(false); });
+  $("post-cancel").addEventListener("click", function () {
+    modal("<h2 id='modal-h'>Throw away this post?</h2><p>Nothing has been saved to the site" + (post && post.path ? " since you opened it" : "") + ".</p><div class='row'><button type='button' data-no>Keep writing</button><button type='button' class='primary' data-yes>Throw away</button></div>", function () { closePost(true); });
+  });
   window.addEventListener("resize", reposition);
   window.addEventListener("hashchange", function () { var p = decodeURIComponent(location.hash.slice(1)); if (current && p && p !== current.path && SITE.pages.some(function (x) { return x.path === p; })) { $("page").value = p; loadPage(p); } });
   window.addEventListener("beforeunload", function () { finishEditing(); });
 
   if (token) {
-    checkKey(token).then(startApp, function (err) { localStorage.removeItem(KEY_STORE); token = ""; signedOut(err.message); });
+    checkKey(token).then(startApp, function (err) {
+      if (/didn't accept/.test(err.message)) { store.removeItem(KEY_STORE); token = ""; signedOut(err.message); }
+      else { $("signin").hidden = true; $("app").hidden = false; $("loading").textContent = err.message; setTimeout(function () { location.reload(); }, 15000); }
+    });
   } else signedOut("");
 })();
 </script>

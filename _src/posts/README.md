@@ -11,7 +11,9 @@ date: 2026-11-02
 ---
 ```
 
-Optional lines in the block: `image: /assets/photos/your-photo.jpg`, `image_alt: what the photo shows`, `draft: true` (keeps it unpublished), `slug: custom-address`.
+Optional lines in the block: `image: /assets/photos/your-photo.jpg`, `image_alt: what the photo shows`, `draft: true` (keeps it unpublished), `publish_at: 2027-01-05T17:00:00.000Z` (stays hidden until that time, in UTC; the scheduled rebuild publishes it), `slug: custom-address`.
+
+The page editor at edit.fulllotushealth.com can write, schedule and photograph posts too.
 
 3. Use `##` for section headings (the headline is added automatically). Link to your own pages like `[acupuncture](/acupuncture)`.
 4. Run `python3 _src/build.py`, then commit and push. The blog list, RSS feed (`/feed.xml`) and sitemap update themselves.

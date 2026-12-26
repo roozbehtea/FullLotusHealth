@@ -7,6 +7,11 @@
  * An edit finds its spot by tag, the element's visible text and which match it is
  * (n, counting from 0). Header and footer edits ("within") count inside the site
  * header or footer only and apply to every page.
+ *
+ * Kinds: text (new inner HTML), remove, insert (after the element, or before it with
+ * where: "before"), image (new img attributes, found by src), attrs (new attributes on any
+ * element, found like text: a section's background, a link's address), meta (Google title or
+ * description). An edit with publishAt waits until that time; until then it is skipped.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -160,7 +165,11 @@
       return { html: syncLd(out, edit.text, textOf(edit.html)), ok: true };
     }
     if (edit.kind === "remove") return { html: html.slice(0, el.s0) + html.slice(el.e1), ok: true };
-    if (edit.kind === "insert") return { html: html.slice(0, el.e1) + edit.html + html.slice(el.e1), ok: true };
+    if (edit.kind === "insert") {
+      if (edit.where === "before") return { html: html.slice(0, el.s0) + edit.html + html.slice(el.s0), ok: true };
+      return { html: html.slice(0, el.e1) + edit.html + html.slice(el.e1), ok: true };
+    }
+    if (edit.kind === "attrs") return { html: html.slice(0, el.s0) + setAttrs(html.slice(el.s0, el.s1), edit.attrs || {}) + html.slice(el.s1), ok: true };
     if (edit.kind === "image") {
       var tagText = setAttrs(html.slice(el.s0, el.s1), edit.attrs || {});
       if (edit.attrs && edit.attrs.srcset && !/\ssizes\s*=/i.test(tagText)) tagText = setAttrs(tagText, { sizes: "(min-width: 52rem) 45vw, 100vw" });
@@ -174,11 +183,20 @@
     return { html: html, ok: false };
   }
 
+  /* True when the edit is scheduled for later than now (milliseconds). */
+  function waiting(edit, now) {
+    if (!edit.publishAt) return false;
+    var t = Date.parse(edit.publishAt);
+    return t === t && t > (now === undefined ? Date.now() : now);
+  }
+
   /* pages: { rel: html }. relOf: path -> rel. chrome: rels that carry the site header and footer.
-   * Returns the list of edits that could not be placed. */
-  function applyAll(pages, edits, relOf, chrome) {
+   * now (optional, milliseconds): edits scheduled after it are skipped.
+   * Returns the list of edits that could not be placed. Skipped edits are not in it. */
+  function applyAll(pages, edits, relOf, chrome, now) {
     var failed = [];
     edits.forEach(function (edit) {
+      if (waiting(edit, now)) return;
       var rels = edit.page === "*" ? chrome.filter(function (r) { return r in pages; }) : [relOf(edit.page)];
       var any = false;
       rels.forEach(function (rel) {
@@ -196,5 +214,5 @@
     return path.replace(/^\//, "").replace(/\/$/, "") + ".html";
   }
 
-  return { scan: scan, find: find, textOf: textOf, norm: norm, esc: esc, attr: attr, applyOne: applyOne, applyAll: applyAll, relOf: relOf, photoBase: photoBase, setUnescape: setUnescape };
+  return { scan: scan, find: find, textOf: textOf, norm: norm, esc: esc, attr: attr, applyOne: applyOne, applyAll: applyAll, waiting: waiting, setAttrs: setAttrs, relOf: relOf, photoBase: photoBase, setUnescape: setUnescape };
 });
