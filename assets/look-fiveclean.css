@@ -181,10 +181,10 @@ main h2.bk-h:nth-of-type(4) { --el-img: url("photos/elements/fire-320.webp"); }
 
 /* four ways in: no rules, larger painting chips, ink headings */
 .paths .path, .sand .path, .ways .path { border-top: 0 !important; }
-.ways .path { padding-top: 6.6rem; background: var(--el-img) left 0 top 0 / 5rem 5rem no-repeat; }
+.ways .path { padding-top: 6.4rem; background: var(--el-img) left 0 top 0 / 5rem 5rem no-repeat; }
 .paths .path:nth-child(n) h3 { color: var(--sumi); }
 .way-links { border-top: 0; }
-.ways .paths { row-gap: clamp(3rem, 6vw, 4.5rem); }
+.paths.ways { row-gap: clamp(3.5rem, 6vw, 5rem); }
 
 /* Full Lotus Skin: on warm earth wash, buttons stay green */
 .series-feature { background: var(--earth-wash); }
