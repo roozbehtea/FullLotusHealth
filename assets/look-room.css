@@ -246,13 +246,13 @@ body, .home-hero, .hh-panel, .sand, .wash-g, .proof-bar, .signup-band, .site-hea
 .svc-list li, .svc-list li:first-child { border-color: #d6cbb2; }
 
 /* ================= D3: from the room ================= */
-:root { --paper: #ece3cf; --washi: url("photos/look/washi.webp"); --heri: url("photos/look/heri-band.webp"); }
+:root { --paper: #ece3cf; --washi: url("photos/look/washi-warm.webp"); --washi-pale: url("photos/look/washi-pale.webp"); --heri: url("photos/look/heri-band.webp"); }
 body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-bar {
-  background-color: var(--paper); background-image: var(--washi); background-size: 512px 512px;
+  background-color: var(--paper); background-image: var(--washi); background-size: 768px 768px;
 }
 .wash-g, .proof-bar { background-color: #e4d8bd; background-blend-mode: multiply; }
-.series-feature { background-color: #e3cf9f; background-image: var(--washi); background-size: 512px; background-blend-mode: multiply; }
-.notice, .bk-new { background-color: #e3d3ad; background-image: var(--washi); background-size: 512px; background-blend-mode: multiply; }
+.series-feature { background-color: #e3cf9f; background-image: var(--washi); background-size: 768px; background-blend-mode: multiply; }
+.notice, .bk-new { background-color: #e3d3ad; background-image: var(--washi); background-size: 768px; background-blend-mode: multiply; }
 
 /* the tatami edge as the band between parts of the page */
 .site-header { box-shadow: none; position: relative; }
@@ -272,7 +272,7 @@ body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-
   .hh-panel {
     align-self: end; justify-self: start; z-index: 1; max-width: 36rem;
     margin: 0 0 clamp(2rem, 4vw, 3.5rem) max(var(--gutter), (100vw - 72rem) / 2);
-    padding: 2.2rem 2.4rem 2rem; background: var(--paper) var(--washi); background-size: 512px;
+    padding: 2.2rem 2.4rem 2rem; background: var(--paper) var(--washi-pale); background-size: 768px;
     box-shadow: 0 1px 0 rgba(60, 45, 20, .08);
   }
   .home-hero h1 { font-size: clamp(2.4rem, 3.6vw, 3.3rem); max-width: 14ch; }
