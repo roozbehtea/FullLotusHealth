@@ -448,3 +448,38 @@ main section.series-feature .wrap {
   background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
   padding: 0 !important; width: min(72rem, 100% - 2 * var(--gutter)) !important;
 }
+
+/* Reviews: paper cards in a sideways slider, each opened by one of the five element colours */
+.rv { position: relative; margin-top: clamp(1.2rem, 2.5vw, 1.8rem); }
+.rv-track {
+  display: flex; gap: clamp(1rem, 2vw, 1.5rem); overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0.25rem 0.1rem 1.25rem; scrollbar-width: thin; scrollbar-color: rgba(76, 77, 79, .35) transparent;
+  overscroll-behavior-x: contain;
+}
+.rv-track:focus-visible { outline: 2px solid var(--water); outline-offset: 4px; border-radius: 16px; }
+.rv-card {
+  --el: var(--wall); flex: 0 0 calc((100% - 2 * clamp(1rem, 2vw, 1.5rem)) / 3); scroll-snap-align: start;
+  margin: 0; display: flex; flex-direction: column; gap: 0.9rem;
+  background: #f8f3e7; border: 1px solid rgba(76, 77, 79, .12); border-top: 4px solid var(--el);
+  border-radius: 16px; padding: clamp(1.3rem, 2.4vw, 1.75rem);
+}
+.rv-el0 { --el: var(--wall); } .rv-el1 { --el: var(--fire); } .rv-el2 { --el: var(--earth); }
+.rv-el3 { --el: var(--metal); } .rv-el4 { --el: var(--water); }
+.rv-stars { display: inline-flex; gap: 0.15rem; }
+.rv-stars svg { width: 1rem; height: 1rem; fill: var(--earth); }
+.rv-card blockquote { margin: 0; padding: 0; border: 0 !important; flex: 1; }
+.rv-card blockquote p { margin: 0; max-width: none; font-family: var(--display); font-style: normal; font-weight: 400; font-size: 1.05rem; line-height: 1.6; color: var(--ink, #2b2a28); }
+.rv-card figcaption { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; font-size: 0.95rem; color: var(--pepper); }
+.rv-mark { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--el); color: #fff; font-family: var(--display); font-size: 1rem; }
+.rv-nav { display: none; justify-content: flex-end; gap: 0.6rem; margin-top: 0.4rem; }
+.rv.rv-js .rv-nav { display: flex; order: 2; }
+.rv.rv-js { display: flex; flex-direction: column; }
+.rv-nav button {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1.5px solid var(--pepper); background: transparent;
+  color: var(--pepper); font-size: 1.15rem; line-height: 1; cursor: pointer;
+}
+.rv-nav button:hover:not(:disabled) { background: var(--pepper); color: #fff; }
+.rv-nav button:disabled { opacity: .3; cursor: default; }
+.rv-nav button:focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+@media (max-width: 60rem) { .rv-card { flex-basis: calc((100% - clamp(1rem, 2vw, 1.5rem)) / 2); } }
+@media (max-width: 40rem) { .rv-card { flex-basis: 86%; } }

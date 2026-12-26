@@ -1089,6 +1089,9 @@ HOME_QUOTES = [
     ("I highly recommend Roozbeh for micro needling. The improvement seen in my crows feet as well as the overall tone and brightness of my skin is amazing!", "Stephany"),
 ]
 
+# Home review slider: real patient reviews already used on the site, in this order
+HOME_REVIEW_ORDER = ['Marcus', 'Stephany', 'Marissa', 'Iman', 'Rosa', 'Amelia', 'Chris', 'Sue']
+
 # (heading, hub page, one line, [(link text, href)])
 HOME_WAYS = [
     ("Acupuncture and Herbal Medicine", "/acupuncture",
@@ -1134,7 +1137,15 @@ def home():
     for title, hub, line, links in HOME_WAYS:
         ls = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in links)
         ways.append(f'<div class="path"><h3><a href="{hub}">{e(title)}</a></h3><p>{e(line)}</p><ul class="way-links">{ls}</ul></div>')
-    quotes_html = "".join(f'<blockquote><p>{e(t)}</p><cite>{e(w)}</cite></blockquote>' for t, w in HOME_QUOTES)
+    _rv = {w: t for t, w in TESTIMONIALS_HOME + TESTIMONIALS_BEAUTY}
+    _star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>'
+    _cards = "".join(f'<figure class="rv-card rv-el{i % 5}"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">{_star * 5}</span>'
+                     f'<blockquote><p>{e(_rv[w])}</p></blockquote><figcaption><span class="rv-mark" aria-hidden="true">{e(w[0])}</span>{e(w)}</figcaption></figure>'
+                     for i, w in enumerate(HOME_REVIEW_ORDER))
+    quotes_html = ('<div class="rv" data-rv><div class="rv-nav"><button class="rv-prev" type="button" aria-label="Previous reviews">&#8592;</button>'
+                   '<button class="rv-next" type="button" aria-label="More reviews">&#8594;</button></div>'
+                   f'<div class="rv-track" tabindex="0" role="region" aria-label="Patient reviews, scroll for more">{_cards}</div></div>'
+                   '<script src="/assets/reviews.js" defer></script>')
     main = f"""
 <section class="home-hero" aria-labelledby="home-h1">
   <div class="hh-grid">
@@ -1170,7 +1181,7 @@ def home():
 <section class="wash-g" aria-labelledby="reviews-h"><div class="wrap">
   <p class="eyebrow">Reviews</p>
   <h2 id="reviews-h">What patients say</h2>
-  <div class="quotes three">{quotes_html}</div>
+  {quotes_html}
   
 </div></section>
 
