@@ -497,3 +497,17 @@ main section.series-feature .sf-grid { align-items: center; }
 
 /* The clinic: its own colour after the paper newsletter band (straw, the tatami colour) */
 main section.visit { background-color: var(--straw) !important; background-image: none !important; }
+
+/* Oxblood and pink back (the site's original accents): oxblood for text links, pink for the clinic section */
+:root { --oxblood: #8b3a3a; --oxblood-deep: #732f2f; --pink: #ecd6cf; }
+main p a:not(.btn), main li a:not(.btn) { color: var(--oxblood); }
+main p a:not(.btn):hover, main li a:not(.btn):hover { color: var(--oxblood-deep); }
+main section.visit { background-color: var(--pink) !important; }
+main section.visit .eyebrow { color: var(--oxblood); }
+.ways .path h3 a, .ways .way-links a { color: var(--el-deep) !important; }
+.deep-l p a:not(.btn), .series-feature a:not(.btn), .proof-bar a, .home-hero a:not(.btn), .site-footer a { color: inherit; }
+
+/* Photos: one warm grade so clinic shots sit with the paper and lantern light, not clinical white */
+.ways .path::before { filter: sepia(.18) saturate(.92) contrast(1.04) brightness(.97); }
+.hh-photo img, .meet-photo img, .visit figure img, .hero-band.has-room::after { filter: sepia(.1) saturate(.95) contrast(1.03); }
+.ways .path::before { box-shadow: inset 0 0 0 1px rgba(30, 27, 24, .06); }
