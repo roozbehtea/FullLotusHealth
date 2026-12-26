@@ -341,3 +341,18 @@ body, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):n
 .site-header, .home-hero { background-image: linear-gradient(rgba(236, 227, 207, .8), rgba(236, 227, 207, .8)), var(--washi); background-size: auto, 768px; }
 .hh-panel { background-image: linear-gradient(rgba(236, 227, 207, .8), rgba(236, 227, 207, .8)), var(--washi-pale); background-size: auto, 768px; }
 .wash-g, .proof-bar { background-blend-mode: normal; background-image: linear-gradient(rgba(226, 213, 184, .93), rgba(226, 213, 184, .93)), var(--washi); background-size: auto, 768px; }
+/* paper shows around the edges; text sits in a soft box over it */
+body, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):not(.deep-l) { background-blend-mode: normal; background-image: linear-gradient(rgba(236, 227, 207, .55), rgba(236, 227, 207, .55)), var(--washi); background-size: auto, 768px; }
+.sand, .wash-g, .proof-bar { background-image: linear-gradient(rgba(226, 213, 184, .55), rgba(226, 213, 184, .55)), var(--washi); }
+main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap,
+main .signup-band .wrap {
+  background: rgba(248, 244, 235, .94);
+  border: 1px solid rgba(76, 77, 79, .08);
+  border-radius: 3px;
+  padding: clamp(1.4rem, 3.2vw, 2.75rem);
+  box-shadow: 0 1px 2px rgba(60, 50, 30, .05);
+}
+.sand main section .wrap, main .sand .wrap, main .wash-g .wrap, main .proof-bar .wrap { background: rgba(246, 240, 226, .94); }
+@media (max-width: 39.99rem) {
+  main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { width: calc(100% - 1.5rem); padding: 1.25rem; }
+}
