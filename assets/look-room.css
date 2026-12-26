@@ -415,7 +415,6 @@ main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-ba
   width: min(68rem, 100% - 2 * var(--gutter) - 4rem);
 }
 main section.sand .wrap, main section.wash-g .wrap, main section.proof-bar .wrap { background: rgba(246, 240, 226, .8); }
-main section:not(.home-hero):not(.deep-l):not(.hero-band) { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
 @media (max-width: 39.99rem) { main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { width: calc(100% - 2rem); } }
 
 /* paper only in the header; the rest is plain warm paper colour, no boxes */
@@ -428,4 +427,3 @@ main section:not(.home-hero):not(.deep-l):not(.hero-band):not(.series-feature) .
   -webkit-backdrop-filter: none; backdrop-filter: none;
   width: min(72rem, 100% - 2 * var(--gutter));
 }
-main section:not(.home-hero):not(.deep-l):not(.hero-band) { padding-block: revert-layer; }
