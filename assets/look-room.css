@@ -370,3 +370,31 @@ main .signup-band .wrap {
 main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { border-radius: 16px; }
 .ways .path::before { border-radius: 10px; }
 @media (max-width: 39.99rem) { main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { border-radius: 12px; } }
+
+/* bolder five element colours back, inside the calm boxes */
+.ways .path::before { border-bottom: 5px solid var(--el); }
+.ways .path h3, .ways .path h3 a { color: var(--el-deep); }
+.ways .way-links a { color: var(--el-deep); text-decoration-color: var(--el); text-decoration-thickness: 2px; }
+/* Five Element Rejuvenation: a full water-blue box */
+main .series-feature .wrap { background: var(--water); border-color: var(--water); color: #fff; }
+main .series-feature .wrap h2, main .series-feature .wrap p { color: #fff; }
+main .series-feature .wrap .eyebrow { color: #e8c27a; }
+main .series-feature .btn { background: #fff; border-color: #fff; color: var(--water); }
+main .series-feature .btn:hover { background: #e8c27a; border-color: #e8c27a; color: var(--water-deep); }
+main .series-feature .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+main .series-feature .btn.ghost:hover { background: #fff; color: var(--water); }
+main .series-feature .wrap a:not(.btn) { color: #fff; }
+/* each section's small label takes one element colour */
+main section.sand .eyebrow { color: var(--earth-deep); }
+main section.wash-g .eyebrow { color: var(--fire-deep); }
+main section.visit .eyebrow { color: var(--wood); }
+main section .eyebrow { font-weight: 600; }
+/* reviews: a coloured rule on each quote, in element order */
+.quotes blockquote:nth-child(3n+1) { border-left: 4px solid var(--wood); }
+.quotes blockquote:nth-child(3n+2) { border-left: 4px solid var(--fire); }
+.quotes blockquote:nth-child(3n) { border-left: 4px solid var(--water); }
+/* inner page title bands: each page in its element colour instead of all charcoal */
+.hero-band.tone-m { background-color: var(--wood-deep); }
+.hero-band.tone-c { background-color: var(--fire-deep); }
+.hero-band.tone-g { background-color: var(--earth-deep); }
+.hero-band.tone-l { background-color: var(--water); }
