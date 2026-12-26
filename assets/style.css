@@ -1031,4 +1031,7 @@ button.sch-day:hover { background: var(--lapis-wash); }
   body.has-sticky:not(.ads-lp) .flh-chat { right: 1rem; bottom: calc(0.6rem + env(safe-area-inset-bottom)); }
   body.has-sticky:not(.ads-lp) .flh-chat:not(.is-open) .flh-chat-launch { width: 2.6rem; height: 2.6rem; min-height: 0; padding: 0; justify-content: center; }
   body.has-sticky:not(.ads-lp) .flh-chat:not(.is-open) .flh-chat-launch span { display: none; }
+  /* Pages without the bar (such as Book): the round icon from the start, so it covers less. */
+  body:not(.has-sticky) .flh-chat:not(.is-open) .flh-chat-launch { width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; justify-content: center; }
+  body:not(.has-sticky) .flh-chat:not(.is-open) .flh-chat-launch span { display: none; }
 }
