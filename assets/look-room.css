@@ -483,3 +483,5 @@ main section.series-feature .wrap {
 .rv-nav button:focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
 @media (max-width: 60rem) { .rv-card { flex-basis: calc((100% - clamp(1rem, 2vw, 1.5rem)) / 2); } }
 @media (max-width: 40rem) { .rv-card { flex-basis: 86%; } }
+main section.series-feature { padding-block: clamp(3.5rem, 6vw, 5rem) !important; }
+main section.series-feature .sf-grid { align-items: center; }
