@@ -1,0 +1,145 @@
+/* Look D, "Five elements": the colours of the five element paintings are the
+   system underneath, kept calm. Wood (the tea-room green) carries the hero,
+   earth (lamplight gold) the main buttons, and each part of the practice is
+   marked with the element it belongs to: Acupuncture and herbs = earth,
+   Tea for the mind = fire, Face and hair = water, Skin conditions = metal.
+   Shippori Mincho headings over Figtree. Loaded after style.css. */
+
+:root {
+  --wood: #4f6b55;        --wood-deep: #2d4236;   --wood-wash: #dfe6df;
+  --fire: #b4432f;        --fire-deep: #8f3322;   --fire-wash: #f1dcd5;
+  --earth: #c9973a;       --earth-deep: #7d5a17;  --earth-wash: #efe5cf;
+  --metal: #8c9398;       --metal-deep: #555c61;  --metal-wash: #e7e7e3;
+  --water: #2c4c85;       --water-deep: #1f3863;  --water-wash: #dee4ee;
+  --paper: #f5f4f0;
+  --sumi: #23262a;
+
+  --surface-100: var(--paper);
+  --surface-200: var(--metal-wash);
+  --surface-300: #d3d3cd;
+  --ink: var(--sumi);
+  --ink-muted: #50555a;
+  --cinnabar: var(--wood-deep);
+  --cinnabar-deep: #22342a;
+  --on-cinnabar: #fff;
+  --malachite: var(--wood);
+  --lapis: var(--water);
+  --lapis-deep: var(--water-deep);
+  --gold: var(--earth);
+  --gold-light: #e8c27a;
+  --gold-wash: var(--earth-wash);
+  --cinnabar-wash: var(--fire-wash);
+  --malachite-wash: var(--wood-wash);
+  --lapis-wash: var(--water-wash);
+  --night: var(--sumi);
+
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 4px;
+  --radius-pill: 4px;
+}
+
+body { background-image: none; }
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: 0.01em; }
+h1 { font-weight: 600; }
+
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 500; color: var(--earth-deep); }
+.eyebrow.m { color: var(--wood); }
+
+/* the five elements in the order they generate one another */
+.band { height: 6px; background: linear-gradient(90deg, var(--wood) 0 20%, var(--fire) 20% 40%, var(--earth) 40% 60%, var(--metal) 60% 80%, var(--water) 80% 100%); }
+.band.short { display: none; }
+
+.site-header { box-shadow: 0 1px 0 var(--surface-300); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--wood-deep); border-bottom-color: var(--earth); }
+.btn { font-weight: 600; letter-spacing: 0.01em; }
+.btn.ghost { color: var(--wood-deep); }
+
+/* ---------- hero: wood, the tea-room green ---------- */
+.home-hero { background: var(--wood-deep); }
+.hh-panel { background: var(--wood-deep); }
+.hh-panel .band { display: none; }
+.home-hero h1 { color: #fff; font-size: clamp(2.5rem, 4.6vw, 3.8rem); line-height: 1.12; letter-spacing: 0; }
+.home-hero .eyebrow { color: var(--gold-light); }
+.home-hero .lede, .home-hero .where { color: #e1e8e2; }
+.home-hero .btn { background: var(--earth); border-color: var(--earth); color: var(--sumi); }
+.home-hero .btn:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--sumi); }
+.home-hero .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.8); }
+.home-hero .btn.ghost:hover { background: #fff; color: var(--wood-deep); }
+.home-hero :focus-visible { outline-color: var(--gold-light); }
+@media (min-width: 56rem) {
+  .home-hero { padding-block: 0; }
+  .hh-panel { background: none; display: flex; flex-direction: column; justify-content: center; }
+  .hh-grid { align-items: stretch; }
+  .hh-photo { position: relative; min-height: clamp(28rem, 38vw, 36rem); }
+  .hh-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
+
+/* ---------- trust line on earth ---------- */
+.proof-bar { background: var(--earth-wash); color: var(--ink); }
+.pb-line { color: var(--ink); font-weight: 400; }
+.pb-rating a, .pb-rating a:hover { color: var(--ink); }
+.stars svg { fill: var(--earth-deep); }
+.proof-bar :focus-visible { outline-color: var(--ink); }
+
+/* ---------- four ways in: each marked by its element and its painting ---------- */
+.sand { background: var(--paper); }
+.paths .path, .sand .path { background: none; border-radius: 0; padding: 1.1rem 0 0; border-top: 3px solid var(--metal); }
+.ways .path:nth-child(1) { --el: var(--earth); --el-deep: var(--earth-deep); --el-img: url("photos/elements/earth-320.webp"); }
+.ways .path:nth-child(2) { --el: var(--fire);  --el-deep: var(--fire-deep);  --el-img: url("photos/elements/fire-320.webp"); }
+.ways .path:nth-child(3) { --el: var(--water); --el-deep: var(--water-deep); --el-img: url("photos/elements/water-320.webp"); }
+.ways .path:nth-child(4) { --el: var(--metal); --el-deep: var(--metal-deep); --el-img: url("photos/elements/metal-320.webp"); }
+.ways .path { border-top-color: var(--el); }
+.ways .path::before { content: ""; display: block; width: 4rem; height: 4rem; margin-bottom: 0.9rem; background: var(--el-img) center / cover; border-radius: 2px; }
+.paths .path:nth-child(n) h3 { color: var(--el-deep, var(--ink)); }
+.way-links { border-top-color: var(--surface-300); }
+.way-links a { color: var(--el-deep, var(--wood-deep)); }
+
+/* ---------- Full Lotus Skin: the five paintings in their order ---------- */
+.series-feature { background: var(--metal-wash); }
+.series-feature .el-dots { max-width: 30rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.el-dots img, .series-feature .el-dots img { width: 100%; border-radius: 2px; border: 0; box-shadow: none; }
+.series-feature .btn { background: var(--water); border-color: var(--water); }
+.series-feature .btn:hover { background: var(--water-deep); border-color: var(--water-deep); }
+.series-feature .btn.ghost { background: transparent; color: var(--water); }
+.series-feature .btn.ghost:hover { background: var(--water); color: #fff; }
+
+/* ---------- reviews ---------- */
+.wash-g { background: var(--paper); }
+.quotes blockquote { border-left: 3px solid var(--wood); }
+.quotes blockquote:nth-child(2) { border-left-color: var(--fire); }
+.quotes blockquote:nth-child(3) { border-left-color: var(--water); }
+.quotes blockquote p { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: 1.125rem; line-height: 1.65; }
+.quotes cite, .wash-g .quotes cite { color: var(--ink); letter-spacing: 0; }
+
+/* ---------- meet Roozbeh on water ---------- */
+.deep-l { background: var(--water-deep); }
+.deep-l .eyebrow { color: var(--gold-light); }
+.creds { border-top-color: rgba(255,255,255,.25); }
+
+.signup-band { background: var(--earth-wash); }
+.cta { background: var(--fire-deep); }
+.cta .btn { color: var(--fire-deep); }
+.cta .btn.ghost:hover { color: var(--fire-deep); }
+.site-footer { background: var(--sumi); border-top: 0; position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, var(--wood) 0 20%, var(--fire) 20% 40%, var(--earth) 40% 60%, var(--metal) 60% 80%, var(--water) 80% 100%); }
+.flh-chat-launch { background: var(--sumi); }
+
+/* ---------- Book page: each group marked by its element ---------- */
+.bk-title { font-size: clamp(2.5rem, 4.6vw, 3.4rem); }
+.bk-h { display: flex; align-items: center; gap: 0.7rem; }
+.bk-h::before { content: ""; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 2px; background: var(--el-img, none) center / cover; }
+main h2.bk-h:nth-of-type(1) { --el-img: url("photos/elements/metal-320.webp"); }
+main h2.bk-h:nth-of-type(2) { --el-img: url("photos/elements/earth-320.webp"); }
+main h2.bk-h:nth-of-type(3) { --el-img: url("photos/elements/wood-320.webp"); }
+main h2.bk-h:nth-of-type(4) { --el-img: url("photos/elements/fire-320.webp"); }
+.svc-list li, .svc-list li:first-child { border-color: var(--surface-300); }
+.notice { background: var(--earth-wash); }
+.bk-new { background: var(--metal-wash); }
+@media (min-width: 84rem) {
+  main > section:first-child > .wrap {
+    background: url("photos/look/shoot-10-640.webp") right 0 top clamp(2.2rem, 5vw, 4.2rem) / 17rem auto no-repeat;
+    min-height: 30rem;
+  }
+  .bk-lede, .book-pay { max-width: 44rem; }
+}
