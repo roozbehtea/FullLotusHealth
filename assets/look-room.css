@@ -398,3 +398,10 @@ main section .eyebrow { font-weight: 600; }
 .hero-band.tone-c { background-color: var(--fire-deep); }
 .hero-band.tone-g { background-color: var(--earth-deep); }
 .hero-band.tone-l { background-color: var(--water); }
+/* the dark green of the wallpaper in the healing room (shoot 35-41) */
+:root { --wall: #2e4136; --wall-deep: #243429; }
+.deep-l, .cta { background-color: var(--wall); }
+.hero-band.tone-m { background-color: var(--wall); }
+.cta .btn { color: var(--wall); }
+.cta .btn.ghost:hover { color: var(--wall); }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--wall); }
