@@ -417,3 +417,14 @@ main section:not(.home-hero):not(.deep-l):not(.hero-band):not(.series-feature) .
 @media (min-width: 70.01rem) {
   .nav .nav-group ul { z-index: 5; box-shadow: 0 10px 24px rgba(30, 27, 24, 0.12); }
 }
+
+/* "Trusted by" bar: the box comes back, in Behr Cracked Pepper with white text (his words) */
+main section.proof-bar .wrap {
+  background: var(--pepper) !important; color: #fff;
+  border-radius: 16px !important; padding: clamp(1.6rem, 3vw, 2.2rem) clamp(1.4rem, 4vw, 3rem) !important;
+  width: min(52rem, 100% - 2 * var(--gutter)) !important;
+}
+main section.proof-bar .pb-line, main section.proof-bar .pb-rating, main section.proof-bar .pb-rating a, main section.proof-bar .pb-rating a:hover { color: #fff; }
+main section.proof-bar .pb-rating a { text-decoration-color: rgba(255, 255, 255, .55); }
+main section.proof-bar .stars svg { fill: var(--earth); }
+main section.proof-bar :focus-visible { outline-color: #fff; }
