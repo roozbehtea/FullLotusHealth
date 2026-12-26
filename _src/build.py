@@ -1156,8 +1156,7 @@ def home():
 </div></section>
 
 <section class="sand" aria-labelledby="ways-h"><div class="wrap">
-  <p class="eyebrow">Where to start</p>
-  <h2 id="ways-h">Three ways in</h2>
+  <h2 id="ways-h" class="sr">Our services</h2>
   <div class="paths three ways">{"".join(ways)}</div>
 </div></section>
 
