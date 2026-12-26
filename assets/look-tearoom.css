@@ -141,3 +141,12 @@ h3 { font-weight: 400; }
   }
   .bk-lede, .book-pay { max-width: 44rem; }
 }
+
+/* desktop hero: the photo runs the full height of the colour block */
+@media (min-width: 56rem) {
+  .hh-grid { align-items: stretch; }
+  .hh-photo img { height: 100%; min-height: clamp(30rem, 42vw, 40rem); }
+}
+/* paintings in one even row */
+.series-feature .el-dots { max-width: 30rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.series-feature .el-dots img { width: 100%; }
