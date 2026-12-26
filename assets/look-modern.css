@@ -1,0 +1,161 @@
+/* Look E, "Modern" (experimental): current web colour, still the five elements
+   underneath. A dusk-violet hero lit by soft glows like lamplight through tea,
+   a cool cloud-white page, and the elements as modern tones: jade (wood),
+   coral (fire), apricot (earth), cloud (metal), indigo (water).
+   Bricolage Grotesque headings over DM Sans. Rounded, soft, no shadows.
+   Loaded after style.css. */
+
+:root {
+  --dusk: #1e1a2c;  --dusk-2: #2a2540;
+  --jade: #2f8f78;  --jade-deep: #1f6b59;  --jade-tint: #dcefe8;
+  --coral: #e2603f; --coral-deep: #b8442a; --coral-tint: #fbe3db;
+  --apricot: #f3b06a; --apricot-deep: #8c5716; --apricot-tint: #fcefdc;
+  --cloud: #f2f3f1; --cloud-2: #e6e8e5;
+  --indigo: #3b4aa0; --indigo-deep: #262f6b; --indigo-tint: #e2e5f6;
+  --lilac: #cbbfe6;
+
+  --surface-100: var(--cloud);
+  --surface-200: var(--cloud-2);
+  --surface-300: #d2d5d1;
+  --ink: #1c1b22;
+  --ink-muted: #4c4b55;
+  --cinnabar: var(--dusk);
+  --cinnabar-deep: #000;
+  --on-cinnabar: #fff;
+  --malachite: var(--jade);
+  --lapis: var(--indigo);
+  --lapis-deep: var(--indigo-deep);
+  --gold: var(--apricot);
+  --gold-light: #f8cb94;
+  --gold-wash: var(--apricot-tint);
+  --cinnabar-wash: var(--coral-tint);
+  --malachite-wash: var(--jade-tint);
+  --lapis-wash: var(--indigo-tint);
+  --night: var(--dusk);
+
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 22px;
+  --radius-pill: 999px;
+}
+
+body { background-image: none; }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
+h1 { font-weight: 700; }
+h3 { font-weight: 600; letter-spacing: -0.01em; }
+
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 500; color: var(--jade-deep); }
+
+/* thin strip of the five modern tones */
+.band { height: 5px; background: linear-gradient(90deg, var(--jade), var(--coral), var(--apricot), var(--lilac), var(--indigo)); }
+.band.short { display: none; }
+
+.site-header { box-shadow: none; border-bottom: 1px solid var(--surface-300); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--coral); }
+.btn { font-weight: 600; letter-spacing: 0; }
+.btn.ghost { color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+
+/* ---------- hero: dusk, lit by soft glows ---------- */
+.home-hero {
+  background:
+    radial-gradient(38rem 26rem at 8% 100%, rgba(47,143,120,.55), transparent 70%),
+    radial-gradient(30rem 22rem at 42% 0%, rgba(226,96,63,.38), transparent 70%),
+    radial-gradient(26rem 20rem at 30% 70%, rgba(243,176,106,.30), transparent 70%),
+    var(--dusk);
+  color: #fff;
+}
+.hh-panel { background: none; }
+.hh-panel .band { display: none; }
+.home-hero h1 { color: #fff; font-size: clamp(2.7rem, 5vw, 4.3rem); line-height: 1; letter-spacing: -0.035em; max-width: 11ch; }
+.home-hero .eyebrow { color: var(--gold-light); }
+.home-hero .lede, .home-hero .where { color: #dedbe8; }
+.home-hero .btn { background: var(--apricot); border-color: var(--apricot); color: var(--dusk); }
+.home-hero .btn:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--dusk); }
+.home-hero .btn.ghost { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.55); }
+.home-hero .btn.ghost:hover { background: #fff; color: var(--dusk); }
+.home-hero :focus-visible { outline-color: var(--gold-light); }
+.hh-photo { padding: 1rem var(--gutter) 0; }
+.hh-photo img { border-radius: 24px; }
+@media (max-width: 39.99rem) { .hh-panel { margin-top: 0; } }
+@media (min-width: 56rem) {
+  .home-hero { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+  .hh-grid { align-items: stretch; }
+  .hh-panel { display: flex; flex-direction: column; justify-content: center; }
+  .hh-photo { position: relative; min-height: clamp(28rem, 36vw, 34rem); padding: 0 var(--gutter) 0 0; }
+  .hh-photo img { position: absolute; inset: 0 var(--gutter) 0 0; width: calc(100% - var(--gutter)); height: 100%; border-radius: 28px; }
+}
+
+/* ---------- trust line ---------- */
+.proof-bar { background: var(--cloud-2); color: var(--ink); }
+.pb-line { color: var(--ink); font-weight: 600; letter-spacing: -0.02em; }
+.pb-rating a, .pb-rating a:hover { color: var(--ink); }
+.stars svg { fill: var(--coral); }
+.proof-bar :focus-visible { outline-color: var(--ink); }
+
+/* ---------- four ways in: soft tinted tiles, one element each ---------- */
+.sand { background: var(--cloud); }
+.paths .path, .sand .path { border-top: 0; border-radius: 22px; padding: 1.6rem; }
+.ways .path:nth-child(1) { background: var(--apricot-tint); --el-deep: var(--apricot-deep); --el: var(--apricot); }
+.ways .path:nth-child(2) { background: var(--coral-tint);   --el-deep: var(--coral-deep);   --el: var(--coral); }
+.ways .path:nth-child(3) { background: var(--indigo-tint);  --el-deep: var(--indigo-deep);  --el: var(--indigo); }
+.ways .path:nth-child(4) { background: var(--jade-tint);    --el-deep: var(--jade-deep);    --el: var(--jade); }
+.paths .path:nth-child(n) h3 { color: var(--el-deep, var(--ink)); }
+.way-links { border-top-color: rgba(28,27,34,.15); }
+.way-links a { color: var(--el-deep, var(--ink)); }
+
+/* ---------- Full Lotus Skin on dusk ---------- */
+.series-feature {
+  background: radial-gradient(30rem 20rem at 90% 10%, rgba(203,191,230,.35), transparent 70%), var(--dusk-2);
+  color: #fff;
+}
+.series-feature h2 { color: #fff; }
+.series-feature .eyebrow { color: var(--gold-light); }
+.series-feature p { color: #e4e1ee; }
+.series-feature .btn { background: var(--apricot); border-color: var(--apricot); color: var(--dusk); }
+.series-feature .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.series-feature .btn.ghost:hover { background: #fff; color: var(--dusk); }
+.series-feature :focus-visible { outline-color: var(--gold-light); }
+.series-feature .el-dots { max-width: 30rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; }
+.el-dots img, .series-feature .el-dots img { width: 100%; border-radius: 16px; border: 0; box-shadow: none; }
+
+/* ---------- reviews ---------- */
+.wash-g { background: var(--cloud); }
+.quotes blockquote, .quotes blockquote:nth-child(n) { border-left: 0; padding: 1.4rem; border-radius: 22px; background: #fff; }
+.quotes blockquote p { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: 1.1rem; line-height: 1.6; }
+.quotes cite, .wash-g .quotes cite { color: var(--coral-deep); letter-spacing: 0; }
+
+.deep-l { background: var(--indigo-deep); }
+.deep-l .eyebrow { color: var(--gold-light); }
+.meet-photo .photo img { border-radius: 24px; }
+.creds { border-top-color: rgba(255,255,255,.25); }
+
+.signup-band { background: var(--apricot-tint); }
+.grow input[type="email"] { border-radius: 999px; }
+.visit-map { border-radius: 22px; }
+.cta { background: var(--coral-deep); }
+.cta .btn { color: var(--coral-deep); }
+.cta .btn.ghost:hover { color: var(--coral-deep); }
+.site-footer { background: var(--dusk); border-top: 0; }
+.flh-chat-launch { background: var(--dusk); }
+
+/* ---------- Book page ---------- */
+.bk-title { font-size: clamp(2.7rem, 5vw, 3.8rem); letter-spacing: -0.035em; }
+.bk-h { display: flex; align-items: center; gap: 0.6rem; }
+.bk-h::before { content: ""; flex: none; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--el, var(--jade)); }
+main h2.bk-h:nth-of-type(1) { --el: var(--indigo); }
+main h2.bk-h:nth-of-type(2) { --el: var(--apricot); }
+main h2.bk-h:nth-of-type(3) { --el: var(--jade); }
+main h2.bk-h:nth-of-type(4) { --el: var(--coral); }
+.svc-list .n a { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; }
+.svc-list li, .svc-list li:first-child { border-color: var(--surface-300); }
+.notice { background: var(--apricot-tint); border-radius: 18px; }
+.bk-new { background: #fff; border-radius: 22px; }
+@media (min-width: 84rem) {
+  main > section:first-child > .wrap {
+    background: url("photos/look/shoot-11-640.webp") right 0 top clamp(2.2rem, 5vw, 4.2rem) / 17rem 24rem no-repeat;
+    min-height: 30rem;
+  }
+  main > section:first-child > .wrap { background-clip: padding-box; }
+  .bk-lede, .book-pay { max-width: 44rem; }
+}
