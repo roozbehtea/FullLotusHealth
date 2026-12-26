@@ -405,3 +405,4 @@ main section .eyebrow { font-weight: 600; }
 .cta .btn { color: var(--wall); }
 .cta .btn.ghost:hover { color: var(--wall); }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--wall); }
+.ways .path:nth-child(1) { --el: var(--wall); --el-deep: var(--wall); }
