@@ -316,3 +316,17 @@ body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-
 .series-feature { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
 /* keep the paper behind long text a little quieter */
 .sand, .wash-g, main > section:not(.home-hero) { background-image: linear-gradient(rgba(236, 227, 207, .42), rgba(236, 227, 207, .42)), var(--washi); background-size: auto, 768px; }
+
+/* Behr Cracked Pepper (PPU18-01, about #4c4d4f): the charcoal of ink and iron, Water in the five elements */
+:root { --pepper: #4c4d4f; --pepper-deep: #3a3b3d; }
+.site-header .btn, .btn, .home-hero .btn, .series-feature .btn, .svc-list .btn { background: var(--pepper); border-color: var(--pepper); color: #fff; }
+.btn:hover, .home-hero .btn:hover, .series-feature .btn:hover { background: var(--pepper-deep); border-color: var(--pepper-deep); color: #fff; }
+.btn.ghost, .home-hero .btn.ghost, .series-feature .btn.ghost { background: transparent; color: var(--pepper); border-color: var(--pepper); }
+.btn.ghost:hover, .home-hero .btn.ghost:hover, .series-feature .btn.ghost:hover { background: var(--pepper); color: #fff; }
+.deep-l, .cta, .hero-band[class*="tone-"] { background-color: var(--pepper); }
+.cta .btn { background: #fff; border-color: #fff; color: var(--pepper); }
+.cta .btn:hover { background: var(--straw); border-color: var(--straw); color: var(--pepper); }
+.cta .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+.cta .btn.ghost:hover { background: #fff; color: var(--pepper); }
+.site-footer { background-color: var(--pepper); }
+.home-hero :focus-visible, .menu-check:focus-visible ~ .menu-toggle { outline-color: var(--pepper); }
