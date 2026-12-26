@@ -340,3 +340,4 @@ body, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):n
 .sand { background-image: linear-gradient(rgba(226, 213, 184, .93), rgba(226, 213, 184, .93)), var(--washi); }
 .site-header, .home-hero { background-image: linear-gradient(rgba(236, 227, 207, .8), rgba(236, 227, 207, .8)), var(--washi); background-size: auto, 768px; }
 .hh-panel { background-image: linear-gradient(rgba(236, 227, 207, .8), rgba(236, 227, 207, .8)), var(--washi-pale); background-size: auto, 768px; }
+.wash-g, .proof-bar { background-blend-mode: normal; background-image: linear-gradient(rgba(226, 213, 184, .93), rgba(226, 213, 184, .93)), var(--washi); background-size: auto, 768px; }
