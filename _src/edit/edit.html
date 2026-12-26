@@ -1572,7 +1572,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   }
   function editorCommits() {
     return gh("GET", R + "/commits?sha=" + BRANCH + "&per_page=80").then(function (list) {
-      return list.filter(function (c) { return /^(Hand edits from \/edit|Editor: )/.test(c.commit.message); });
+      return list.filter(function (c) { return /^(Hand edits from \/edit|Editor: (blog post|undo|\d+ changes? scheduled|published a scheduled|cancelled a scheduled))/.test(c.commit.message); });
     });
   }
   function openHistory() {
