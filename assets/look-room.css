@@ -437,3 +437,7 @@ main section.proof-bar :focus-visible { outline-color: #fff; }
   .site-header { margin-bottom: 22px; }
   .site-header::after { bottom: -22px; height: 22px; background-size: auto 22px; }
 }
+
+/* "Trusted by": full-width Cracked Pepper banner like the original (his words), not a box */
+main section.proof-bar { background: var(--pepper) !important; padding-block: clamp(1.8rem, 3.5vw, 2.6rem) !important; }
+main section.proof-bar .wrap { background: transparent !important; border-radius: 0 !important; padding: 0 !important; width: min(72rem, 100% - 2 * var(--gutter)) !important; }
