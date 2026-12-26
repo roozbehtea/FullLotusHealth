@@ -1,0 +1,314 @@
+/* Look D3, "From the room": the quieter five element look, built from the clinic itself.
+   Japanese paper background, the tatami edge (heri) as the band between parts of
+   the page, and shoot photos leading each section. Loaded after style.css. */
+
+:root {
+  --wood: #4f6b55;        --wood-deep: #2d4236;   --wood-wash: #dfe6df;
+  --fire: #b4432f;        --fire-deep: #8f3322;   --fire-wash: #f1dcd5;
+  --earth: #c9973a;       --earth-deep: #7d5a17;  --earth-wash: #efe5cf;
+  --metal: #8c9398;       --metal-deep: #555c61;  --metal-wash: #e7e7e3;
+  --water: #2c4c85;       --water-deep: #1f3863;  --water-wash: #dee4ee;
+  --paper: #f5f4f0;
+  --sumi: #23262a;
+
+  --surface-100: var(--paper);
+  --surface-200: var(--metal-wash);
+  --surface-300: #d3d3cd;
+  --ink: var(--sumi);
+  --ink-muted: #50555a;
+  --cinnabar: var(--wood-deep);
+  --cinnabar-deep: #22342a;
+  --on-cinnabar: #fff;
+  --malachite: var(--wood);
+  --lapis: var(--water);
+  --lapis-deep: var(--water-deep);
+  --gold: var(--earth);
+  --gold-light: #e8c27a;
+  --gold-wash: var(--earth-wash);
+  --cinnabar-wash: var(--fire-wash);
+  --malachite-wash: var(--wood-wash);
+  --lapis-wash: var(--water-wash);
+  --night: var(--sumi);
+
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 4px;
+  --radius-pill: 4px;
+}
+
+body { background-image: none; }
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: 0.01em; }
+h1 { font-weight: 600; }
+
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 500; color: var(--earth-deep); }
+.eyebrow.m { color: var(--wood); }
+
+/* the five elements in the order they generate one another */
+.band { height: 6px; background: linear-gradient(90deg, var(--wood) 0 20%, var(--fire) 20% 40%, var(--earth) 40% 60%, var(--metal) 60% 80%, var(--water) 80% 100%); }
+.band.short { display: none; }
+
+.site-header { box-shadow: 0 1px 0 var(--surface-300); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--wood-deep); border-bottom-color: var(--earth); }
+.btn { font-weight: 600; letter-spacing: 0.01em; }
+.btn.ghost { color: var(--wood-deep); }
+
+/* ---------- hero: wood, the tea-room green ---------- */
+.home-hero { background: var(--wood-deep); }
+.hh-panel { background: var(--wood-deep); }
+.hh-panel .band { display: none; }
+.home-hero h1 { color: #fff; font-size: clamp(2.5rem, 4.6vw, 3.8rem); line-height: 1.12; letter-spacing: 0; }
+.home-hero .eyebrow { color: var(--gold-light); }
+.home-hero .lede, .home-hero .where { color: #e1e8e2; }
+.home-hero .btn { background: var(--earth); border-color: var(--earth); color: var(--sumi); }
+.home-hero .btn:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--sumi); }
+.home-hero .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.8); }
+.home-hero .btn.ghost:hover { background: #fff; color: var(--wood-deep); }
+.home-hero :focus-visible { outline-color: var(--gold-light); }
+@media (min-width: 56rem) {
+  .home-hero { padding-block: 0; }
+  .hh-panel { background: none; display: flex; flex-direction: column; justify-content: center; }
+  .hh-grid { align-items: stretch; }
+  .hh-photo { position: relative; min-height: clamp(28rem, 38vw, 36rem); }
+  .hh-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
+
+/* ---------- trust line on earth ---------- */
+.proof-bar { background: var(--earth-wash); color: var(--ink); }
+.pb-line { color: var(--ink); font-weight: 400; }
+.pb-rating a, .pb-rating a:hover { color: var(--ink); }
+.stars svg { fill: var(--earth-deep); }
+.proof-bar :focus-visible { outline-color: var(--ink); }
+
+/* ---------- four ways in: each marked by its element and its painting ---------- */
+.sand { background: var(--paper); }
+.paths .path, .sand .path { background: none; border-radius: 0; padding: 1.1rem 0 0; border-top: 3px solid var(--metal); }
+.ways .path:nth-child(1) { --el: var(--earth); --el-deep: var(--earth-deep); --el-img: url("photos/elements/earth-320.webp"); }
+.ways .path:nth-child(2) { --el: var(--fire);  --el-deep: var(--fire-deep);  --el-img: url("photos/elements/fire-320.webp"); }
+.ways .path:nth-child(3) { --el: var(--water); --el-deep: var(--water-deep); --el-img: url("photos/elements/water-320.webp"); }
+.ways .path:nth-child(4) { --el: var(--metal); --el-deep: var(--metal-deep); --el-img: url("photos/elements/metal-320.webp"); }
+.ways .path:nth-child(n) { border-top-color: var(--el); }
+.ways .path { padding-top: 6rem; background: var(--el-img) left 0 top 1.1rem / 4rem 4rem no-repeat; }
+.paths .path:nth-child(n) h3 { color: var(--el-deep, var(--ink)); }
+.way-links { border-top-color: var(--surface-300); }
+.way-links a { color: var(--el-deep, var(--wood-deep)); }
+
+/* ---------- Full Lotus Skin: the five paintings in their order ---------- */
+.series-feature { background: var(--metal-wash); }
+.series-feature .el-dots { max-width: 30rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.el-dots img, .series-feature .el-dots img { width: 100%; border-radius: 2px; border: 0; box-shadow: none; }
+.series-feature .btn { background: var(--water); border-color: var(--water); }
+.series-feature .btn:hover { background: var(--water-deep); border-color: var(--water-deep); }
+.series-feature .btn.ghost { background: transparent; color: var(--water); }
+.series-feature .btn.ghost:hover { background: var(--water); color: #fff; }
+
+/* ---------- reviews ---------- */
+.wash-g { background: var(--paper); }
+.quotes blockquote { border-left: 3px solid var(--wood); }
+.quotes blockquote:nth-child(2) { border-left-color: var(--fire); }
+.quotes blockquote:nth-child(3) { border-left-color: var(--water); }
+.quotes blockquote p { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: 1.125rem; line-height: 1.65; }
+.quotes cite, .wash-g .quotes cite { color: var(--ink); letter-spacing: 0; }
+
+/* ---------- meet Roozbeh on water ---------- */
+.deep-l { background: var(--water-deep); }
+.deep-l .eyebrow { color: var(--gold-light); }
+.creds { border-top-color: rgba(255,255,255,.25); }
+
+.signup-band { background: var(--earth-wash); }
+.cta { background: var(--fire-deep); }
+.cta .btn { color: var(--fire-deep); }
+.cta .btn.ghost:hover { color: var(--fire-deep); }
+.site-footer { background: var(--sumi); border-top: 0; position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, var(--wood) 0 20%, var(--fire) 20% 40%, var(--earth) 40% 60%, var(--metal) 60% 80%, var(--water) 80% 100%); }
+.flh-chat-launch { background: var(--sumi); }
+
+/* ---------- Book page: each group marked by its element ---------- */
+.bk-title { font-size: clamp(2.5rem, 4.6vw, 3.4rem); }
+.bk-h { display: flex; align-items: center; gap: 0.7rem; }
+.bk-h::before { content: ""; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 2px; background: var(--el-img, none) center / cover; }
+main h2.bk-h:nth-of-type(1) { --el-img: url("photos/elements/metal-320.webp"); }
+main h2.bk-h:nth-of-type(2) { --el-img: url("photos/elements/earth-320.webp"); }
+main h2.bk-h:nth-of-type(3) { --el-img: url("photos/elements/wood-320.webp"); }
+main h2.bk-h:nth-of-type(4) { --el-img: url("photos/elements/fire-320.webp"); }
+.svc-list li, .svc-list li:first-child { border-color: var(--surface-300); }
+.notice { background: var(--earth-wash); }
+.bk-new { background: var(--metal-wash); }
+@media (min-width: 84rem) {
+  main > section:first-child > .wrap {
+    background: url("photos/look/shoot-10-640.webp") right 0 top clamp(2.2rem, 5vw, 4.2rem) / 17rem auto no-repeat;
+    min-height: 30rem;
+  }
+  .bk-lede, .book-pay { max-width: 44rem; }
+}
+
+/* ================= D2 refinements ================= */
+:root { --section: clamp(4rem, 8vw, 6.5rem); }
+
+/* no rainbow stripes anywhere */
+.band, .site-header .band { display: none !important; }
+.site-footer::before { display: none; }
+.site-header { box-shadow: 0 1px 0 #e4e2dc; }
+.site-header .btn, .btn { background: var(--wood-deep); border-color: var(--wood-deep); color: #fff; }
+.btn:hover { background: #22342a; border-color: #22342a; color: #fff; }
+.btn.ghost { background: transparent; color: var(--wood-deep); border-color: var(--wood-deep); }
+.btn.ghost:hover { background: var(--wood-deep); color: #fff; }
+
+/* quiet labels above headings */
+.eyebrow, .eyebrow.m { color: var(--ink-muted); font-weight: 400; font-size: 0.95rem; }
+
+/* hero: light paper, tea room photo large */
+.home-hero, .hh-panel { background: var(--paper); }
+.home-hero h1 { color: var(--sumi); font-weight: 500; }
+.home-hero .eyebrow { color: var(--ink-muted); }
+.home-hero .lede { color: var(--sumi); }
+.home-hero .where { color: var(--ink-muted); }
+.home-hero .btn { background: var(--wood-deep); border-color: var(--wood-deep); color: #fff; }
+.home-hero .btn:hover { background: #22342a; border-color: #22342a; color: #fff; }
+.home-hero .btn.ghost { background: transparent; color: var(--wood-deep); border-color: var(--wood-deep); }
+.home-hero .btn.ghost:hover { background: var(--wood-deep); color: #fff; }
+.home-hero :focus-visible { outline-color: var(--wood-deep); }
+@media (min-width: 56rem) {
+  .home-hero { padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; }
+  .hh-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr); }
+  .hh-photo { min-height: clamp(30rem, 42vw, 40rem); }
+  .hh-photo img { border-radius: 2px 0 0 2px; }
+}
+
+/* trust line: plain, no band of colour */
+.proof-bar { background: var(--paper); border-block: 0; padding-block: clamp(2.5rem, 5vw, 3.5rem); }
+.pb-line { font-family: var(--display); }
+
+/* four ways in: no rules, larger painting chips, ink headings */
+.paths .path, .sand .path, .ways .path { border-top: 0 !important; }
+.ways .path { padding-top: 6.4rem; background: var(--el-img) left 0 top 0 / 5rem 5rem no-repeat; }
+.paths .path:nth-child(n) h3 { color: var(--sumi); }
+.way-links { border-top: 0; }
+.paths.ways { row-gap: clamp(3.5rem, 6vw, 5rem); }
+
+/* Full Lotus Skin: on warm earth wash, buttons stay green */
+.series-feature { background: var(--earth-wash); }
+.series-feature .btn { background: var(--wood-deep); border-color: var(--wood-deep); }
+.series-feature .btn:hover { background: #22342a; border-color: #22342a; }
+.series-feature .btn.ghost { background: transparent; color: var(--wood-deep); }
+.series-feature .btn.ghost:hover { background: var(--wood-deep); color: #fff; }
+
+/* reviews: no side rules, just the words */
+.quotes blockquote, .quotes blockquote:nth-child(n) { border-left: 0; padding-left: 0; }
+.quotes blockquote p { font-size: 1.1875rem; }
+.quotes cite, .wash-g .quotes cite { color: var(--ink-muted); font-weight: 500; }
+
+/* meet Roozbeh: on paper, not a dark band */
+.deep-l { background: var(--metal-wash); color: var(--sumi); }
+.deep-l h2, .deep-l h3, .deep-l p { color: var(--sumi); }
+.deep-l .eyebrow { color: var(--ink-muted); }
+.deep-l a:not(.btn) { color: var(--wood-deep); }
+.deep-l :focus-visible { outline-color: var(--sumi); }
+.creds { border-top-color: var(--surface-300); color: var(--ink-muted); }
+
+/* the one dark moment: the closing call to book, in wood */
+.signup-band { background: var(--paper); }
+.cta { background: var(--wood-deep); }
+.cta .btn { background: #fff; border-color: #fff; color: var(--wood-deep); }
+.cta .btn:hover { background: var(--wood-wash); border-color: var(--wood-wash); color: var(--wood-deep); }
+.cta .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+.cta .btn.ghost:hover { background: #fff; color: var(--wood-deep); }
+
+/* Book page */
+.notice { background: var(--earth-wash); }
+.svc-list .btn { background: var(--wood-deep); border-color: var(--wood-deep); color: #fff; }
+main .eyebrow, main section .eyebrow { color: var(--ink-muted); }
+.meet-photo .photo img, .meet-photo img { border-radius: 2px; border: 0; }
+
+/* ================= warmer: "too white" (Dec 26) ================= */
+:root {
+  --paper: #ece4d4;          /* rice paper */
+  --straw: #e2d5b8;          /* tatami straw */
+  --surface-100: var(--paper);
+  --surface-200: var(--straw);
+  --surface-300: #cfc2a5;
+}
+body, .home-hero, .hh-panel, .sand, .wash-g, .proof-bar, .signup-band, .site-header { background-color: var(--paper); }
+.site-header { box-shadow: 0 1px 0 #d6cbb2; }
+.proof-bar { background: var(--straw); }
+.series-feature { background: var(--earth-wash); background: #e6d3a8; }
+.wash-g { background: var(--straw); }
+/* meet Roozbeh on the tea-room green */
+.deep-l { background: var(--wood-deep); color: #f1ebdd; }
+.deep-l h2, .deep-l h3, .deep-l p { color: #f1ebdd; }
+.deep-l .eyebrow, main .deep-l .eyebrow { color: #d9c9a3; }
+.deep-l a:not(.btn) { color: #f1d9a0; }
+.creds { border-top-color: rgba(241,235,221,.3); color: #d9cfbb; }
+.deep-l :focus-visible { outline-color: #f1ebdd; }
+/* inner page heroes: warm wood, not flat mid green */
+.hero-band[class*="tone-"] { background-color: var(--wood-deep); }
+.notice { background: #e6d3a8; }
+.bk-new { background: var(--straw); }
+.svc-list li, .svc-list li:first-child { border-color: #d6cbb2; }
+
+/* ================= D3: from the room ================= */
+:root { --paper: #ece3cf; --washi: url("photos/look/washi.webp"); --heri: url("photos/look/heri-band.webp"); }
+body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-bar {
+  background-color: var(--paper); background-image: var(--washi); background-size: 512px 512px;
+}
+.wash-g, .proof-bar { background-color: #e4d8bd; background-blend-mode: multiply; }
+.series-feature { background-color: #e3cf9f; background-image: var(--washi); background-size: 512px; background-blend-mode: multiply; }
+.notice, .bk-new { background-color: #e3d3ad; background-image: var(--washi); background-size: 512px; background-blend-mode: multiply; }
+
+/* the tatami edge as the band between parts of the page */
+.site-header { box-shadow: none; position: relative; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; background: var(--heri) left center / auto 14px repeat-x; z-index: 2; }
+.site-footer { position: relative; }
+.site-footer::before { display: block !important; content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--heri) left center / auto 14px repeat-x; }
+.cta { position: relative; }
+.cta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--heri) left center / auto 14px repeat-x; }
+
+/* home hero: the tea room full width, words on a sheet of paper over it */
+@media (min-width: 56rem) {
+  .home-hero { padding-block: 0; }
+  .hh-grid { grid-template-columns: minmax(0, 1fr); }
+  .hh-photo, .hh-panel { grid-column: 1; grid-row: 1; }
+  .hh-photo { min-height: clamp(34rem, 52vw, 46rem); }
+  .hh-photo img { border-radius: 0; object-position: 50% 60%; }
+  .hh-panel {
+    align-self: end; justify-self: start; z-index: 1; max-width: 36rem;
+    margin: 0 0 clamp(2rem, 4vw, 3.5rem) max(var(--gutter), (100vw - 72rem) / 2);
+    padding: 2.2rem 2.4rem 2rem; background: var(--paper) var(--washi); background-size: 512px;
+    box-shadow: 0 1px 0 rgba(60, 45, 20, .08);
+  }
+  .home-hero h1 { font-size: clamp(2.4rem, 3.6vw, 3.3rem); max-width: 14ch; }
+  .home-hero .where { font-size: 0.95rem; }
+}
+/* tablet: the panel sits under the photo, no notch at the sides */
+@media (min-width: 40rem) and (max-width: 55.99rem) {
+  .hh-photo img { max-height: 28rem; }
+  .hh-panel { margin: 0; max-width: none; padding-inline: var(--gutter); }
+}
+
+/* four ways in: each opens with a photo of its room */
+.ways .path:nth-child(1) { --el-img: url("photos/look/way-acupuncture.webp"); }
+.ways .path:nth-child(2) { --el-img: url("photos/look/way-tea.webp"); }
+.ways .path:nth-child(3) { --el-img: url("photos/look/way-skin.webp"); }
+.ways .path:nth-child(4) { --el-img: url("photos/look/way-derm.webp"); }
+.ways .path { padding-top: calc(66.667% + 1.3rem); background: var(--el-img) left top / 100% auto no-repeat; }
+.paths.ways { row-gap: clamp(3rem, 5vw, 4rem); }
+
+/* inner pages: a room photo on the right of the green band */
+@media (min-width: 56rem) {
+  .hero-band.has-room { position: relative; overflow: hidden; }
+  .hero-band.has-room::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 44%; background: var(--room) center / cover no-repeat; }
+  .hero-band.has-room .page-hero > * { max-width: min(36rem, 50vw); }
+}
+.pg-acupuncture .has-room, .pg-consult-heal .has-room { --room: url("photos/look/shoot-43-1200.webp"); }
+.pg-treatments .has-room, .pg-cosmetic-acupuncture-burbank .has-room { --room: url("photos/look/shoot-45-1200.webp"); }
+.pg-skin-conditions-burbank .has-room { --room: url("photos/look/shoot-03-1200.webp"); }
+.pg-insurance .has-room, .pg-new-patients .has-room { --room: url("photos/look/shoot-15-1200.webp"); }
+.pg-blog .has-room { --room: url("photos/look/shoot-07-1200.webp"); }
+
+/* clinic section: the front door above the map */
+.visit-door { margin: 0 0 1rem; }
+.visit-door img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 60%; border-radius: 2px; }
+
+/* review fixes */
+.menu-check:focus-visible ~ .menu-toggle { outline: 2px solid var(--wood-deep); outline-offset: 2px; }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--wood-deep); }
+.series-feature { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
