@@ -406,3 +406,5 @@ main section .eyebrow { font-weight: 600; }
 .cta .btn.ghost:hover { color: var(--wall); }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--wall); }
 .ways .path:nth-child(1) { --el: var(--wall); --el-deep: var(--wall); }
+main section.series-feature .wrap { background: var(--water) !important; border-color: var(--water) !important; }
+.quotes blockquote { padding-left: 1.1rem; }
