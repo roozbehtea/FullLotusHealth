@@ -485,3 +485,9 @@ main section.series-feature .wrap {
 @media (max-width: 40rem) { .rv-card { flex-basis: 86%; } }
 main section.series-feature { padding-block: clamp(3.5rem, 6vw, 5rem) !important; }
 main section.series-feature .sf-grid { align-items: center; }
+/* long reviews: show the first lines, "Read more" opens the rest */
+.rv-card blockquote p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; line-clamp: 7; overflow: hidden; text-wrap: wrap; }
+.rv-card.rv-open blockquote p { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.rv-more { align-self: flex-start; margin-top: -0.4rem; padding: 0.3rem 0; border: 0; background: none; color: var(--water); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rv-more:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
+.rv-track { align-items: flex-start; }

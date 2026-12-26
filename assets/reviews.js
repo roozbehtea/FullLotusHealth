@@ -22,5 +22,17 @@
     track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
     window.addEventListener('resize', update);
     update();
+    track.querySelectorAll('.rv-card').forEach(function (card) {
+      var p = card.querySelector('blockquote p');
+      if (!p || p.scrollHeight <= p.clientHeight + 2) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rv-more'; b.textContent = 'Read more'; b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', function () {
+        var open = card.classList.toggle('rv-open');
+        b.textContent = open ? 'Show less' : 'Read more';
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      p.parentNode.insertAdjacentElement('afterend', b);
+    });
   });
 })();
