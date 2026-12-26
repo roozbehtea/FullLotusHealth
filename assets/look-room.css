@@ -314,3 +314,5 @@ body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-
 .menu-check:focus-visible ~ .menu-toggle { outline: 2px solid var(--wood-deep); outline-offset: 2px; }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--wood-deep); }
 .series-feature { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+/* keep the paper behind long text a little quieter */
+.sand, .wash-g, main > section:not(.home-hero) { background-image: linear-gradient(rgba(236, 227, 207, .42), rgba(236, 227, 207, .42)), var(--washi); background-size: auto, 768px; }
