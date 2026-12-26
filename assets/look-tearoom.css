@@ -1,0 +1,143 @@
+/* Look A, "Tea room": built from the clinic's own tea room.
+   The green of the tea-room wall, lamplight amber, tatami straw and the
+   dotted tatami edge. Marcellus (temple-sign capitals feel) over Figtree.
+   Loaded after style.css; changes colour, type and texture only. */
+
+:root {
+  --wall: #284438;          /* tea-room wall green */
+  --wall-deep: #1b2f27;
+  --lamp: #e2a54c;          /* lamplight amber */
+  --lamp-deep: #8a5a14;     /* amber dark enough for text on white */
+  --straw: #e6dcc3;         /* tatami */
+  --heri: #2b2722;          /* tatami edge cloth */
+
+  --surface-100: #f8f7f3;   /* white clinic walls */
+  --surface-200: #efebe1;
+  --surface-300: #d9d0bb;
+  --ink: #1d2521;
+  --ink-muted: #4a544e;
+  --cinnabar: var(--wall);
+  --cinnabar-deep: var(--wall-deep);
+  --on-cinnabar: #f8f7f3;
+  --malachite: var(--wall);
+  --lapis: var(--wall);
+  --lapis-deep: var(--wall-deep);
+  --gold: var(--lamp);
+  --gold-light: #f0c27a;
+  --gold-wash: var(--straw);
+  --cinnabar-wash: var(--straw);
+  --malachite-wash: #dfe5df;
+  --lapis-wash: #dfe5df;
+  --night: var(--wall-deep);
+
+  --display: "Marcellus", "Optima", Georgia, serif;
+  --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 6px;
+  --radius-pill: 6px;
+  /* the tatami edge: dark cloth with small lamp-gold flowers */
+  --heri-strip: radial-gradient(circle at 50% 50%, var(--lamp) 0 1.6px, transparent 2.2px) 0 50% / 16px 100% repeat-x, var(--heri);
+}
+
+body { background-image: none; }
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: 0.005em; }
+h3 { font-weight: 400; }
+
+/* Plain labels in sentence case, no tracked capitals */
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 500; color: var(--lamp-deep); }
+.eyebrow.m { color: var(--wall); }
+
+/* Top strip and short rules become the tatami edge */
+.band { height: 10px; background: var(--heri-strip); }
+.band.short { width: 6rem; height: 8px; }
+
+.site-header { box-shadow: 0 1px 0 var(--surface-300); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--wall); border-bottom-color: var(--lamp); }
+
+.btn { font-weight: 600; letter-spacing: 0.01em; }
+.btn.ghost { color: var(--wall); }
+
+/* ---------- home hero: text on the wall green, tea pouring beside it ---------- */
+.home-hero { background: var(--wall); color: var(--on-cinnabar); }
+.hh-panel { background: var(--wall); }
+.hh-panel .band { display: none; }
+.home-hero h1 { color: #fff; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.08; letter-spacing: 0; }
+.home-hero .eyebrow { color: var(--gold-light); }
+.home-hero .lede, .home-hero .where { color: #dfe6e1; }
+.home-hero .btn { background: var(--lamp); border-color: var(--lamp); color: var(--heri); }
+.home-hero .btn:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--heri); }
+.home-hero .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.75); }
+.home-hero .btn.ghost:hover { background: #fff; color: var(--wall); }
+.home-hero :focus-visible { outline-color: var(--gold-light); }
+.hh-photo img { object-position: 50% 62%; }
+@media (min-width: 56rem) {
+  .home-hero { padding-block: 0; }
+  .hh-panel { background: none; }
+}
+
+/* ---------- trust line on tatami straw, edged like a mat ---------- */
+.proof-bar { background: var(--straw); color: var(--ink); border-bottom: 8px solid transparent; border-image: none; position: relative; }
+.proof-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: var(--heri-strip); }
+.pb-line { color: var(--ink); font-weight: 400; }
+.pb-rating a { color: var(--ink); }
+.pb-rating a:hover { color: var(--wall); }
+.stars svg { fill: var(--lamp-deep); }
+.proof-bar :focus-visible { outline-color: var(--wall); }
+
+/* ---------- four ways in: open columns, not boxes ---------- */
+.sand { background: var(--surface-100); }
+.paths .path, .sand .path { background: none; border-radius: 0; padding: 0.2rem 0 0 1.3rem; border-top: 0; border-left: 2px solid var(--surface-300); }
+.paths .path:nth-child(n) { border-left-color: var(--surface-300); }
+.paths .path:nth-child(n) h3 { color: var(--ink); }
+.ways .path h3 { font-size: 1.55rem; }
+.way-links { border-top-color: var(--surface-300); }
+.way-links a { color: var(--wall); }
+
+/* ---------- Full Lotus Skin: paintings as small framed tiles ---------- */
+.series-feature { background: var(--straw); }
+.series-feature .eyebrow { color: var(--lamp-deep); }
+.el-dots { gap: 0.6rem; }
+.el-dots img, .series-feature .el-dots img { border-radius: 2px; border: 0; box-shadow: 0 0 0 1px rgba(43,39,34,.18); }
+
+/* ---------- reviews ---------- */
+.wash-g { background: var(--surface-100); }
+.wash-g .eyebrow { color: var(--lamp-deep); }
+.quotes blockquote, .quotes blockquote:nth-child(n) { border-left: 3px solid var(--lamp); }
+.quotes blockquote p { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: 1.125rem; line-height: 1.6; }
+.quotes cite, .wash-g .quotes cite { color: var(--wall); letter-spacing: 0; font-size: 0.95rem; }
+
+/* ---------- meet Roozbeh on the deep wall green ---------- */
+.deep-l { background: var(--wall-deep); }
+.deep-l .eyebrow { color: var(--gold-light); }
+.deep-l a:not(.btn) { color: var(--gold-light); }
+
+.signup-band { background: var(--straw); }
+.visit .eyebrow { color: var(--lamp-deep); }
+
+/* closing band */
+.cta { background: var(--wall); }
+.cta .btn { background: var(--lamp); border-color: var(--lamp); color: var(--heri); }
+.cta .btn:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--heri); }
+.cta .btn.ghost:hover { color: var(--wall); }
+
+.site-footer { background: var(--wall-deep); border-top: 0; position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--heri-strip); }
+
+.flh-chat-launch { background: var(--heri); }
+.sticky-cta { background: var(--surface-100); }
+
+/* ---------- Book page ---------- */
+.bk-title { font-size: clamp(2.6rem, 5vw, 3.6rem); }
+.bk-h { padding-top: 1.1rem; position: relative; }
+.bk-h::before { content: ""; position: absolute; left: 0; top: 0; width: 4.5rem; height: 6px; background: var(--heri-strip); }
+.svc-list .n a { font-family: var(--display); font-weight: 400; }
+.svc-list li, .svc-list li:first-child { border-color: var(--surface-300); }
+.notice { background: var(--straw); }
+.bk-new { background: var(--surface-200); border-left: 4px solid var(--wall); border-radius: 0 6px 6px 0; }
+@media (min-width: 84rem) {
+  /* fill the empty right third of the Book page with the tea set */
+  main > section:first-child > .wrap {
+    background: url("photos/look/shoot-10-640.webp") right 0 top clamp(2.2rem, 5vw, 4.2rem) / 17rem auto no-repeat;
+    min-height: 30rem;
+  }
+  .bk-lede, .book-pay { max-width: 44rem; }
+}

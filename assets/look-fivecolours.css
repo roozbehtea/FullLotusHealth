@@ -1,0 +1,136 @@
+/* Look C, "Five colours": the five element paintings as solid colour fields.
+   Water indigo, fire red, earth ochre, wood green and metal pearl, used as
+   blocks rather than accents. One sans family, Schibsted Grotesk, set big and
+   heavy. No serif anywhere. Loaded after style.css. */
+
+:root {
+  --water: #1e3c76;
+  --fire: #bf3f2a;          /* dark enough for white button text */
+  --earth: #e3a83c;
+  --wood: #4d6c4b;
+  --metal: #eceae4;
+  --pearl: #f7f6f3;
+
+  --surface-100: var(--pearl);
+  --surface-200: var(--metal);
+  --surface-300: #d5d2ca;
+  --ink: #1b1d1b;
+  --ink-muted: #4d504c;
+  --cinnabar: var(--fire);
+  --cinnabar-deep: #9f3220;
+  --on-cinnabar: #fff;
+  --malachite: var(--wood);
+  --lapis: var(--water);
+  --lapis-deep: #162d5a;
+  --gold: var(--earth);
+  --gold-light: #f2c879;
+  --gold-wash: var(--metal);
+  --cinnabar-wash: var(--metal);
+  --malachite-wash: var(--metal);
+  --lapis-wash: var(--metal);
+  --night: var(--water);
+
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 0;
+  --radius-pill: 0;
+}
+
+body { background-image: none; }
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; }
+h2 { font-size: clamp(2rem, 4.2vw, 2.8rem); }
+h3 { font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 600; color: var(--fire); }
+.eyebrow.m { color: var(--wood); }
+
+/* five colours, in the order of the paintings */
+.band { height: 8px; background: linear-gradient(90deg, var(--wood) 0 20%, var(--fire) 20% 40%, var(--earth) 40% 60%, var(--metal) 60% 80%, var(--water) 80% 100%); }
+.band.short { display: none; }
+
+.nav a { font-weight: 600; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--fire); border-bottom-color: var(--fire); }
+.btn { font-weight: 700; letter-spacing: 0; }
+
+/* ---------- home hero: a water-blue field, the practitioner beside it ---------- */
+.home-hero { background: var(--water); }
+.hh-panel { background: var(--water); }
+.hh-panel .band { display: none; }
+.home-hero h1 { color: #fff; font-size: clamp(2.8rem, 6.4vw, 5.2rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 10ch; }
+.home-hero .eyebrow { color: var(--gold-light); }
+.home-hero .lede, .home-hero .where { color: #dfe5f1; }
+.home-hero .btn { background: var(--earth); border-color: var(--earth); color: var(--ink); }
+.home-hero .btn:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--ink); }
+.home-hero .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+.home-hero .btn.ghost:hover { background: #fff; color: var(--water); }
+.home-hero :focus-visible { outline-color: var(--gold-light); }
+.hh-photo img { object-position: 50% 22%; }
+@media (max-width: 52rem) { .hh-photo img { max-height: 20rem; } }
+@media (min-width: 56rem) { .home-hero { padding-block: 0; } .hh-panel { background: none; } }
+
+/* ---------- trust line on earth ochre ---------- */
+.proof-bar { background: var(--earth); color: var(--ink); text-align: left; }
+.proof-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 2rem; }
+.pb-line { margin: 0; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.pb-rating { margin: 0; }
+.pb-rating a, .pb-rating a:hover { color: var(--ink); }
+.stars svg { fill: var(--ink); }
+.proof-bar :focus-visible { outline-color: var(--ink); }
+
+/* ---------- four ways in: one element colour each ---------- */
+.sand { background: var(--pearl); }
+.paths .path, .sand .path { border-radius: 0; border-top: 0; padding: 1.6rem; color: #fff; }
+.ways .path:nth-child(1) { background: var(--wood); }
+.ways .path:nth-child(2) { background: var(--water); }
+.ways .path:nth-child(3) { background: var(--fire); }
+.ways .path:nth-child(4) { background: var(--earth); color: var(--ink); }
+.paths .path:nth-child(n) h3 { color: inherit; }
+.ways .path a, .ways .path a:hover { color: inherit; }
+.way-links { border-top: 1px solid currentColor; }
+.ways .path :focus-visible { outline-color: currentColor; }
+
+/* ---------- Full Lotus Skin: the paintings as square tiles ---------- */
+.series-feature { background: var(--metal); }
+.series-feature .el-dots { max-width: 26rem; gap: 0.5rem; }
+.el-dots img, .series-feature .el-dots img { border-radius: 0; border: 0; box-shadow: none; }
+
+/* ---------- reviews: big and plain ---------- */
+.wash-g { background: var(--pearl); }
+.wash-g .eyebrow { color: var(--fire); }
+.quotes blockquote, .quotes blockquote:nth-child(n) { border-left: 0; padding-left: 0; border-top: 6px solid var(--water); padding-top: 1rem; }
+.quotes blockquote:nth-child(2) { border-top-color: var(--fire); }
+.quotes blockquote:nth-child(3) { border-top-color: var(--wood); }
+.quotes blockquote p { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 1.15rem; line-height: 1.5; }
+.quotes cite, .wash-g .quotes cite { color: var(--ink); letter-spacing: 0; }
+
+.deep-l { background: var(--wood); }
+.deep-l .eyebrow { color: var(--gold-light); }
+.deep-l a:not(.btn) { color: #fff; }
+.meet-photo .photo img { border-radius: 0; }
+
+.signup-band { background: var(--metal); }
+.visit-map { border-radius: 0; }
+.cta { background: var(--fire); }
+.cta .btn { color: var(--fire); }
+.cta .btn.ghost:hover { color: var(--fire); }
+.site-footer { background: var(--ink); border-top: 8px solid var(--earth); }
+
+.flh-chat-launch { background: var(--ink); border-radius: 0; }
+
+/* ---------- Book page ---------- */
+.bk-title { font-size: clamp(2.8rem, 6vw, 4.4rem); letter-spacing: -0.035em; }
+.bk-h { padding-left: 1rem; border-left: 10px solid var(--water); }
+main h2.bk-h:nth-of-type(2) { border-left-color: var(--wood); }
+main h2.bk-h:nth-of-type(3) { border-left-color: var(--earth); }
+main h2.bk-h:nth-of-type(4) { border-left-color: var(--fire); }
+.svc-list .n a { font-family: var(--sans); font-weight: 700; }
+.notice { background: var(--metal); border-left: 6px solid var(--earth); }
+.bk-new { background: var(--metal); }
+@media (min-width: 84rem) {
+  /* the treatment room in the empty right third of the Book page */
+  main > section:first-child > .wrap {
+    background: url("photos/look/shoot-45-640.webp") right 0 top clamp(2.2rem, 5vw, 4.2rem) / 19rem auto no-repeat;
+    min-height: 30rem;
+  }
+  .bk-lede, .book-pay { max-width: 44rem; }
+}

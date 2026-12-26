@@ -1,0 +1,124 @@
+/* Look B, "Ink wash": built from the five element paintings.
+   Cool paper, sumi ink, the lapis of the water painting, and one red seal
+   mark as the only warm note. Shippori Mincho (East Asian book type) over
+   Alegreya Sans (a calligraphic humanist sans). Loaded after style.css. */
+
+:root {
+  --paper: #f2f2ef;         /* cool rice paper, no cream */
+  --sumi: #222529;          /* ink */
+  --wash: #e2e5e5;          /* pale ink wash */
+  --stone: #c7cdd0;
+  --water: #2b4c85;         /* the water painting's blue */
+  --water-deep: #1f3863;
+  --seal: #b5382c;          /* the red seal stamp */
+  --bamboo: #5a6f61;
+
+  --surface-100: var(--paper);
+  --surface-200: var(--wash);
+  --surface-300: var(--stone);
+  --ink: var(--sumi);
+  --ink-muted: #51575c;
+  --cinnabar: var(--water);
+  --cinnabar-deep: var(--water-deep);
+  --on-cinnabar: #fff;
+  --malachite: var(--bamboo);
+  --lapis: var(--water);
+  --lapis-deep: var(--water-deep);
+  --gold: #8f979b;
+  --gold-light: #cfd6da;
+  --gold-wash: var(--wash);
+  --cinnabar-wash: var(--wash);
+  --malachite-wash: var(--wash);
+  --lapis-wash: #dde3ec;
+  --night: var(--sumi);
+
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Alegreya Sans", "Gill Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 2px;
+  --radius-pill: 2px;
+}
+
+body { background-image: none; font-size: 1.125rem; }
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: 0.01em; }
+h1 { font-weight: 600; }
+
+/* labels: small, quiet, sentence case */
+.eyebrow { text-transform: none; letter-spacing: 0.02em; font-size: 1rem; font-weight: 500; color: var(--ink-muted); }
+.eyebrow.m { color: var(--bamboo); }
+
+/* the five-colour strip becomes a single thin ink line */
+.band { height: 3px; background: var(--sumi); }
+.band.short { display: none; }
+
+.site-header { box-shadow: 0 1px 0 var(--stone); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--water); border-bottom-color: var(--seal); }
+.btn { font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; }
+
+/* ---------- home hero: words over a faint water painting, tea room beside ---------- */
+.hh-panel {
+  background: linear-gradient(rgba(242,242,239,.9), rgba(242,242,239,.9)), url("photos/elements/water-1024.webp") center / cover;
+}
+.home-hero h1 { font-size: clamp(2.5rem, 4.6vw, 3.8rem); line-height: 1.12; position: relative; }
+/* the one warm note: a red seal beside the headline */
+.home-hero h1::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.25em; vertical-align: 0.12em; background: var(--seal); border-radius: 1px; }
+.home-hero .lede { color: var(--ink); }
+.hh-photo img { filter: saturate(0.78) contrast(1.03); }
+@media (min-width: 56rem) {
+  .hh-panel { background: linear-gradient(90deg, rgba(242,242,239,.92), rgba(242,242,239,.82)), url("photos/elements/water-1024.webp") 30% 50% / cover; padding-right: var(--space-4); }
+  .hh-grid { gap: 0; }
+}
+
+/* ---------- trust line in ink ---------- */
+.proof-bar { background: var(--sumi); }
+.pb-line { font-weight: 400; color: #fff; }
+.pb-rating a { color: #fff; }
+.stars svg { fill: #e9ecee; }
+
+/* ---------- four ways in: columns ruled in ink ---------- */
+.sand { background: var(--paper); }
+.paths .path, .sand .path { background: none; border-radius: 0; padding: 1.2rem 0 0; border-top: 2px solid var(--sumi); }
+.paths .path:nth-child(n) { border-top-color: var(--sumi); }
+.paths .path:nth-child(n) h3 { color: var(--ink); }
+.way-links { border-top: 0; padding-top: 0.6rem; }
+
+/* ---------- Full Lotus Skin: the paintings as one unbroken scroll ---------- */
+.series-feature { background: var(--wash); }
+.series-feature .el-dots { max-width: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+.el-dots img, .series-feature .el-dots img { width: 100%; border-radius: 0; border: 0; box-shadow: none; }
+@media (min-width: 52.01rem) { .sf-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .series-feature .el-dots { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ---------- reviews set like printed verse ---------- */
+.wash-g { background: var(--paper); }
+.quotes blockquote, .quotes blockquote:nth-child(n) { border-left: 1px solid var(--stone); }
+.quotes blockquote p { font-style: normal; font-weight: 400; font-size: 1.125rem; line-height: 1.75; }
+.quotes cite, .wash-g .quotes cite { color: var(--seal); letter-spacing: 0.02em; }
+
+.deep-l { background: var(--sumi); }
+.deep-l .eyebrow { color: var(--gold-light); }
+.creds { border-top-color: rgba(255,255,255,.25); }
+.meet-photo .photo img { filter: saturate(0.8); }
+
+.signup-band { background: var(--wash); }
+.cta { background: var(--water); }
+.cta .btn { color: var(--water); }
+.cta .btn.ghost:hover { color: var(--water); }
+.site-footer { background: var(--sumi); border-top: 0; }
+
+.flh-chat-launch { background: var(--sumi); }
+
+/* ---------- Book page ---------- */
+.bk-title { font-size: clamp(2.5rem, 4.6vw, 3.4rem); }
+.bk-h { display: flex; align-items: center; gap: 0.6rem; }
+.bk-h::before { content: ""; flex: none; width: 0.55rem; height: 0.55rem; background: var(--seal); border-radius: 1px; }
+.svc-list li, .svc-list li:first-child { border-color: var(--stone); }
+.svc-list .n a { font-weight: 500; }
+.notice { background: none; border: 1px solid var(--stone); }
+.bk-new { background: var(--wash); }
+@media (min-width: 84rem) {
+  /* the treatment room in the empty right third of the Book page */
+  main > section:first-child > .wrap {
+    background: url("photos/look/shoot-43-640.webp") right 0 top clamp(2.2rem, 5vw, 4.2rem) / 19rem auto no-repeat;
+    min-height: 30rem;
+  }
+  .bk-lede, .book-pay { max-width: 44rem; }
+}
