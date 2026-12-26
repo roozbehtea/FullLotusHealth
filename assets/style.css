@@ -1016,3 +1016,19 @@ button.sch-day:hover { background: var(--lapis-wash); }
 .video-embed iframe, .video-embed video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-file { display: block; width: 100%; height: auto; margin: 1.5rem 0 0; border-radius: 12px; background: var(--ink); }
 .btn-row { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.4rem; }
+
+/* Design review fixes (Dec 26) */
+/* 1. The location line on coloured page headers takes the header's light text colour. */
+.hero-band[class*="tone-"] .where { color: var(--on-cinnabar); }
+.hero-band.tone-g .where { color: var(--ink); }
+/* 2. Book page: a visible title and a short welcome line above the services. */
+.bk-title { margin-top: 0; }
+.bk-lede { color: var(--ink-muted); max-width: 44ch; margin-bottom: 1.4rem; }
+/* 3. Ask button: a soft outline so it shows on dark sections, and on phones it sits inside the Book / Text bar instead of over the page. */
+.flh-chat-launch { box-shadow: 0 0 0 1px rgba(244, 236, 223, 0.55), 0 6px 18px rgba(30, 27, 24, 0.18); }
+@media (max-width: 52rem) {
+  body.has-sticky:not(.ads-lp) .sticky-cta { padding-right: calc(1rem + 3.3rem); }
+  body.has-sticky:not(.ads-lp) .flh-chat { right: 1rem; bottom: calc(0.6rem + env(safe-area-inset-bottom)); }
+  body.has-sticky:not(.ads-lp) .flh-chat:not(.is-open) .flh-chat-launch { width: 2.6rem; height: 2.6rem; min-height: 0; padding: 0; justify-content: center; }
+  body.has-sticky:not(.ads-lp) .flh-chat:not(.is-open) .flh-chat-launch span { display: none; }
+}

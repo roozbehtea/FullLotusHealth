@@ -1437,7 +1437,8 @@ def book_online():
         fallback = f'<div class="notice"><p><strong>Online booking is being set up.</strong> To book now, call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>'
     main = f"""
 <section><div class="wrap">
-  <h1 class="sr-only">Book your visit</h1>
+  <h1 class="bk-title">Book your visit</h1>
+  <p class="lede bk-lede">Pick a service below and choose a time that suits you. If you're not sure which one fits, text us and we'll help you choose.</p>
   {fallback}
   <div class="notice book-pay"><p>Payment is taken when you book. The appointment is not confirmed until payment goes through.</p></div>
   {''.join(blocks)}
