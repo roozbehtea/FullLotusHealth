@@ -408,3 +408,12 @@ main section .eyebrow { font-weight: 600; }
 .ways .path:nth-child(1) { --el: var(--wall); --el-deep: var(--wall); }
 main section.series-feature .wrap { background: var(--water) !important; border-color: var(--water) !important; }
 .quotes blockquote { padding-left: 1.1rem; }
+/* paper shows through the boxes, and more paper around them */
+main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap {
+  background: rgba(248, 244, 235, .8);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  width: min(68rem, 100% - 2 * var(--gutter) - 4rem);
+}
+main section.sand .wrap, main section.wash-g .wrap, main section.proof-bar .wrap { background: rgba(246, 240, 226, .8); }
+main section:not(.home-hero):not(.deep-l):not(.hero-band) { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+@media (max-width: 39.99rem) { main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { width: calc(100% - 2rem); } }
