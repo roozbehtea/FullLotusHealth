@@ -364,3 +364,5 @@ main .signup-band .wrap {
 @media (max-width: 21rem) { .brand img { height: 40px; } }
 /* tatami edge drawn: black with gold stars and diamonds */
 :root { --heri: url("photos/look/heri-gold.svg"); }
+/* tea page: keep the night-black behind the gold clouds, as on the live site */
+.hero-band.tone-n, .hero-band[class*="tone-"].clouds { background-color: #1e1b18; }
