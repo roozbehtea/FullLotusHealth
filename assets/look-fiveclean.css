@@ -143,7 +143,7 @@ main h2.bk-h:nth-of-type(4) { --el-img: url("photos/elements/fire-320.webp"); }
 }
 
 /* ================= D2 refinements ================= */
-:root { --section: clamp(4.5rem, 10vw, 8rem); }
+:root { --section: clamp(4rem, 8vw, 6.5rem); }
 
 /* no rainbow stripes anywhere */
 .band, .site-header .band { display: none !important; }
@@ -217,3 +217,5 @@ main h2.bk-h:nth-of-type(4) { --el-img: url("photos/elements/fire-320.webp"); }
 /* Book page */
 .notice { background: var(--earth-wash); }
 .svc-list .btn { background: var(--wood-deep); border-color: var(--wood-deep); color: #fff; }
+main .eyebrow, main section .eyebrow { color: var(--ink-muted); }
+.meet-photo .photo img, .meet-photo img { border-radius: 2px; border: 0; }
