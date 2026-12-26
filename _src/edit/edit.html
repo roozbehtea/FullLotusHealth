@@ -677,7 +677,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
       m.removeAttribute("srcset"); m.dataset.editSrc = blobPaths[src];
     });
     ensureEditorCss();
-    doc.addEventListener("mouseover", function (ev) { var t = target(ev.target, ev.altKey); box($("hover"), t && t !== (editing && editing.el) ? t : null); }, true);
+    doc.addEventListener("mouseover", function (ev) { var t = target(ev.target, ev.altKey) || boxAt(ev.target); box($("hover"), t && t !== (editing && editing.el) ? t : null); }, true);
     doc.addEventListener("mouseleave", function () { box($("hover"), null); }, true);
     doc.addEventListener("click", onFrameClick, true);
     doc.addEventListener("submit", function (ev) { ev.preventDefault(); }, true);
@@ -699,7 +699,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     if (node.tagName === "IMG") return node.closest(".site-header,.site-footer") ? null : node;
     if (node.closest("iframe,svg,input,select,textarea,.flh-chat")) return null;
     var el = node;
-    while (el && el !== current.doc.body) { if (TEXT_TAGS[el.tagName]) return el; el = el.parentElement; }
+    while (el && el !== current.doc.body) { if (TEXT_TAGS[el.tagName] && !hasBlockInside(el)) return el; el = el.parentElement; }   // a card made of a list item holds headings and paragraphs: it's a box, not words
     el = node;
     while (el && el !== current.doc.body) { if (INLINE_TAGS[el.tagName] && !hasBlockInside(el) && SE.norm(el.textContent)) return el; el = el.parentElement; }
     el = node;
@@ -711,8 +711,14 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     if (!el) return null;
     if (el.closest(".site-header,.site-footer")) return null;
     var b = bigger ? el.parentElement : (el.tagName === "IMG" ? el.closest("figure") || el : el);
-    while (b && inBody(b) && !(BLOCKS[b.tagName] && (bigger || !TEXT_TAGS[b.tagName] || b.tagName === "P" || /^H[1-4]$/.test(b.tagName)))) b = b.parentElement;
+    while (b && inBody(b) && !((BLOCKS[b.tagName] || /^(A|SPAN)$/.test(b.tagName) && hasBlockInside(b)) && (bigger || !TEXT_TAGS[b.tagName] || b.tagName === "P" || /^H[1-4]$/.test(b.tagName) || hasBlockInside(b)))) b = b.parentElement;
     return b && inBody(b) && !b.closest(".site-header,.site-footer") ? b : null;
+  }
+
+  /* A click on the space inside a card or box, not on its words, picks the whole card or box. */
+  function boxAt(node) {
+    if (!node || node.nodeType !== 1 || !current || !current.doc || !node.closest("main") || node.closest(".flh-chat")) return null;
+    return blockOf(node);
   }
 
   function regionOf(el) {
@@ -782,7 +788,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     var el = target(ev.target, ev.altKey);
     if (editing && el === editing.el) return;
     finishEditing();
-    if (!el) { pick(null); return; }
+    if (!el) { var bx = boxAt(ev.target); if (bx) pickBlock(bx); else pick(null); return; }
     if (ev.altKey || el.tagName === "VIDEO" || (el.classList && el.classList.contains("video-embed"))) { pickBlock(el); return; }
     if (el.tagName === "IMG") { pick(el); return; }
     startEditing(el, ev.clientX, ev.clientY);
@@ -796,7 +802,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
       ["Crop or turn", function () { cropExisting(el); }],
       ["Describe photo", function () { editAlt(el); }],
       ["Add below", function () { addBelow(anchorFor(el)); }],
-      ["Whole box", function () { pickBlock(blockOf(el, true)); }],
+      ["Select whole box", function () { pickBlock(blockOf(el, true)); }],
       ["Remove photo", function () { removeEl(el.closest("figure.photo") || el); }, "danger"],
       ["Close", function () { pick(null); }]
     ]);
@@ -807,12 +813,12 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   function pickBlock(el) {
     finishEditing(); picked = null; block = el;
     if (!el) { block = null; $("sel").hidden = true; $("tools").hidden = true; show("Sections can be moved, copied or coloured in the page itself, not in the menu or footer.", true); return; }
-    var name = el.classList.contains("video-embed") ? "Video" : (BLOCKS[el.tagName] || "Box");
+    var name = el.classList.contains("video-embed") ? "Video" : el.tagName === "LI" && hasBlockInside(el) ? "Card" : (BLOCKS[el.tagName] || "Box");
     var list = [["#" + name]];
     var up = blockOf(el, true);
     if (up) list.push(["Bigger", function () { pickBlock(up); }]);
     list.push(["Move up", function () { moveBlock(el, -1); }], ["Move down", function () { moveBlock(el, 1); }], ["Copy", function () { copyBlock(el); }]);
-    if (!/^(VIDEO|FIGURE|LI|P|H1|H2|H3|H4)$/.test(el.tagName) && !el.classList.contains("video-embed")) list.push(["Background", function () { background(el); }]);
+    if (!/^(VIDEO|FIGURE|P|H1|H2|H3|H4)$/.test(el.tagName) && !(el.tagName === "LI" && !hasBlockInside(el)) && !el.classList.contains("video-embed")) list.push(["Background", function () { background(el); }]);
     list.push(["Add below", function () { addBelow(el); }], ["Remove", function () { removeEl(el); }, "danger"], ["Close", function () { pickBlock(null); $("sel").hidden = true; $("tools").hidden = true; }]);
     tools(list); reposition();
   }
@@ -1076,7 +1082,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     if (el.tagName === "LI") list.push(["Add item", function () { addItem(el); }]);
     list.push(
       ["Add below", function () { var t2 = el; finishEditing(); addBelow(anchorFor(t2)); }],
-      ["Whole box", function () { var t2 = el; finishEditing(); pickBlock(blockOf(t2, true) || blockOf(t2)); }],
+      ["Select whole box", function () { var t2 = el; finishEditing(); pickBlock(blockOf(t2, true) || blockOf(t2)); }],
       ["Remove", function () { var t2 = el; cancelEditing(); removeEl(t2); }, "danger"],
       ["Undo", function () { cancelEditing(); }],
       ["Done", function () { finishEditing(); }, "done"]
@@ -1499,7 +1505,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   }
   function renderChanges() {
     var box2 = $("changes-list");
-    if (!pending.length) { box2.innerHTML = "<p class='empty'>Nothing waiting. Click any words or photo on the page to change them. Hold Option and click to pick a whole section.</p>"; return; }
+    if (!pending.length) { box2.innerHTML = "<p class='empty'>Nothing waiting. Click any words or photo on the page to change them. Click the empty space in a card or section, or hold Option and click, to pick the whole thing.</p>"; return; }
     box2.innerHTML = "";
     var byPage = {}, order = [];
     groupsOf(pending).forEach(function (g) {
