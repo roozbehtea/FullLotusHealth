@@ -262,22 +262,7 @@ body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-
 .cta { position: relative; }
 .cta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--heri) left center / auto 14px repeat-x; }
 
-/* home hero: the tea room full width, words on a sheet of paper over it */
-@media (min-width: 56rem) {
-  .home-hero { padding-block: 0; }
-  .hh-grid { grid-template-columns: minmax(0, 1fr); }
-  .hh-photo, .hh-panel { grid-column: 1; grid-row: 1; }
-  .hh-photo { min-height: clamp(34rem, 52vw, 46rem); }
-  .hh-photo img { border-radius: 0; object-position: 50% 60%; }
-  .hh-panel {
-    align-self: end; justify-self: start; z-index: 1; max-width: 36rem;
-    margin: 0 0 clamp(2rem, 4vw, 3.5rem) max(var(--gutter), (100vw - 72rem) / 2);
-    padding: 2.2rem 2.4rem 2rem; background: var(--paper) var(--washi-pale); background-size: 768px;
-    box-shadow: 0 1px 0 rgba(60, 45, 20, .08);
-  }
-  .home-hero h1 { font-size: clamp(2.4rem, 3.6vw, 3.3rem); max-width: 14ch; }
-  .home-hero .where { font-size: 0.95rem; }
-}
+/* home hero: split, words on the left, the tea room on the right (his pick: cleaner) */
 /* tablet: the panel sits under the photo, no notch at the sides */
 @media (min-width: 40rem) and (max-width: 55.99rem) {
   .hh-photo img { max-height: 28rem; }
