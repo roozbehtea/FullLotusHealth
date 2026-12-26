@@ -56,7 +56,7 @@ h3 { font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
 .home-hero { background: var(--water); }
 .hh-panel { background: var(--water); }
 .hh-panel .band { display: none; }
-.home-hero h1 { color: #fff; font-size: clamp(2.8rem, 6.4vw, 5.2rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 10ch; }
+.home-hero h1 { color: #fff; font-size: clamp(2.6rem, 4.8vw, 4.1rem); line-height: 1; letter-spacing: -0.03em; max-width: 11ch; }
 .home-hero .eyebrow { color: var(--gold-light); }
 .home-hero .lede, .home-hero .where { color: #dfe5f1; }
 .home-hero .btn { background: var(--earth); border-color: var(--earth); color: var(--ink); }
