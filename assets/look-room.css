@@ -491,3 +491,6 @@ main section.series-feature .sf-grid { align-items: center; }
 .rv-more { align-self: flex-start; margin-top: -0.4rem; padding: 0.3rem 0; border: 0; background: none; color: var(--water); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .rv-more:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
 .rv-track { align-items: flex-start; }
+.rv-track { align-items: stretch; }
+.rv.rv-js .rv-track { scrollbar-width: none; }
+.rv.rv-js .rv-track::-webkit-scrollbar { display: none; }
