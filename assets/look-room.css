@@ -417,3 +417,15 @@ main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-ba
 main section.sand .wrap, main section.wash-g .wrap, main section.proof-bar .wrap { background: rgba(246, 240, 226, .8); }
 main section:not(.home-hero):not(.deep-l):not(.hero-band) { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
 @media (max-width: 39.99rem) { main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { width: calc(100% - 2rem); } }
+
+/* paper only in the header; the rest is plain warm paper colour, no boxes */
+body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):not(.deep-l) { background-image: none !important; }
+.site-header { background-image: linear-gradient(rgba(236, 227, 207, .8), rgba(236, 227, 207, .8)), var(--washi); background-size: auto, 768px; }
+body, main > section:not(.home-hero):not(.deep-l):not(.sand):not(.wash-g):not(.proof-bar), .signup-band, .hh-panel { background-color: var(--paper); }
+.sand, .wash-g, .proof-bar { background-color: var(--straw); }
+main section:not(.home-hero):not(.deep-l):not(.hero-band):not(.series-feature) .wrap, main .signup-band .wrap {
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  width: min(72rem, 100% - 2 * var(--gutter));
+}
+main section:not(.home-hero):not(.deep-l):not(.hero-band) { padding-block: revert-layer; }
