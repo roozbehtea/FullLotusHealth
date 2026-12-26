@@ -428,3 +428,12 @@ main section.proof-bar .pb-line, main section.proof-bar .pb-rating, main section
 main section.proof-bar .pb-rating a { text-decoration-color: rgba(255, 255, 255, .55); }
 main section.proof-bar .stars svg { fill: var(--earth); }
 main section.proof-bar :focus-visible { outline-color: #fff; }
+
+/* Green Tara mantra in gold under the header only (his Midjourney bands, redrawn with the real mantra
+   in Noto Serif Tibetan). Kept thin and muted so it never competes with the page. Footer and CTA keep the plain edge. */
+.site-header { margin-bottom: 26px; }
+.site-header::after { bottom: -26px; height: 26px; background: url("photos/look/heri-tara.png") left center / auto 26px repeat-x; }
+@media (max-width: 34rem) {
+  .site-header { margin-bottom: 22px; }
+  .site-header::after { bottom: -22px; height: 22px; background-size: auto 22px; }
+}
