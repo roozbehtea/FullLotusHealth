@@ -441,3 +441,10 @@ main section.proof-bar :focus-visible { outline-color: #fff; }
 /* "Trusted by": full-width Cracked Pepper banner like the original (his words), not a box */
 main section.proof-bar { background: var(--pepper) !important; padding-block: clamp(1.8rem, 3.5vw, 2.6rem) !important; }
 main section.proof-bar .wrap { background: transparent !important; border-radius: 0 !important; padding: 0 !important; width: min(72rem, 100% - 2 * var(--gutter)) !important; }
+
+/* Five Element Rejuvenation: a full-width water-blue band, edge to edge (his words: "expand ... to fill the page") */
+main section.series-feature { background: var(--water) !important; background-image: none !important; color: #fff; }
+main section.series-feature .wrap {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 0 !important; width: min(72rem, 100% - 2 * var(--gutter)) !important;
+}
