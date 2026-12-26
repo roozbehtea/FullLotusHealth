@@ -289,7 +289,9 @@ body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-
 .ways .path:nth-child(2) { --el-img: url("photos/look/way-tea.webp"); }
 .ways .path:nth-child(3) { --el-img: url("photos/look/way-skin.webp"); }
 .ways .path:nth-child(4) { --el-img: url("photos/look/way-derm.webp"); }
-.ways .path { padding-top: calc(66.667% + 1.3rem); background: var(--el-img) left top / 100% auto no-repeat; }
+.ways .path { display: flex !important; flex-direction: column; grid-row: auto !important; padding-top: 0 !important; background: none; }
+.ways .path::before { content: ""; display: block; aspect-ratio: 3 / 2; margin-bottom: 1.2rem; background: var(--el-img) center / cover no-repeat; border-radius: 2px; }
+.ways .path .way-links { margin-top: auto; }
 .paths.ways { row-gap: clamp(3rem, 5vw, 4rem); }
 
 /* inner pages: a room photo on the right of the green band */
