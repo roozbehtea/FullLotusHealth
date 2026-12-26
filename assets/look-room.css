@@ -494,3 +494,6 @@ main section.series-feature .sf-grid { align-items: center; }
 .rv-track { align-items: stretch; }
 .rv.rv-js .rv-track { scrollbar-width: none; }
 .rv.rv-js .rv-track::-webkit-scrollbar { display: none; }
+
+/* The clinic: its own colour after the paper newsletter band (straw, the tatami colour) */
+main section.visit { background-color: var(--straw) !important; background-image: none !important; }
