@@ -219,3 +219,29 @@ main h2.bk-h:nth-of-type(4) { --el-img: url("photos/elements/fire-320.webp"); }
 .svc-list .btn { background: var(--wood-deep); border-color: var(--wood-deep); color: #fff; }
 main .eyebrow, main section .eyebrow { color: var(--ink-muted); }
 .meet-photo .photo img, .meet-photo img { border-radius: 2px; border: 0; }
+
+/* ================= warmer: "too white" (Dec 26) ================= */
+:root {
+  --paper: #ece4d4;          /* rice paper */
+  --straw: #e2d5b8;          /* tatami straw */
+  --surface-100: var(--paper);
+  --surface-200: var(--straw);
+  --surface-300: #cfc2a5;
+}
+body, .home-hero, .hh-panel, .sand, .wash-g, .proof-bar, .signup-band, .site-header { background-color: var(--paper); }
+.site-header { box-shadow: 0 1px 0 #d6cbb2; }
+.proof-bar { background: var(--straw); }
+.series-feature { background: var(--earth-wash); background: #e6d3a8; }
+.wash-g { background: var(--straw); }
+/* meet Roozbeh on the tea-room green */
+.deep-l { background: var(--wood-deep); color: #f1ebdd; }
+.deep-l h2, .deep-l h3, .deep-l p { color: #f1ebdd; }
+.deep-l .eyebrow, main .deep-l .eyebrow { color: #d9c9a3; }
+.deep-l a:not(.btn) { color: #f1d9a0; }
+.creds { border-top-color: rgba(241,235,221,.3); color: #d9cfbb; }
+.deep-l :focus-visible { outline-color: #f1ebdd; }
+/* inner page heroes: warm wood, not flat mid green */
+.hero-band[class*="tone-"] { background-color: var(--wood-deep); }
+.notice { background: #e6d3a8; }
+.bk-new { background: var(--straw); }
+.svc-list li, .svc-list li:first-child { border-color: #d6cbb2; }
