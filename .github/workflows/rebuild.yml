@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install markdown
+      - run: pip install markdown pillow
       - name: Build, commit and push
         env:
           PYTHONDONTWRITEBYTECODE: "1"
