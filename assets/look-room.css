@@ -330,3 +330,4 @@ body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-
 .cta .btn.ghost:hover { background: #fff; color: var(--pepper); }
 .site-footer { background-color: var(--pepper); }
 .home-hero :focus-visible, .menu-check:focus-visible ~ .menu-toggle { outline-color: var(--pepper); }
+main > section.deep-l, .deep-l, .cta, .hero-band[class*="tone-"] { background-image: none; }
