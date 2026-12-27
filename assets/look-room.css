@@ -619,3 +619,6 @@ main section.signup-band, .signup-band { background-color: var(--oxblood) !impor
 .signup-band a { color: #fff !important; }
 .signup-band button, .signup-band .btn { background: #1e1b18 !important; border-color: #1e1b18 !important; color: #fff !important; }
 .signup-band input[type="email"] { border-color: #fff !important; }
+
+/* Blog shows in the desktop menu too (his ask, Dec 26) */
+@media (min-width: 70.01rem) { .nav li.nav-menu-only { display: list-item !important; } }
