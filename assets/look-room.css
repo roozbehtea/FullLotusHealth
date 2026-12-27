@@ -638,3 +638,14 @@ main section.signup-band, .signup-band { background-color: var(--oxblood) !impor
 
 /* Meet Roozbeh: back to the Tara mantra over his section (his first ask) */
 main section.deep-l[aria-labelledby="meet-h"]::before { background-image: url("photos/look/heri-tara.png") !important; }
+
+/* Medicine Buddha band full width right under the Trusted banner (his ask); healing card keeps only its gold edge */
+main section.sand[aria-labelledby="ways-h"] { position: relative; padding-top: calc(clamp(2.5rem, 4.5vw, 3.75rem) + 40px) !important; }
+main section.sand[aria-labelledby="ways-h"]::before { content: "" !important; display: block !important; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: url("photos/look/heri-medicine-buddha.png") left center / auto 40px repeat-x; }
+.ways .path:nth-child(1) { background: var(--el) !important; padding-top: .9rem !important; }
+
+/* Facial and Hair: Ming lady (Chen Hongshou circle, after ancient masters; Cleveland Museum of Art, CC0) on a white card for metal (his ask) */
+.ways .path:nth-child(3) { --el-img: url("photos/look/way-hair-lady.webp") !important; --el: #f7f4ee !important; color: #1e1b18; box-shadow: inset 0 0 0 1px rgba(30,27,24,.12); }
+.ways .path:nth-child(3) h3, .ways .path:nth-child(3) h3 a { color: #1e1b18 !important; }
+.ways .path:nth-child(3) p { color: #3a3631 !important; }
+.ways .path:nth-child(3)::before { background-color: transparent; }
