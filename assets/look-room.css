@@ -537,3 +537,9 @@ main section.wash-g[aria-labelledby="reviews-h"] .rv-nav button { background: #f
 main section.deep-l[aria-labelledby="meet-h"] { background-color: var(--earth) !important; background-image: none !important; color: #1e1b18; }
 main section.deep-l[aria-labelledby="meet-h"] h2, main section.deep-l[aria-labelledby="meet-h"] p { color: #1e1b18 !important; }
 main section.deep-l[aria-labelledby="meet-h"] .eyebrow { color: #5a3a12 !important; }
+
+/* Meet Roozbeh: face in a circle (his ask) */
+main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo { max-width: 22rem; margin-inline: auto; }
+main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo img { aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; object-position: 52% 24%; box-shadow: 0 0 0 6px #f8f3e7; }
+main section.deep-l[aria-labelledby="meet-h"] .split { align-items: center; }
+@media (max-width: 51.99rem) { main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo { max-width: 15rem; } }
