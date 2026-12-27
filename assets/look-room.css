@@ -686,3 +686,8 @@ main section.deep-l[aria-labelledby="meet-h"] { padding-top: clamp(3rem, 6vw, 5r
 .pb.pb-gold { --pb-c: var(--earth); } .pb.pb-wood { --pb-c: var(--wood); } .pb.pb-fire { --pb-c: var(--fire); } .pb.pb-water { --pb-c: var(--water); }
 .pb.pb-metal { --pb-c: var(--metal); } .pb.pb-ink { --pb-c: #1e1b18; } .pb.pb-white { --pb-c: #fff; }
 .pb-none { box-shadow: none !important; }
+
+/* Readability fixes: three places where later rules left text on the wrong background */
+main > section.deep-m { background-color: var(--wall) !important; background-image: none !important; }
+.paths:not(.ways) .path:nth-child(n) h3 { color: var(--sumi) !important; padding-inline: 0; }
+.hero-band.tone-g h1, .hero-band.tone-g .lede, .hero-band.tone-g .crumbs, .hero-band.tone-g .crumbs a { color: #fff; }
