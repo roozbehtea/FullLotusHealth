@@ -561,3 +561,9 @@ main section.deep-l[aria-labelledby="meet-h"]::before { content: ""; position: a
 /* Clinic: map only, beside the details (his ask) */
 .visit .visit-map iframe { height: 20rem !important; }
 .visit .split { align-items: center; }
+
+/* Closing call to action: white text needs a dark ground (was white on beige) */
+main section.cta, section.cta { background-color: var(--oxblood) !important; background-image: none !important; color: #fff; }
+section.cta h2, section.cta p { color: #fff !important; }
+section.cta .btn { background: #fff !important; border-color: #fff !important; color: var(--oxblood) !important; }
+section.cta .btn.ghost { background: transparent !important; color: #fff !important; border-color: #fff !important; }
