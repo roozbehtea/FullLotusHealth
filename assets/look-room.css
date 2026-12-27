@@ -538,8 +538,7 @@ main section.deep-l[aria-labelledby="meet-h"] { background-color: var(--earth) !
 main section.deep-l[aria-labelledby="meet-h"] h2, main section.deep-l[aria-labelledby="meet-h"] p { color: #1e1b18 !important; }
 main section.deep-l[aria-labelledby="meet-h"] .eyebrow { color: #5a3a12 !important; }
 
-/* Meet Roozbeh: face in a circle (his ask) */
-main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo { max-width: 22rem; margin-inline: auto; }
-main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo img { aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; object-position: 52% 24%; box-shadow: 0 0 0 6px #f8f3e7; }
+/* Meet Roozbeh: serving tea photo (his pick) */
+main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo { max-width: 28rem; }
+main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo img { aspect-ratio: 4 / 5; border-radius: 16px; object-fit: cover; object-position: 60% 40%; }
 main section.deep-l[aria-labelledby="meet-h"] .split { align-items: center; }
-@media (max-width: 51.99rem) { main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo { max-width: 15rem; } }
