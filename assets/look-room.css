@@ -572,3 +572,20 @@ section.cta .btn.ghost { background: transparent !important; color: #fff !import
 a.btn[href*="book-online"], a.btn[href*="/book"] { background: var(--oxblood) !important; border-color: var(--oxblood) !important; color: #fff !important; }
 a.btn[href*="book-online"]:hover, a.btn[href*="/book"]:hover { background: var(--oxblood-deep) !important; border-color: var(--oxblood-deep) !important; }
 main section.cta, section.cta { background-color: var(--wall) !important; }
+
+/* Services: bolder cards, each on its own element colour (his ask: "boring") */
+main section.sand[aria-labelledby="ways-h"] { background-color: var(--paper) !important; }
+.paths.ways { gap: clamp(1rem, 2vw, 1.5rem) !important; }
+.ways .path { position: relative; background: var(--el) !important; border-radius: 18px; padding: .9rem .9rem 1.6rem !important; color: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+.ways .path:nth-child(1) { --el: var(--wall); }
+.ways .path:nth-child(2) { --el: var(--fire); }
+.ways .path:nth-child(3) { --el: var(--water); }
+.ways .path::before { border-radius: 12px !important; border-bottom: 0 !important; margin-bottom: 1.3rem !important; }
+.ways .path h3, .paths .path:nth-child(n) h3 { color: #fff !important; padding-inline: .6rem; font-size: clamp(1.45rem, 2.1vw, 1.75rem); }
+.ways .path h3 a { color: #fff !important; text-decoration: none; }
+.ways .path h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.ways .path p { color: rgba(255,255,255,.9) !important; padding-inline: .6rem; }
+.ways .path h3::after { content: " \2192"; font-family: inherit; opacity: .8; }
+@media (hover: hover) { .ways .path:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(30,27,24,.18); } }
+@media (prefers-reduced-motion: reduce) { .ways .path { transition: none; } }
+.ways .path:focus-within { outline: 3px solid var(--earth); outline-offset: 3px; }
