@@ -514,4 +514,4 @@ main section.visit .eyebrow { color: var(--oxblood); }
 
 /* Card illustration: ink and wash herb still life (Midjourney, his prompt) */
 .ways .path:nth-child(1) { --el-img: url("photos/look/way-herbs-ink.webp"); }
-.ways .path:nth-child(1)::before { filter: none; background-color: #ebe3d0; }
+.ways .path:nth-child(1)::before { filter: none; background-color: #e9e0cc; }
