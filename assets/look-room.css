@@ -515,3 +515,7 @@ main section.visit .eyebrow { color: var(--oxblood); }
 /* Card illustration: ink and wash herb still life (Midjourney, his prompt) */
 .ways .path:nth-child(1) { --el-img: url("photos/look/way-herbs-ink.webp"); }
 .ways .path:nth-child(1)::before { filter: none; background-color: #e9e0cc; }
+
+/* Services narrower, Five Element band wider (his ask, Dec 26) */
+main section.sand[aria-labelledby="ways-h"] .wrap { width: min(62rem, 100% - 2 * var(--gutter)) !important; }
+main section.series-feature .wrap { width: min(84rem, 100% - 2 * var(--gutter)) !important; }

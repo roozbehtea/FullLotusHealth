@@ -1136,7 +1136,7 @@ def home():
     ways = []
     for title, hub, line, links in HOME_WAYS:
         ls = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in links)
-        ways.append(f'<div class="path"><h3><a href="{hub}">{e(title)}</a></h3><p>{e(line)}</p><ul class="way-links">{ls}</ul></div>')
+        ways.append(f'<div class="path"><h3><a href="{hub}">{e(title)}</a></h3><p>{e(line)}</p></div>')
     _rv = {w: t for t, w in TESTIMONIALS_HOME + TESTIMONIALS_BEAUTY}
     _star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>'
     _cards = "".join(f'<figure class="rv-card rv-el{i % 5}"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">{_star * 5}</span>'
