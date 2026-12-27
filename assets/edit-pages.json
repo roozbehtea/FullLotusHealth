@@ -121,11 +121,6 @@
    "title": "Nanoneedling in Burbank, CA from $350 | Full Lotus Health"
   },
   {
-   "path": "/cosmetic-acupuncture-burbank",
-   "rel": "cosmetic-acupuncture-burbank.html",
-   "title": "Cosmetic Acupuncture Burbank: Facial Lift | Full Lotus Health"
-  },
-  {
    "path": "/microneedling-burbank-offer",
    "rel": "microneedling-burbank-offer.html",
    "title": "Holistic Microneedling in Burbank, CA | Full Lotus Health"
@@ -164,6 +159,11 @@
    "path": "/404",
    "rel": "404.html",
    "title": "Page not found | Full Lotus Health"
+  },
+  {
+   "path": "/hair-growth",
+   "rel": "hair-growth.html",
+   "title": "Scalp Microneedling for Thinning Hair in Burbank | Full Lotus Health"
   }
  ],
  "chrome": [
@@ -191,7 +191,6 @@
   "service-page/repeat-consultation-online.html",
   "microneedling-burbank.html",
   "nanoneedling-burbank.html",
-  "cosmetic-acupuncture-burbank.html",
   "microneedling-burbank-offer.html",
   "skin-conditions-burbank.html",
   "post/nanoneedling-burbank-what-to-expect.html",
@@ -199,6 +198,7 @@
   "post/cosmetic-acupuncture-burbank-what-to-know.html",
   "post/microneedling-vs-nanoneedling-burbank.html",
   "post/first-acupuncture-visit-burbank.html",
-  "404.html"
+  "404.html",
+  "hair-growth.html"
  ]
 }

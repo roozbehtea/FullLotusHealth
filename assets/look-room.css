@@ -1,0 +1,680 @@
+/* Look D3, "From the room": the quieter five element look, built from the clinic itself.
+   Japanese paper background, the tatami edge (heri) as the band between parts of
+   the page, and shoot photos leading each section. Loaded after style.css. */
+
+:root {
+  --wood: #4f6b55;        --wood-deep: #2d4236;   --wood-wash: #dfe6df;
+  --fire: #b4432f;        --fire-deep: #8f3322;   --fire-wash: #f1dcd5;
+  --earth: #c9973a;       --earth-deep: #7d5a17;  --earth-wash: #efe5cf;
+  --metal: #8c9398;       --metal-deep: #555c61;  --metal-wash: #e7e7e3;
+  --water: #2c4c85;       --water-deep: #1f3863;  --water-wash: #dee4ee;
+  --paper: #f5f4f0;
+  --sumi: #23262a;
+
+  --surface-100: var(--paper);
+  --surface-200: var(--metal-wash);
+  --surface-300: #d3d3cd;
+  --ink: var(--sumi);
+  --ink-muted: #50555a;
+  --cinnabar: var(--wood-deep);
+  --cinnabar-deep: #22342a;
+  --on-cinnabar: #fff;
+  --malachite: var(--wood);
+  --lapis: var(--water);
+  --lapis-deep: var(--water-deep);
+  --gold: var(--earth);
+  --gold-light: #e8c27a;
+  --gold-wash: var(--earth-wash);
+  --cinnabar-wash: var(--fire-wash);
+  --malachite-wash: var(--wood-wash);
+  --lapis-wash: var(--water-wash);
+  --night: var(--sumi);
+
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 4px;
+  --radius-pill: 4px;
+}
+
+body { background-image: none; }
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: 0.01em; }
+h1 { font-weight: 600; }
+
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 500; color: var(--earth-deep); }
+.eyebrow.m { color: var(--wood); }
+
+/* the five elements in the order they generate one another */
+.band { height: 6px; background: linear-gradient(90deg, var(--wood) 0 20%, var(--fire) 20% 40%, var(--earth) 40% 60%, var(--metal) 60% 80%, var(--water) 80% 100%); }
+.band.short { display: none; }
+
+.site-header { box-shadow: 0 1px 0 var(--surface-300); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--wood-deep); border-bottom-color: var(--earth); }
+.btn { font-weight: 600; letter-spacing: 0.01em; }
+.btn.ghost { color: var(--wood-deep); }
+
+/* ---------- hero: wood, the tea-room green ---------- */
+.home-hero { background: var(--wood-deep); }
+.hh-panel { background: var(--wood-deep); }
+.hh-panel .band { display: none; }
+.home-hero h1 { color: #fff; font-size: clamp(2.5rem, 4.6vw, 3.8rem); line-height: 1.12; letter-spacing: 0; }
+.home-hero .eyebrow { color: var(--gold-light); }
+.home-hero .lede, .home-hero .where { color: #e1e8e2; }
+.home-hero .btn { background: var(--earth); border-color: var(--earth); color: var(--sumi); }
+.home-hero .btn:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--sumi); }
+.home-hero .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.8); }
+.home-hero .btn.ghost:hover { background: #fff; color: var(--wood-deep); }
+.home-hero :focus-visible { outline-color: var(--gold-light); }
+@media (min-width: 56rem) {
+  .home-hero { padding-block: 0; }
+  .hh-panel { background: none; display: flex; flex-direction: column; justify-content: center; }
+  .hh-grid { align-items: stretch; }
+  .hh-photo { position: relative; min-height: clamp(28rem, 38vw, 36rem); }
+  .hh-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
+
+/* ---------- trust line on earth ---------- */
+.proof-bar { background: var(--earth-wash); color: var(--ink); }
+.pb-line { color: var(--ink); font-weight: 400; }
+.pb-rating a, .pb-rating a:hover { color: var(--ink); }
+.stars svg { fill: var(--earth-deep); }
+.proof-bar :focus-visible { outline-color: var(--ink); }
+
+/* ---------- four ways in: each marked by its element and its painting ---------- */
+.sand { background: var(--paper); }
+.paths .path, .sand .path { background: none; border-radius: 0; padding: 1.1rem 0 0; border-top: 3px solid var(--metal); }
+.ways .path:nth-child(1) { --el: var(--earth); --el-deep: var(--earth-deep); --el-img: url("photos/elements/earth-320.webp"); }
+.ways .path:nth-child(2) { --el: var(--fire);  --el-deep: var(--fire-deep);  --el-img: url("photos/elements/fire-320.webp"); }
+.ways .path:nth-child(3) { --el: var(--water); --el-deep: var(--water-deep); --el-img: url("photos/elements/water-320.webp"); }
+.ways .path:nth-child(4) { --el: var(--metal); --el-deep: var(--metal-deep); --el-img: url("photos/elements/metal-320.webp"); }
+.ways .path:nth-child(n) { border-top-color: var(--el); }
+.ways .path { padding-top: 6rem; background: var(--el-img) left 0 top 1.1rem / 4rem 4rem no-repeat; }
+.paths .path:nth-child(n) h3 { color: var(--el-deep, var(--ink)); }
+.way-links { border-top-color: var(--surface-300); }
+.way-links a { color: var(--el-deep, var(--wood-deep)); }
+
+/* ---------- Full Lotus Skin: the five paintings in their order ---------- */
+.series-feature { background: var(--metal-wash); }
+.series-feature .el-dots { max-width: 30rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.el-dots img, .series-feature .el-dots img { width: 100%; border-radius: 2px; border: 0; box-shadow: none; }
+.series-feature .btn { background: var(--water); border-color: var(--water); }
+.series-feature .btn:hover { background: var(--water-deep); border-color: var(--water-deep); }
+.series-feature .btn.ghost { background: transparent; color: var(--water); }
+.series-feature .btn.ghost:hover { background: var(--water); color: #fff; }
+
+/* ---------- reviews ---------- */
+.wash-g { background: var(--paper); }
+.quotes blockquote { border-left: 3px solid var(--wood); }
+.quotes blockquote:nth-child(2) { border-left-color: var(--fire); }
+.quotes blockquote:nth-child(3) { border-left-color: var(--water); }
+.quotes blockquote p { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: 1.125rem; line-height: 1.65; }
+.quotes cite, .wash-g .quotes cite { color: var(--ink); letter-spacing: 0; }
+
+/* ---------- meet Roozbeh on water ---------- */
+.deep-l { background: var(--water-deep); }
+.deep-l .eyebrow { color: var(--gold-light); }
+.creds { border-top-color: rgba(255,255,255,.25); }
+
+.signup-band { background: var(--earth-wash); }
+.cta { background: var(--fire-deep); }
+.cta .btn { color: var(--fire-deep); }
+.cta .btn.ghost:hover { color: var(--fire-deep); }
+.site-footer { background: var(--sumi); border-top: 0; position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, var(--wood) 0 20%, var(--fire) 20% 40%, var(--earth) 40% 60%, var(--metal) 60% 80%, var(--water) 80% 100%); }
+.flh-chat-launch { background: var(--sumi); }
+
+/* ---------- Book page: each group marked by its element ---------- */
+.bk-title { font-size: clamp(2.5rem, 4.6vw, 3.4rem); }
+.bk-h { display: flex; align-items: center; gap: 0.7rem; }
+.bk-h::before { content: ""; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 2px; background: var(--el-img, none) center / cover; }
+main h2.bk-h:nth-of-type(1) { --el-img: url("photos/elements/metal-320.webp"); }
+main h2.bk-h:nth-of-type(2) { --el-img: url("photos/elements/earth-320.webp"); }
+main h2.bk-h:nth-of-type(3) { --el-img: url("photos/elements/wood-320.webp"); }
+main h2.bk-h:nth-of-type(4) { --el-img: url("photos/elements/fire-320.webp"); }
+.svc-list li, .svc-list li:first-child { border-color: var(--surface-300); }
+.notice { background: var(--earth-wash); }
+.bk-new { background: var(--metal-wash); }
+@media (min-width: 84rem) {
+  main > section:first-child > .wrap {
+    background: url("photos/look/shoot-10-640.webp") right 0 top clamp(2.2rem, 5vw, 4.2rem) / 17rem auto no-repeat;
+    min-height: 30rem;
+  }
+  .bk-lede, .book-pay { max-width: 44rem; }
+}
+
+/* ================= D2 refinements ================= */
+:root { --section: clamp(4rem, 8vw, 6.5rem); }
+
+/* no rainbow stripes anywhere */
+.band, .site-header .band { display: none !important; }
+.site-footer::before { display: none; }
+.site-header { box-shadow: 0 1px 0 #e4e2dc; }
+.site-header .btn, .btn { background: var(--wood-deep); border-color: var(--wood-deep); color: #fff; }
+.btn:hover { background: #22342a; border-color: #22342a; color: #fff; }
+.btn.ghost { background: transparent; color: var(--wood-deep); border-color: var(--wood-deep); }
+.btn.ghost:hover { background: var(--wood-deep); color: #fff; }
+
+/* quiet labels above headings */
+.eyebrow, .eyebrow.m { color: var(--ink-muted); font-weight: 400; font-size: 0.95rem; }
+
+/* hero: light paper, tea room photo large */
+.home-hero, .hh-panel { background: var(--paper); }
+.home-hero h1 { color: var(--sumi); font-weight: 500; }
+.home-hero .eyebrow { color: var(--ink-muted); }
+.home-hero .lede { color: var(--sumi); }
+.home-hero .where { color: var(--ink-muted); }
+.home-hero .btn { background: var(--wood-deep); border-color: var(--wood-deep); color: #fff; }
+.home-hero .btn:hover { background: #22342a; border-color: #22342a; color: #fff; }
+.home-hero .btn.ghost { background: transparent; color: var(--wood-deep); border-color: var(--wood-deep); }
+.home-hero .btn.ghost:hover { background: var(--wood-deep); color: #fff; }
+.home-hero :focus-visible { outline-color: var(--wood-deep); }
+@media (min-width: 56rem) {
+  .home-hero { padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; }
+  .hh-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr); }
+  .hh-photo { min-height: clamp(30rem, 42vw, 40rem); }
+  .hh-photo img { border-radius: 2px 0 0 2px; }
+}
+
+/* trust line: plain, no band of colour */
+.proof-bar { background: var(--paper); border-block: 0; padding-block: clamp(2.5rem, 5vw, 3.5rem); }
+.pb-line { font-family: var(--display); }
+
+/* four ways in: no rules, larger painting chips, ink headings */
+.paths .path, .sand .path, .ways .path { border-top: 0 !important; }
+.ways .path { padding-top: 6.4rem; background: var(--el-img) left 0 top 0 / 5rem 5rem no-repeat; }
+.paths .path:nth-child(n) h3 { color: var(--sumi); }
+.way-links { border-top: 0; }
+.paths.ways { row-gap: clamp(3.5rem, 6vw, 5rem); }
+
+/* Full Lotus Skin: on warm earth wash, buttons stay green */
+.series-feature { background: var(--earth-wash); }
+.series-feature .btn { background: var(--wood-deep); border-color: var(--wood-deep); }
+.series-feature .btn:hover { background: #22342a; border-color: #22342a; }
+.series-feature .btn.ghost { background: transparent; color: var(--wood-deep); }
+.series-feature .btn.ghost:hover { background: var(--wood-deep); color: #fff; }
+
+/* reviews: no side rules, just the words */
+.quotes blockquote, .quotes blockquote:nth-child(n) { border-left: 0; padding-left: 0; }
+.quotes blockquote p { font-size: 1.1875rem; }
+.quotes cite, .wash-g .quotes cite { color: var(--ink-muted); font-weight: 500; }
+
+/* meet Roozbeh: on paper, not a dark band */
+.deep-l { background: var(--metal-wash); color: var(--sumi); }
+.deep-l h2, .deep-l h3, .deep-l p { color: var(--sumi); }
+.deep-l .eyebrow { color: var(--ink-muted); }
+.deep-l a:not(.btn) { color: var(--wood-deep); }
+.deep-l :focus-visible { outline-color: var(--sumi); }
+.creds { border-top-color: var(--surface-300); color: var(--ink-muted); }
+
+/* the one dark moment: the closing call to book, in wood */
+.signup-band { background: var(--paper); }
+.cta { background: var(--wood-deep); }
+.cta .btn { background: #fff; border-color: #fff; color: var(--wood-deep); }
+.cta .btn:hover { background: var(--wood-wash); border-color: var(--wood-wash); color: var(--wood-deep); }
+.cta .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+.cta .btn.ghost:hover { background: #fff; color: var(--wood-deep); }
+
+/* Book page */
+.notice { background: var(--earth-wash); }
+.svc-list .btn { background: var(--wood-deep); border-color: var(--wood-deep); color: #fff; }
+main .eyebrow, main section .eyebrow { color: var(--ink-muted); }
+.meet-photo .photo img, .meet-photo img { border-radius: 2px; border: 0; }
+
+/* ================= warmer: "too white" (Dec 26) ================= */
+:root {
+  --paper: #ece4d4;          /* rice paper */
+  --straw: #e2d5b8;          /* tatami straw */
+  --surface-100: var(--paper);
+  --surface-200: var(--straw);
+  --surface-300: #cfc2a5;
+}
+body, .home-hero, .hh-panel, .sand, .wash-g, .proof-bar, .signup-band, .site-header { background-color: var(--paper); }
+.site-header { box-shadow: 0 1px 0 #d6cbb2; }
+.proof-bar { background: var(--straw); }
+.series-feature { background: var(--earth-wash); background: #e6d3a8; }
+.wash-g { background: var(--straw); }
+/* meet Roozbeh on the tea-room green */
+.deep-l { background: var(--wood-deep); color: #f1ebdd; }
+.deep-l h2, .deep-l h3, .deep-l p { color: #f1ebdd; }
+.deep-l .eyebrow, main .deep-l .eyebrow { color: #d9c9a3; }
+.deep-l a:not(.btn) { color: #f1d9a0; }
+.creds { border-top-color: rgba(241,235,221,.3); color: #d9cfbb; }
+.deep-l :focus-visible { outline-color: #f1ebdd; }
+/* inner page heroes: warm wood, not flat mid green */
+.hero-band[class*="tone-"] { background-color: var(--wood-deep); }
+.notice { background: #e6d3a8; }
+.bk-new { background: var(--straw); }
+.svc-list li, .svc-list li:first-child { border-color: #d6cbb2; }
+
+/* ================= D3: from the room ================= */
+:root { --paper: #ece3cf; --washi: url("photos/look/washi-warm.webp"); --washi-pale: url("photos/look/washi-pale.webp"); --heri: url("photos/look/heri-band.webp"); }
+body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .site-header, .proof-bar {
+  background-color: var(--paper); background-image: var(--washi); background-size: 768px 768px;
+}
+.wash-g, .proof-bar { background-color: #e4d8bd; background-blend-mode: multiply; }
+.series-feature { background-color: #e3cf9f; background-image: var(--washi); background-size: 768px; background-blend-mode: multiply; }
+.notice, .bk-new { background-color: #e3d3ad; background-image: var(--washi); background-size: 768px; background-blend-mode: multiply; }
+
+/* the tatami edge as the band between parts of the page */
+.site-header { box-shadow: none; position: relative; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; background: var(--heri) left center / auto 14px repeat-x; z-index: 2; }
+.site-footer { position: relative; }
+.site-footer::before { display: block !important; content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--heri) left center / auto 14px repeat-x; }
+.cta { position: relative; }
+.cta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--heri) left center / auto 14px repeat-x; }
+
+/* home hero: split, words on the left, the tea room on the right (his pick: cleaner) */
+/* tablet: the panel sits under the photo, no notch at the sides */
+@media (min-width: 40rem) and (max-width: 55.99rem) {
+  .hh-photo img { max-height: 28rem; }
+  .hh-panel { margin: 0; max-width: none; padding-inline: var(--gutter); }
+}
+
+/* four ways in: each opens with a photo of its room */
+.ways .path:nth-child(1) { --el-img: url("photos/look/way-acupuncture.webp"); }
+.ways .path:nth-child(2) { --el-img: url("photos/look/way-tea.webp"); }
+.ways .path:nth-child(3) { --el-img: url("photos/look/way-skin.webp"); }
+.ways .path:nth-child(4) { --el-img: url("photos/look/way-derm.webp"); }
+.ways .path { display: flex !important; flex-direction: column; grid-row: auto !important; padding-top: 0 !important; background: none; }
+.ways .path::before { content: ""; display: block; aspect-ratio: 3 / 2; margin-bottom: 1.2rem; background: var(--el-img) center / cover no-repeat; border-radius: 2px; }
+.ways .path .way-links { margin-top: auto; }
+.paths.ways { row-gap: clamp(3rem, 5vw, 4rem); }
+
+/* inner pages: a room photo on the right of the green band */
+@media (min-width: 56rem) {
+  .hero-band.has-room { position: relative; overflow: hidden; }
+  .hero-band.has-room::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 44%; background: var(--room) center / cover no-repeat; }
+  .hero-band.has-room .page-hero > * { max-width: min(36rem, 50vw); }
+}
+.pg-acupuncture .has-room, .pg-consult-heal .has-room { --room: url("photos/look/shoot-43-1200.webp"); }
+.pg-treatments .has-room, .pg-cosmetic-acupuncture-burbank .has-room { --room: url("photos/look/shoot-45-1200.webp"); }
+.pg-skin-conditions-burbank .has-room { --room: url("photos/look/shoot-03-1200.webp"); }
+.pg-insurance .has-room, .pg-new-patients .has-room { --room: url("photos/look/shoot-15-1200.webp"); }
+.pg-blog .has-room { --room: url("photos/look/shoot-07-1200.webp"); }
+
+/* clinic section: the front door above the map */
+.visit-door { margin: 0 0 1rem; }
+.visit-door img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 60%; border-radius: 2px; }
+
+/* review fixes */
+.menu-check:focus-visible ~ .menu-toggle { outline: 2px solid var(--wood-deep); outline-offset: 2px; }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--wood-deep); }
+.series-feature { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+/* keep the paper behind long text a little quieter */
+.sand, .wash-g, main > section:not(.home-hero) { background-image: linear-gradient(rgba(236, 227, 207, .42), rgba(236, 227, 207, .42)), var(--washi); background-size: auto, 768px; }
+
+/* Behr Cracked Pepper (PPU18-01, about #4c4d4f): the charcoal of ink and iron, Water in the five elements */
+:root { --pepper: #4c4d4f; --pepper-deep: #3a3b3d; }
+.site-header .btn, .btn, .home-hero .btn, .series-feature .btn, .svc-list .btn { background: var(--pepper); border-color: var(--pepper); color: #fff; }
+.btn:hover, .home-hero .btn:hover, .series-feature .btn:hover { background: var(--pepper-deep); border-color: var(--pepper-deep); color: #fff; }
+.btn.ghost, .home-hero .btn.ghost, .series-feature .btn.ghost { background: transparent; color: var(--pepper); border-color: var(--pepper); }
+.btn.ghost:hover, .home-hero .btn.ghost:hover, .series-feature .btn.ghost:hover { background: var(--pepper); color: #fff; }
+.deep-l, .cta, .hero-band[class*="tone-"] { background-color: var(--pepper); }
+.cta .btn { background: #fff; border-color: #fff; color: var(--pepper); }
+.cta .btn:hover { background: var(--straw); border-color: var(--straw); color: var(--pepper); }
+.cta .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+.cta .btn.ghost:hover { background: #fff; color: var(--pepper); }
+.site-footer { background-color: var(--pepper); }
+.home-hero :focus-visible, .menu-check:focus-visible ~ .menu-toggle { outline-color: var(--pepper); }
+main > section.deep-l, .deep-l, .cta, .hero-band[class*="tone-"] { background-image: none; }
+/* readability: paper shows fully only in the header and the hero panel; behind reading text it is a faint hint */
+body, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):not(.deep-l) { background-image: linear-gradient(rgba(236, 227, 207, .86), rgba(236, 227, 207, .86)), var(--washi); background-size: auto, 768px; }
+.sand { background-image: linear-gradient(rgba(226, 213, 184, .86), rgba(226, 213, 184, .86)), var(--washi); }
+.hh-panel { background-image: linear-gradient(rgba(236, 227, 207, .55), rgba(236, 227, 207, .55)), var(--washi-pale); background-size: auto, 768px; }
+/* much more subtle paper everywhere */
+body, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):not(.deep-l) { background-image: linear-gradient(rgba(236, 227, 207, .93), rgba(236, 227, 207, .93)), var(--washi); background-size: auto, 768px; }
+.sand { background-image: linear-gradient(rgba(226, 213, 184, .93), rgba(226, 213, 184, .93)), var(--washi); }
+.site-header, .home-hero { background-image: linear-gradient(rgba(236, 227, 207, .8), rgba(236, 227, 207, .8)), var(--washi); background-size: auto, 768px; }
+.hh-panel { background-image: linear-gradient(rgba(236, 227, 207, .8), rgba(236, 227, 207, .8)), var(--washi-pale); background-size: auto, 768px; }
+.wash-g, .proof-bar { background-blend-mode: normal; background-image: linear-gradient(rgba(226, 213, 184, .93), rgba(226, 213, 184, .93)), var(--washi); background-size: auto, 768px; }
+/* paper shows around the edges; text sits in a soft box over it */
+body, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):not(.deep-l) { background-blend-mode: normal; background-image: linear-gradient(rgba(236, 227, 207, .55), rgba(236, 227, 207, .55)), var(--washi); background-size: auto, 768px; }
+.sand, .wash-g, .proof-bar { background-image: linear-gradient(rgba(226, 213, 184, .55), rgba(226, 213, 184, .55)), var(--washi); }
+main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap,
+main .signup-band .wrap {
+  background: rgba(248, 244, 235, .94);
+  border: 1px solid rgba(76, 77, 79, .08);
+  border-radius: 3px;
+  padding: clamp(1.4rem, 3.2vw, 2.75rem);
+  box-shadow: 0 1px 2px rgba(60, 50, 30, .05);
+}
+.sand main section .wrap, main .sand .wrap, main .wash-g .wrap, main .proof-bar .wrap { background: rgba(246, 240, 226, .94); }
+@media (max-width: 39.99rem) {
+  main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { width: calc(100% - 1.5rem); padding: 1.25rem; }
+}
+/* logo a little bigger */
+.brand img { height: 94px; }
+@media (max-width: 70rem) { .brand img { height: 74px; } }
+@media (max-width: 34rem) { .brand img { height: 56px; } }
+@media (max-width: 24rem) { .brand img { height: 50px; } }
+@media (max-width: 21rem) { .brand img { height: 40px; } }
+/* tatami edge drawn: black with gold stars and diamonds */
+:root { --heri: url("photos/look/heri-gold.svg"); }
+/* tea page: keep the night-black behind the gold clouds, as on the live site */
+.hero-band.tone-n, .hero-band[class*="tone-"].clouds { background-color: #1e1b18; }
+/* rounded text boxes */
+main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { border-radius: 16px; }
+.ways .path::before { border-radius: 10px; }
+@media (max-width: 39.99rem) { main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { border-radius: 12px; } }
+
+/* bolder five element colours back, inside the calm boxes */
+.ways .path::before { border-bottom: 5px solid var(--el); }
+.ways .path h3, .ways .path h3 a { color: var(--el-deep); }
+.ways .way-links a { color: var(--el-deep); text-decoration-color: var(--el); text-decoration-thickness: 2px; }
+/* Five Element Rejuvenation: a full water-blue box */
+main .series-feature .wrap { background: var(--water); border-color: var(--water); color: #fff; }
+main .series-feature .wrap h2, main .series-feature .wrap p { color: #fff; }
+main .series-feature .wrap .eyebrow { color: #e8c27a; }
+main .series-feature .btn { background: #fff; border-color: #fff; color: var(--water); }
+main .series-feature .btn:hover { background: #e8c27a; border-color: #e8c27a; color: var(--water-deep); }
+main .series-feature .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+main .series-feature .btn.ghost:hover { background: #fff; color: var(--water); }
+main .series-feature .wrap a:not(.btn) { color: #fff; }
+/* each section's small label takes one element colour */
+main section.sand .eyebrow { color: var(--earth-deep); }
+main section.wash-g .eyebrow { color: var(--fire-deep); }
+main section.visit .eyebrow { color: var(--wood); }
+main section .eyebrow { font-weight: 600; }
+/* reviews: a coloured rule on each quote, in element order */
+.quotes blockquote:nth-child(3n+1) { border-left: 4px solid var(--wood); }
+.quotes blockquote:nth-child(3n+2) { border-left: 4px solid var(--fire); }
+.quotes blockquote:nth-child(3n) { border-left: 4px solid var(--water); }
+/* inner page title bands: each page in its element colour instead of all charcoal */
+.hero-band.tone-m { background-color: var(--wood-deep); }
+.hero-band.tone-c { background-color: var(--fire-deep); }
+.hero-band.tone-g { background-color: var(--earth-deep); }
+.hero-band.tone-l { background-color: var(--water); }
+/* the dark green of the wallpaper in the healing room (shoot 35-41) */
+:root { --wall: #2e4136; --wall-deep: #243429; }
+.deep-l, .cta { background-color: var(--wall); }
+.hero-band.tone-m { background-color: var(--wall); }
+.cta .btn { color: var(--wall); }
+.cta .btn.ghost:hover { color: var(--wall); }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--wall); }
+.ways .path:nth-child(1) { --el: var(--wall); --el-deep: var(--wall); }
+main section.series-feature .wrap { background: var(--water) !important; border-color: var(--water) !important; }
+.quotes blockquote { padding-left: 1.1rem; }
+/* paper shows through the boxes, and more paper around them */
+main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap {
+  background: rgba(248, 244, 235, .8);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  width: min(68rem, 100% - 2 * var(--gutter) - 4rem);
+}
+main section.sand .wrap, main section.wash-g .wrap, main section.proof-bar .wrap { background: rgba(246, 240, 226, .8); }
+@media (max-width: 39.99rem) { main section:not(.home-hero):not(.deep-l):not(.hero-band) .wrap, main .signup-band .wrap { width: calc(100% - 2rem); } }
+
+/* paper only in the header; the rest is plain warm paper colour, no boxes */
+body, .home-hero, .hh-panel, .sand, .wash-g, .signup-band, .proof-bar, main > section:not(.home-hero):not(.deep-l) { background-image: none !important; }
+.site-header { background-image: linear-gradient(rgba(236, 227, 207, .8), rgba(236, 227, 207, .8)), var(--washi); background-size: auto, 768px; }
+body, main > section:not(.home-hero):not(.deep-l):not(.sand):not(.wash-g):not(.proof-bar), .signup-band, .hh-panel { background-color: var(--paper); }
+.sand, .wash-g, .proof-bar { background-color: var(--straw); }
+main section:not(.home-hero):not(.deep-l):not(.hero-band):not(.series-feature) .wrap, main .signup-band .wrap {
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  width: min(72rem, 100% - 2 * var(--gutter));
+}
+
+/* the tatami edge sat over the Natural beauty dropdown: lift the dropdown above it */
+@media (min-width: 70.01rem) {
+  .nav .nav-group ul { z-index: 5; box-shadow: 0 10px 24px rgba(30, 27, 24, 0.12); }
+}
+
+/* "Trusted by" bar: the box comes back, in Behr Cracked Pepper with white text (his words) */
+main section.proof-bar .wrap {
+  background: var(--pepper) !important; color: #fff;
+  border-radius: 16px !important; padding: clamp(1.6rem, 3vw, 2.2rem) clamp(1.4rem, 4vw, 3rem) !important;
+  width: min(52rem, 100% - 2 * var(--gutter)) !important;
+}
+main section.proof-bar .pb-line, main section.proof-bar .pb-rating, main section.proof-bar .pb-rating a, main section.proof-bar .pb-rating a:hover { color: #fff; }
+main section.proof-bar .pb-rating a { text-decoration-color: rgba(255, 255, 255, .55); }
+main section.proof-bar .stars svg { fill: var(--earth); }
+main section.proof-bar :focus-visible { outline-color: #fff; }
+
+/* Green Tara mantra in gold under the header only (his Midjourney bands, redrawn with the real mantra
+   in Noto Serif Tibetan). Kept thin and muted so it never competes with the page. Footer and CTA keep the plain edge. */
+.site-header { margin-bottom: 26px; }
+.site-header::after { bottom: -26px; height: 26px; background: url("photos/look/heri-tara.png") left center / auto 26px repeat-x; }
+@media (max-width: 34rem) {
+  .site-header { margin-bottom: 22px; }
+  .site-header::after { bottom: -22px; height: 22px; background-size: auto 22px; }
+}
+
+/* "Trusted by": full-width Cracked Pepper banner like the original (his words), not a box */
+main section.proof-bar { background: var(--pepper) !important; padding-block: clamp(1.8rem, 3.5vw, 2.6rem) !important; }
+main section.proof-bar .wrap { background: transparent !important; border-radius: 0 !important; padding: 0 !important; width: min(72rem, 100% - 2 * var(--gutter)) !important; }
+
+/* Five Element Rejuvenation: a full-width water-blue band, edge to edge (his words: "expand ... to fill the page") */
+main section.series-feature { background: var(--water) !important; background-image: none !important; color: #fff; }
+main section.series-feature .wrap {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 0 !important; width: min(72rem, 100% - 2 * var(--gutter)) !important;
+}
+
+/* Reviews: paper cards in a sideways slider, each opened by one of the five element colours */
+.rv { position: relative; margin-top: clamp(1.2rem, 2.5vw, 1.8rem); }
+.rv-track {
+  display: flex; gap: clamp(1rem, 2vw, 1.5rem); overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0.25rem 0.1rem 1.25rem; scrollbar-width: thin; scrollbar-color: rgba(76, 77, 79, .35) transparent;
+  overscroll-behavior-x: contain;
+}
+.rv-track:focus-visible { outline: 2px solid var(--water); outline-offset: 4px; border-radius: 16px; }
+.rv-card {
+  --el: var(--wall); flex: 0 0 calc((100% - 2 * clamp(1rem, 2vw, 1.5rem)) / 3); scroll-snap-align: start;
+  margin: 0; display: flex; flex-direction: column; gap: 0.9rem;
+  background: #f8f3e7; border: 1px solid rgba(76, 77, 79, .12); border-top: 4px solid var(--el);
+  border-radius: 16px; padding: clamp(1.3rem, 2.4vw, 1.75rem);
+}
+.rv-el0 { --el: var(--wall); } .rv-el1 { --el: var(--fire); } .rv-el2 { --el: var(--earth); }
+.rv-el3 { --el: var(--metal); } .rv-el4 { --el: var(--water); }
+.rv-stars { display: inline-flex; gap: 0.15rem; }
+.rv-stars svg { width: 1rem; height: 1rem; fill: var(--earth); }
+.rv-card blockquote { margin: 0; padding: 0; border: 0 !important; flex: 1; }
+.rv-card blockquote p { margin: 0; max-width: none; font-family: var(--display); font-style: normal; font-weight: 400; font-size: 1.05rem; line-height: 1.6; color: var(--ink, #2b2a28); }
+.rv-card figcaption { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; font-size: 0.95rem; color: var(--pepper); }
+.rv-mark { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--el); color: #fff; font-family: var(--display); font-size: 1rem; }
+.rv-nav { display: none; justify-content: flex-end; gap: 0.6rem; margin-top: 0.4rem; }
+.rv.rv-js .rv-nav { display: flex; order: 2; }
+.rv.rv-js { display: flex; flex-direction: column; }
+.rv-nav button {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1.5px solid var(--pepper); background: transparent;
+  color: var(--pepper); font-size: 1.15rem; line-height: 1; cursor: pointer;
+}
+.rv-nav button:hover:not(:disabled) { background: var(--pepper); color: #fff; }
+.rv-nav button:disabled { opacity: .3; cursor: default; }
+.rv-nav button:focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+@media (max-width: 60rem) { .rv-card { flex-basis: calc((100% - clamp(1rem, 2vw, 1.5rem)) / 2); } }
+@media (max-width: 40rem) { .rv-card { flex-basis: 86%; } }
+main section.series-feature { padding-block: clamp(3.5rem, 6vw, 5rem) !important; }
+main section.series-feature .sf-grid { align-items: center; }
+/* long reviews: show the first lines, "Read more" opens the rest */
+.rv-card blockquote p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; line-clamp: 7; overflow: hidden; text-wrap: wrap; }
+.rv-card.rv-open blockquote p { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.rv-more { align-self: flex-start; margin-top: -0.4rem; padding: 0.3rem 0; border: 0; background: none; color: var(--water); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rv-more:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
+.rv-track { align-items: flex-start; }
+.rv-track { align-items: stretch; }
+.rv.rv-js .rv-track { scrollbar-width: none; }
+.rv.rv-js .rv-track::-webkit-scrollbar { display: none; }
+
+/* The clinic: its own colour after the paper newsletter band (straw, the tatami colour) */
+main section.visit { background-color: var(--straw) !important; background-image: none !important; }
+
+/* Oxblood and pink back (the site's original accents): oxblood for text links, pink for the clinic section */
+:root { --oxblood: #8b3a3a; --oxblood-deep: #732f2f; --pink: #ecd6cf; }
+main p a:not(.btn), main li a:not(.btn) { color: var(--oxblood); }
+main p a:not(.btn):hover, main li a:not(.btn):hover { color: var(--oxblood-deep); }
+main section.visit { background-color: var(--pink) !important; }
+main section.visit .eyebrow { color: var(--oxblood); }
+.ways .path h3 a, .ways .way-links a { color: var(--el-deep) !important; }
+.deep-l p a:not(.btn), .series-feature a:not(.btn), .proof-bar a, .home-hero a:not(.btn), .site-footer a { color: inherit; }
+
+/* Photos: one warm grade so clinic shots sit with the paper and lantern light, not clinical white */
+.ways .path::before { filter: sepia(.18) saturate(.92) contrast(1.04) brightness(.97); }
+.hh-photo img, .meet-photo img, .visit figure img, .hero-band.has-room::after { filter: sepia(.1) saturate(.95) contrast(1.03); }
+.ways .path::before { box-shadow: inset 0 0 0 1px rgba(30, 27, 24, .06); }
+
+/* Card illustration: ink and wash herb still life (Midjourney, his prompt) */
+.ways .path:nth-child(1) { --el-img: url("photos/look/way-herbs-ink.webp"); }
+.ways .path:nth-child(1)::before { filter: none; background-color: #e9e0cc; }
+
+/* Services narrower, Five Element band wider (his ask, Dec 26) */
+main section.sand[aria-labelledby="ways-h"] .wrap { width: min(62rem, 100% - 2 * var(--gutter)) !important; }
+main section.series-feature .wrap { width: min(84rem, 100% - 2 * var(--gutter)) !important; }
+
+/* All three service cards: matching ink and wash illustrations */
+.ways .path:nth-child(2) { --el-img: url("photos/look/way-tea-ink.webp"); }
+.ways .path:nth-child(3) { --el-img: url("photos/look/way-hair-ink.webp"); }
+.ways .path:nth-child(n)::before { filter: none; background-color: #e9e0cc; }
+
+/* Services: tighter bottom; reviews on the clinic's green wall so the two sections read apart */
+main section.sand[aria-labelledby="ways-h"] { padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem) !important; }
+main section.wash-g[aria-labelledby="reviews-h"] { background-color: var(--wall) !important; background-image: none !important; }
+main section.wash-g[aria-labelledby="reviews-h"] h2 { color: #fff; }
+main section.wash-g[aria-labelledby="reviews-h"] .eyebrow { color: #e8c27a; }
+main section.wash-g[aria-labelledby="reviews-h"] .rv-card { border-color: transparent; }
+main section.wash-g[aria-labelledby="reviews-h"] .rv-nav button { background: #f8f3e7; color: var(--wall); }
+
+/* Meet Roozbeh on gold (his ask) */
+main section.deep-l[aria-labelledby="meet-h"] { background-color: var(--earth) !important; background-image: none !important; color: #1e1b18; }
+main section.deep-l[aria-labelledby="meet-h"] h2, main section.deep-l[aria-labelledby="meet-h"] p { color: #1e1b18 !important; }
+main section.deep-l[aria-labelledby="meet-h"] .eyebrow { color: #5a3a12 !important; }
+
+/* Meet Roozbeh: serving tea photo (his pick) */
+main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo { max-width: 28rem; }
+main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo img { aspect-ratio: 4 / 5; border-radius: 16px; object-fit: cover; object-position: 60% 40%; }
+main section.deep-l[aria-labelledby="meet-h"] .split { align-items: center; }
+
+/* Front door photo smaller (his ask) */
+.visit-door { max-width: 18rem; }
+.visit-door img { aspect-ratio: 1 / 1; object-position: 35% 55%; border-radius: 12px; }
+
+/* Clinic section: small square door, short map, tighter section (his ask) */
+main section.visit { padding-block: clamp(2.5rem, 4.5vw, 3.5rem) !important; }
+.visit-door { width: 11rem; max-width: 11rem; margin: 0 0 .9rem; }
+.visit-door img { width: 11rem !important; height: 11rem !important; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 12px; }
+.visit .visit-map iframe { height: 15rem !important; min-height: 0 !important; }
+.visit .split { align-items: start; }
+
+/* Tara mantra band across the top of the Meet Roozbeh section (his ask) */
+main section.deep-l[aria-labelledby="meet-h"] { position: relative; padding-top: calc(clamp(3rem, 6vw, 5rem) + 28px) !important; }
+main section.deep-l[aria-labelledby="meet-h"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; background: url("photos/look/heri-tara.png") left center / auto 28px repeat-x; }
+
+/* Clinic: map only, beside the details (his ask) */
+.visit .visit-map iframe { height: 20rem !important; }
+.visit .split { align-items: center; }
+
+/* Closing call to action: white text needs a dark ground (was white on beige) */
+main section.cta, section.cta { background-color: var(--oxblood) !important; background-image: none !important; color: #fff; }
+section.cta h2, section.cta p { color: #fff !important; }
+section.cta .btn { background: #fff !important; border-color: #fff !important; color: var(--oxblood) !important; }
+section.cta .btn.ghost { background: transparent !important; color: #fff !important; border-color: #fff !important; }
+
+/* Book buttons in oxblood everywhere (his ask); closing section moves to the green wall so they still stand out */
+a.btn[href*="book-online"], a.btn[href*="/book"] { background: var(--oxblood) !important; border-color: var(--oxblood) !important; color: #fff !important; }
+a.btn[href*="book-online"]:hover, a.btn[href*="/book"]:hover { background: var(--oxblood-deep) !important; border-color: var(--oxblood-deep) !important; }
+main section.cta, section.cta { background-color: var(--wall) !important; }
+
+/* Services: bolder cards, each on its own element colour (his ask: "boring") */
+main section.sand[aria-labelledby="ways-h"] { background-color: var(--paper) !important; }
+.paths.ways { gap: clamp(1rem, 2vw, 1.5rem) !important; }
+.ways .path { position: relative; background: var(--el) !important; border-radius: 18px; padding: .9rem .9rem 1.6rem !important; color: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+.ways .path:nth-child(1) { --el: var(--wall); }
+.ways .path:nth-child(2) { --el: var(--fire); }
+.ways .path:nth-child(3) { --el: var(--water); }
+.ways .path::before { border-radius: 12px !important; border-bottom: 0 !important; margin-bottom: 1.3rem !important; }
+.ways .path h3, .paths .path:nth-child(n) h3 { color: #fff !important; padding-inline: .6rem; font-size: clamp(1.45rem, 2.1vw, 1.75rem); }
+.ways .path h3 a { color: #fff !important; text-decoration: none; }
+.ways .path h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.ways .path p { color: rgba(255,255,255,.9) !important; padding-inline: .6rem; }
+.ways .path h3::after { content: " \2192"; font-family: inherit; opacity: .8; }
+@media (hover: hover) { .ways .path:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(30,27,24,.18); } }
+@media (prefers-reduced-motion: reduce) { .ways .path { transition: none; } }
+.ways .path:focus-within { outline: 3px solid var(--earth); outline-offset: 3px; }
+
+/* Services wider so the pictures are bigger; Medicine Buddha mantra band across the top */
+main section.sand[aria-labelledby="ways-h"] .wrap { width: min(80rem, 100% - 2 * var(--gutter)) !important; }
+main section.sand[aria-labelledby="ways-h"] { position: relative; padding-top: calc(clamp(3rem, 6vw, 4.5rem) + 28px) !important; }
+main section.sand[aria-labelledby="ways-h"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; background: url("photos/look/heri-medicine-buddha.png") left center / auto 28px repeat-x; }
+.ways .path::before { aspect-ratio: 4 / 3 !important; }
+
+/* Newsletter pink */
+main section.signup-band, .signup-band { background-color: var(--pink) !important; background-image: none !important; }
+
+/* The clinic on Cracked Pepper */
+main section.visit { background-color: var(--pepper) !important; color: #fff; }
+main section.visit h2, main section.visit p, main section.visit li { color: #fff !important; }
+main section.visit .eyebrow { color: #e8c27a !important; }
+main section.visit a:not(.btn) { color: #f3d9cf !important; }
+
+/* Mantra placement, one of each: Tara across the header (protects the whole site),
+   Medicine Buddha over the healer in the Meet Roozbeh section; services band removed */
+main section.sand[aria-labelledby="ways-h"]::before { content: none !important; }
+main section.sand[aria-labelledby="ways-h"] { padding-top: clamp(3rem, 6vw, 4.5rem) !important; }
+main section.deep-l[aria-labelledby="meet-h"]::before { background-image: url("photos/look/heri-medicine-buddha.png") !important; }
+
+/* His colour picks: tea card dark blue, hair card black, newsletter oxblood */
+.ways .path:nth-child(2) { --el: var(--water-deep) !important; }
+.ways .path:nth-child(3) { --el: #1e1b18 !important; }
+main section.signup-band, .signup-band { background-color: var(--oxblood) !important; color: #fff; }
+.signup-band h2, .signup-band p, .signup-band label { color: #fff !important; }
+.signup-band a { color: #fff !important; }
+.signup-band button, .signup-band .btn { background: #1e1b18 !important; border-color: #1e1b18 !important; color: #fff !important; }
+.signup-band input[type="email"] { border-color: #fff !important; }
+
+/* Blog shows in the desktop menu too (his ask, Dec 26) */
+@media (min-width: 70.01rem) { .nav li.nav-menu-only { display: list-item !important; } }
+
+/* Service cards: real clinic photos for healing and tea (Dec 26) */
+.ways .path:nth-child(1) { --el-img: url("photos/look/way-acu-photo.webp") !important; }
+.ways .path:nth-child(2) { --el-img: url("photos/look/way-tea-photo.webp") !important; }
+.ways .path:nth-child(1)::before, .ways .path:nth-child(2)::before { background-color: transparent; }
+
+/* Healing card is the main offer: Medicine Buddha mantra as a thick band along its top, gold edge (his ask) */
+.ways .path:nth-child(1) {
+  background: url("photos/look/heri-medicine-buddha.png") center top / auto 46px repeat-x, var(--el) !important;
+  padding-top: calc(46px + .9rem) !important;
+  box-shadow: 0 0 0 4px var(--earth);
+}
+@media (hover: hover) { .ways .path:nth-child(1):hover { box-shadow: 0 0 0 4px var(--earth), 0 14px 30px rgba(30,27,24,.18); } }
+
+/* Meet Roozbeh: back to the Tara mantra over his section (his first ask) */
+main section.deep-l[aria-labelledby="meet-h"]::before { background-image: url("photos/look/heri-tara.png") !important; }
+
+/* Medicine Buddha band full width right under the Trusted banner (his ask); healing card keeps only its gold edge */
+main section.sand[aria-labelledby="ways-h"] { position: relative; padding-top: calc(clamp(2.5rem, 4.5vw, 3.75rem) + 40px) !important; }
+main section.sand[aria-labelledby="ways-h"]::before { content: "" !important; display: block !important; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: url("photos/look/heri-medicine-buddha.png") left center / auto 40px repeat-x; }
+.ways .path:nth-child(1) { background: var(--el) !important; padding-top: .9rem !important; }
+
+/* Facial and Hair: Ming lady (Chen Hongshou circle, after ancient masters; Cleveland Museum of Art, CC0) on a white card for metal (his ask) */
+.ways .path:nth-child(3) { --el-img: url("photos/look/way-hair-lady.webp") !important; --el: #f7f4ee !important; color: #1e1b18; box-shadow: inset 0 0 0 1px rgba(30,27,24,.12); }
+.ways .path:nth-child(3) h3, .ways .path:nth-child(3) h3 a { color: #1e1b18 !important; }
+.ways .path:nth-child(3) p { color: #3a3631 !important; }
+.ways .path:nth-child(3)::before { background-color: transparent; }
+
+/* Bigger cards with square pictures so the tea pour isn't cropped tight (his asks); healing card: Midjourney medicine scroll with Medicine Buddha, herbs and acupoints */
+main section.sand[aria-labelledby="ways-h"] .wrap { width: min(88rem, 100% - 2 * var(--gutter)) !important; }
+.ways .path::before { aspect-ratio: 1 / 1 !important; }
+.ways .path:nth-child(1) { --el-img: url("photos/look/way-acu-scroll.webp") !important; }
+.ways .path:nth-child(2) { --el-img: url("photos/look/way-tea-photo-sq.webp") !important; }
+.ways .path:nth-child(3) { --el-img: url("photos/look/way-hair-lady-sq.webp") !important; }
+
+/* Tea card black (water); hair card on washi paper with a gold border (his ask) */
+.ways .path:nth-child(2) { --el: #1e1b18 !important; }
+.ways .path:nth-child(3) { background: url("photos/look/washi.webp") center / 512px repeat, #efe6d2 !important; box-shadow: 0 0 0 4px var(--earth) !important; }
+@media (hover: hover) { .ways .path:nth-child(3):hover { box-shadow: 0 0 0 4px var(--earth), 0 14px 30px rgba(30,27,24,.18) !important; } }
+
+/* Phone header (his asks: logo too small, menu bigger than logo, too many Book buttons):
+   the bottom bar already has Book, so the header keeps only the logo and a small Menu button on one row */
+@media (max-width: 52rem) { .site-header .call-mobile { display: none !important; } }
+@media (max-width: 70rem) {
+  .site-header .menu-toggle { margin-left: auto !important; font-size: .9rem; padding: .35rem .85rem !important; min-height: 38px !important; border-width: 1.5px; border-radius: 999px; }
+}
+@media (max-width: 34rem) { .brand img { height: 72px; } }
+@media (max-width: 24rem) { .brand img { height: 64px; } }
+@media (max-width: 21rem) { .brand img { height: 54px; } }
+
+/* Phones have the Book and Text bar at the bottom, so the page drops its own general Book buttons (his ask).
+   Book buttons for one service (they open that service's booking) stay. */
+@media (max-width: 52rem) {
+  main a.btn[href$="book-online.html"], main a.btn[href="/book-online"], main a.btn[href$="/book-online"] { display: none !important; }
+  .home-hero .actions { display: none !important; }
+}
