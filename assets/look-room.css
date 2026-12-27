@@ -546,3 +546,10 @@ main section.deep-l[aria-labelledby="meet-h"] .split { align-items: center; }
 /* Front door photo smaller (his ask) */
 .visit-door { max-width: 18rem; }
 .visit-door img { aspect-ratio: 1 / 1; object-position: 35% 55%; border-radius: 12px; }
+
+/* Clinic section: small square door, short map, tighter section (his ask) */
+main section.visit { padding-block: clamp(2.5rem, 4.5vw, 3.5rem) !important; }
+.visit-door { width: 11rem; max-width: 11rem; margin: 0 0 .9rem; }
+.visit-door img { width: 11rem !important; height: 11rem !important; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 12px; }
+.visit .visit-map iframe { height: 15rem !important; min-height: 0 !important; }
+.visit .split { align-items: start; }

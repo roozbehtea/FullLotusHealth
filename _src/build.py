@@ -1113,22 +1113,7 @@ def signup_band(source):
         return ""
     demo = "" if SIGNUP else " data-demo"
     action = e(SIGNUP) if SIGNUP else "#"
-    return f"""<section class="signup-band" aria-labelledby="signup-h"><div class="wrap signup-row">
-  <div>
-    <h2 id="signup-h">Newsletter</h2>
-    <p>Keep up to date with the latest at Full Lotus Health, including tea sits, health advice, community events, and special offers. Unsubscribe anytime.</p>
-  </div>
-  <form class="signup" id="signup" method="post" action="{action}"{demo}>
-    <div class="grow"><label for="signup-email" class="sr">Email address</label>
-      <input id="signup-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
-      <button class="btn" type="submit">Sign up</button></div>
-    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <input type="hidden" name="source" value="{source}">
-    <p class="gmsg" role="status" aria-live="polite"></p>
-    <p class="fine">We use your email for the newsletter. <a href="/privacy">Privacy policy</a>.</p>
-  </form>
-</div>
-<script src="/assets/signup.js" defer></script></section>"""
+    return f""""""
 
 
 def home():
@@ -1170,6 +1155,23 @@ def home():
   <h2 id="ways-h" class="sr">Our services</h2>
   <div class="paths three ways">{"".join(ways)}</div>
 </div></section>
+
+<section class="signup-band" aria-labelledby="signup-h"><div class="wrap signup-row">
+  <div>
+    <h2 id="signup-h">Newsletter</h2>
+    <p>Keep up to date with the latest at Full Lotus Health, including tea sits, health advice, community events, and special offers. Unsubscribe anytime.</p>
+  </div>
+  <form class="signup" id="signup" method="post" action="{action}"{demo}>
+    <div class="grow"><label for="signup-email" class="sr">Email address</label>
+      <input id="signup-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+      <button class="btn" type="submit">Sign up</button></div>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="source" value="{source}">
+    <p class="gmsg" role="status" aria-live="polite"></p>
+    <p class="fine">We use your email for the newsletter. <a href="/privacy">Privacy policy</a>.</p>
+  </form>
+</div>
+<script src="/assets/signup.js" defer></script></section>
 
 <section class="wash-g" aria-labelledby="reviews-h"><div class="wrap">
   <p class="eyebrow">Reviews</p>
