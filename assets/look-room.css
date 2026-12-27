@@ -519,3 +519,8 @@ main section.visit .eyebrow { color: var(--oxblood); }
 /* Services narrower, Five Element band wider (his ask, Dec 26) */
 main section.sand[aria-labelledby="ways-h"] .wrap { width: min(62rem, 100% - 2 * var(--gutter)) !important; }
 main section.series-feature .wrap { width: min(84rem, 100% - 2 * var(--gutter)) !important; }
+
+/* All three service cards: matching ink and wash illustrations */
+.ways .path:nth-child(2) { --el-img: url("photos/look/way-tea-ink.webp"); }
+.ways .path:nth-child(3) { --el-img: url("photos/look/way-hair-ink.webp"); }
+.ways .path:nth-child(n)::before { filter: none; background-color: #e9e0cc; }
