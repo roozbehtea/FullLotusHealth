@@ -610,3 +610,12 @@ main section.visit a:not(.btn) { color: #f3d9cf !important; }
 main section.sand[aria-labelledby="ways-h"]::before { content: none !important; }
 main section.sand[aria-labelledby="ways-h"] { padding-top: clamp(3rem, 6vw, 4.5rem) !important; }
 main section.deep-l[aria-labelledby="meet-h"]::before { background-image: url("photos/look/heri-medicine-buddha.png") !important; }
+
+/* His colour picks: tea card dark blue, hair card black, newsletter oxblood */
+.ways .path:nth-child(2) { --el: var(--water-deep) !important; }
+.ways .path:nth-child(3) { --el: #1e1b18 !important; }
+main section.signup-band, .signup-band { background-color: var(--oxblood) !important; color: #fff; }
+.signup-band h2, .signup-band p, .signup-band label { color: #fff !important; }
+.signup-band a { color: #fff !important; }
+.signup-band button, .signup-band .btn { background: #1e1b18 !important; border-color: #1e1b18 !important; color: #fff !important; }
+.signup-band input[type="email"] { border-color: #fff !important; }
