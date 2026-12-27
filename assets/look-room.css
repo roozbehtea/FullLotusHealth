@@ -524,3 +524,11 @@ main section.series-feature .wrap { width: min(84rem, 100% - 2 * var(--gutter)) 
 .ways .path:nth-child(2) { --el-img: url("photos/look/way-tea-ink.webp"); }
 .ways .path:nth-child(3) { --el-img: url("photos/look/way-hair-ink.webp"); }
 .ways .path:nth-child(n)::before { filter: none; background-color: #e9e0cc; }
+
+/* Services: tighter bottom; reviews on the clinic's green wall so the two sections read apart */
+main section.sand[aria-labelledby="ways-h"] { padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem) !important; }
+main section.wash-g[aria-labelledby="reviews-h"] { background-color: var(--wall) !important; background-image: none !important; }
+main section.wash-g[aria-labelledby="reviews-h"] h2 { color: #fff; }
+main section.wash-g[aria-labelledby="reviews-h"] .eyebrow { color: #e8c27a; }
+main section.wash-g[aria-labelledby="reviews-h"] .rv-card { border-color: transparent; }
+main section.wash-g[aria-labelledby="reviews-h"] .rv-nav button { background: #f8f3e7; color: var(--wall); }
