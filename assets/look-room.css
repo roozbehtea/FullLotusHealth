@@ -553,3 +553,7 @@ main section.visit { padding-block: clamp(2.5rem, 4.5vw, 3.5rem) !important; }
 .visit-door img { width: 11rem !important; height: 11rem !important; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 12px; }
 .visit .visit-map iframe { height: 15rem !important; min-height: 0 !important; }
 .visit .split { align-items: start; }
+
+/* Tara mantra band across the top of the Meet Roozbeh section (his ask) */
+main section.deep-l[aria-labelledby="meet-h"] { position: relative; padding-top: calc(clamp(3rem, 6vw, 5rem) + 28px) !important; }
+main section.deep-l[aria-labelledby="meet-h"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; background: url("photos/look/heri-tara.png") left center / auto 28px repeat-x; }
