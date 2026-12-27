@@ -622,3 +622,19 @@ main section.signup-band, .signup-band { background-color: var(--oxblood) !impor
 
 /* Blog shows in the desktop menu too (his ask, Dec 26) */
 @media (min-width: 70.01rem) { .nav li.nav-menu-only { display: list-item !important; } }
+
+/* Service cards: real clinic photos for healing and tea (Dec 26) */
+.ways .path:nth-child(1) { --el-img: url("photos/look/way-acu-photo.webp") !important; }
+.ways .path:nth-child(2) { --el-img: url("photos/look/way-tea-photo.webp") !important; }
+.ways .path:nth-child(1)::before, .ways .path:nth-child(2)::before { background-color: transparent; }
+
+/* Healing card is the main offer: Medicine Buddha mantra as a thick band along its top, gold edge (his ask) */
+.ways .path:nth-child(1) {
+  background: url("photos/look/heri-medicine-buddha.png") center top / auto 46px repeat-x, var(--el) !important;
+  padding-top: calc(46px + .9rem) !important;
+  box-shadow: 0 0 0 4px var(--earth);
+}
+@media (hover: hover) { .ways .path:nth-child(1):hover { box-shadow: 0 0 0 4px var(--earth), 0 14px 30px rgba(30,27,24,.18); } }
+
+/* Meet Roozbeh: back to the Tara mantra over his section (his first ask) */
+main section.deep-l[aria-labelledby="meet-h"]::before { background-image: url("photos/look/heri-tara.png") !important; }
