@@ -661,3 +661,13 @@ main section.sand[aria-labelledby="ways-h"] .wrap { width: min(88rem, 100% - 2 *
 .ways .path:nth-child(2) { --el: #1e1b18 !important; }
 .ways .path:nth-child(3) { background: url("photos/look/washi.webp") center / 512px repeat, #efe6d2 !important; box-shadow: 0 0 0 4px var(--earth) !important; }
 @media (hover: hover) { .ways .path:nth-child(3):hover { box-shadow: 0 0 0 4px var(--earth), 0 14px 30px rgba(30,27,24,.18) !important; } }
+
+/* Phone header (his asks: logo too small, menu bigger than logo, too many Book buttons):
+   the bottom bar already has Book, so the header keeps only the logo and a small Menu button on one row */
+@media (max-width: 70rem) {
+  .site-header .call-mobile { display: none !important; }
+  .site-header .menu-toggle { margin-left: auto !important; font-size: .9rem; padding: .35rem .85rem !important; min-height: 38px !important; border-width: 1.5px; border-radius: 999px; }
+}
+@media (max-width: 34rem) { .brand img { height: 72px; } }
+@media (max-width: 24rem) { .brand img { height: 64px; } }
+@media (max-width: 21rem) { .brand img { height: 54px; } }
