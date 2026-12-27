@@ -557,3 +557,7 @@ main section.visit { padding-block: clamp(2.5rem, 4.5vw, 3.5rem) !important; }
 /* Tara mantra band across the top of the Meet Roozbeh section (his ask) */
 main section.deep-l[aria-labelledby="meet-h"] { position: relative; padding-top: calc(clamp(3rem, 6vw, 5rem) + 28px) !important; }
 main section.deep-l[aria-labelledby="meet-h"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; background: url("photos/look/heri-tara.png") left center / auto 28px repeat-x; }
+
+/* Clinic: map only, beside the details (his ask) */
+.visit .visit-map iframe { height: 20rem !important; }
+.visit .split { align-items: center; }
