@@ -604,3 +604,9 @@ main section.visit { background-color: var(--pepper) !important; color: #fff; }
 main section.visit h2, main section.visit p, main section.visit li { color: #fff !important; }
 main section.visit .eyebrow { color: #e8c27a !important; }
 main section.visit a:not(.btn) { color: #f3d9cf !important; }
+
+/* Mantra placement, one of each: Tara across the header (protects the whole site),
+   Medicine Buddha over the healer in the Meet Roozbeh section; services band removed */
+main section.sand[aria-labelledby="ways-h"]::before { content: none !important; }
+main section.sand[aria-labelledby="ways-h"] { padding-top: clamp(3rem, 6vw, 4.5rem) !important; }
+main section.deep-l[aria-labelledby="meet-h"]::before { background-image: url("photos/look/heri-medicine-buddha.png") !important; }
