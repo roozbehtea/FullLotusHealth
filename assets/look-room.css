@@ -664,10 +664,17 @@ main section.sand[aria-labelledby="ways-h"] .wrap { width: min(88rem, 100% - 2 *
 
 /* Phone header (his asks: logo too small, menu bigger than logo, too many Book buttons):
    the bottom bar already has Book, so the header keeps only the logo and a small Menu button on one row */
+@media (max-width: 52rem) { .site-header .call-mobile { display: none !important; } }
 @media (max-width: 70rem) {
-  .site-header .call-mobile { display: none !important; }
   .site-header .menu-toggle { margin-left: auto !important; font-size: .9rem; padding: .35rem .85rem !important; min-height: 38px !important; border-width: 1.5px; border-radius: 999px; }
 }
 @media (max-width: 34rem) { .brand img { height: 72px; } }
 @media (max-width: 24rem) { .brand img { height: 64px; } }
 @media (max-width: 21rem) { .brand img { height: 54px; } }
+
+/* Phones have the Book and Text bar at the bottom, so the page drops its own general Book buttons (his ask).
+   Book buttons for one service (they open that service's booking) stay. */
+@media (max-width: 52rem) {
+  main a.btn[href$="book-online.html"], main a.btn[href="/book-online"], main a.btn[href$="/book-online"] { display: none !important; }
+  .home-hero .actions { display: none !important; }
+}
