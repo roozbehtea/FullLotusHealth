@@ -678,3 +678,7 @@ main section.sand[aria-labelledby="ways-h"] .wrap { width: min(88rem, 100% - 2 *
   main a.btn[href$="book-online.html"], main a.btn[href="/book-online"], main a.btn[href$="/book-online"] { display: none !important; }
   .home-hero .actions { display: none !important; }
 }
+
+/* No Tara band under the header (his ask, Dec 26): a thin line keeps the header apart from the page */
+.site-header, .site-header:is(*) { margin-bottom: 0 !important; box-shadow: 0 1px 0 #d6cbb2 !important; }
+.site-header::after { content: none !important; display: none !important; }
