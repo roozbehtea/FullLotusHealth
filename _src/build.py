@@ -1171,13 +1171,6 @@ def home():
   <div class="paths three ways">{"".join(ways)}</div>
 </div></section>
 
-<section class="series-feature" aria-labelledby="sf-h"><div class="wrap sf-grid">
-  <div><p class="eyebrow">New: Full Lotus Skin</p><h2 id="sf-h">{e(SERIES)}</h2>
-  <p>A journey of rejuvenation through the five elements of Chinese medicine: five sessions, each led by one element, with red light therapy included. {e(series_offers())}.</p>
-  <p class="g-actions"><a class="btn" href="/five-element-rejuvenation">Explore the journey</a><a class="btn ghost" href="sms:{PHONE_TEL}">Text a question</a></p></div>
-  <div class="el-dots" aria-hidden="true">{"".join(f'<img src="/assets/photos/elements/{k}.jpg"{srcset("elements/" + k, "10rem")} alt="" width="300" height="300" loading="lazy">' for k in ("wood", "fire", "earth", "metal", "water"))}</div>
-</div></section>
-
 <section class="wash-g" aria-labelledby="reviews-h"><div class="wrap">
   <p class="eyebrow">Reviews</p>
   <h2 id="reviews-h">What patients say</h2>
