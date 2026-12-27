@@ -656,3 +656,8 @@ main section.sand[aria-labelledby="ways-h"] .wrap { width: min(88rem, 100% - 2 *
 .ways .path:nth-child(1) { --el-img: url("photos/look/way-acu-scroll.webp") !important; }
 .ways .path:nth-child(2) { --el-img: url("photos/look/way-tea-photo-sq.webp") !important; }
 .ways .path:nth-child(3) { --el-img: url("photos/look/way-hair-lady-sq.webp") !important; }
+
+/* Tea card black (water); hair card on washi paper with a gold border (his ask) */
+.ways .path:nth-child(2) { --el: #1e1b18 !important; }
+.ways .path:nth-child(3) { background: url("photos/look/washi.webp") center / 512px repeat, #efe6d2 !important; box-shadow: 0 0 0 4px var(--earth) !important; }
+@media (hover: hover) { .ways .path:nth-child(3):hover { box-shadow: 0 0 0 4px var(--earth), 0 14px 30px rgba(30,27,24,.18) !important; } }
