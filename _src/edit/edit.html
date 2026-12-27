@@ -94,6 +94,15 @@ button:disabled { opacity: .5; cursor: default; }
 /* added with the bigger editor */
 .bar { gap: .4rem; } .bar button { padding: .38rem .62rem; font-size: .9rem; } .bar select { max-width: 17rem; flex: 1 1 11rem; }
 #sel.block { outline: 2px solid #a8843e; outline-offset: 2px; }
+.edge { position: absolute; z-index: 9; height: 14px; cursor: ns-resize; display: flex; justify-content: center; align-items: center; touch-action: none; }
+.edge::before { content: ""; width: 56px; height: 8px; border-radius: 6px; background: #a8843e; box-shadow: 0 0 0 2px #fff; }
+.edge:hover::before { background: #7d5a17; }
+#grip { position: absolute; z-index: 10; padding: .2rem .5rem; border-radius: 6px; background: #a8843e; color: #fff; font-size: .8rem; font-weight: 600; cursor: grab; touch-action: none; user-select: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+#grip:active { cursor: grabbing; }
+#drop-line { position: absolute; z-index: 9; background: var(--lapis); border-radius: 3px; pointer-events: none; }
+.sp-row { display: grid; grid-template-columns: 9.5rem 1fr 4.2rem; gap: .5rem; align-items: center; margin: .35rem 0; }
+.sp-row output { font-size: .85rem; color: var(--muted); text-align: right; }
+.edge-tip { position: absolute; z-index: 11; background: var(--ink); color: var(--paper); font-size: .8rem; padding: .2rem .45rem; border-radius: 6px; pointer-events: none; white-space: nowrap; }
 #tools .tag { color: #e7cf9c; font-size: .8rem; padding: .35rem .4rem; align-self: center; }
 .panel.wide { width: min(58rem, 100%); }
 .tabs { display: flex; gap: .4rem; margin: 0 0 1rem; flex-wrap: wrap; }
@@ -156,15 +165,16 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     <p>Sign in with your GitHub key to change fulllotushealth.com. The key stays in this browser, so you only do this once on each browser.</p>
     <form id="signin-form" autocomplete="off">
       <label for="key">GitHub key</label>
-      <input id="key" type="password" spellcheck="false" autocomplete="off" placeholder="github_pat_…" required>
-      <div class="row"><button class="primary" type="submit">Sign in</button><span id="signin-msg" aria-live="polite"></span></div>
+      <input id="key" type="password" spellcheck="false" autocomplete="off" placeholder="github_pat_…">
+      <div class="row"><button class="primary" type="submit">Sign in</button><button type="button" id="signin-retry" hidden>Check again</button></div>
+      <p id="signin-msg" aria-live="polite"></p>
     </form>
     <details>
       <summary>How to make a key (once)</summary>
       <ol>
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, Fine-grained token</a>, signed in as roozbehtea.</li>
         <li>Name it "Website editor" and pick the longest expiration, or No expiration if it's offered.</li>
-        <li>Under Repository access choose <b>Only select repositories</b> and pick <b>fulllotushealth</b>.</li>
+        <li>Under Repository access choose <b>Only select repositories</b> and pick <b>FullLotusHealth</b> (not fulllotushealth-edit).</li>
         <li>Under Permissions, Repository permissions, set <b>Contents</b> to <b>Read and write</b>. Leave everything else as it is.</li>
         <li>Press Generate token, copy it, and paste it above.</li>
       </ol>
@@ -192,6 +202,11 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     <iframe id="frame" title="Page being edited"></iframe>
     <div id="hover" hidden></div>
     <div id="sel" hidden></div>
+    <div class="edge" id="edge-top" hidden title="Drag to change the space above"></div>
+    <div class="edge" id="edge-bot" hidden title="Drag to change the space below"></div>
+    <div class="edge-tip" id="edge-tip" hidden></div>
+    <div id="grip" hidden title="Drag to move this">⠿ Drag to move</div>
+    <div id="drop-line" hidden></div>
     <div id="tools" hidden role="toolbar" aria-label="Edit tools"></div>
     <div id="status" class="status" hidden role="status" aria-live="polite"></div>
   </div>
@@ -265,7 +280,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   var API = window.EDIT_API || "https://api.github.com";
   var KEY_STORE = "flh-edit-key", PENDING_STORE = "flh-edit-pending", POST_STORE = "flh-edit-post";
   var TEXT_TAGS = { H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, P: 1, LI: 1, BLOCKQUOTE: 1, FIGCAPTION: 1, DT: 1, DD: 1, TD: 1, TH: 1, SUMMARY: 1, CAPTION: 1, LABEL: 1 };
-  var INLINE_TAGS = { A: 1, BUTTON: 1, SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, SMALL: 1 };
+  var INLINE_TAGS = { A: 1, BUTTON: 1, SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, SMALL: 1, CITE: 1, Q: 1, TIME: 1, MARK: 1, ABBR: 1, U: 1, S: 1, SUB: 1, SUP: 1, ADDRESS: 1 };
   var BLOCK_INSIDE = "p,div,section,article,ul,ol,dl,table,h1,h2,h3,h4,h5,h6,figure,form,blockquote,header,footer,nav,details";
   var NOT_ANCHOR = { LI: 1, DT: 1, DD: 1, TD: 1, TH: 1, TR: 1, SUMMARY: 1, CAPTION: 1, FIGCAPTION: 1, A: 1, SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, SMALL: 1, LABEL: 1, BUTTON: 1 };
   var BLOCKS = { SECTION: "Section", DIV: "Box", ARTICLE: "Box", ASIDE: "Box", FIGURE: "Photo", UL: "List", OL: "List", DL: "List", DETAILS: "Question", FORM: "Form", BLOCKQUOTE: "Quote", TABLE: "Table", P: "Paragraph", VIDEO: "Video", H1: "Heading", H2: "Heading", H3: "Heading", H4: "Heading", LI: "List item", NAV: "Box", HEADER: "Box" };
@@ -381,9 +396,11 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
       throw err;
     });
   }
+  var CANT_SAVE = "This key can sign in but can't save changes to the website. On GitHub, open the key, add FullLotusHealth under Repository access, and set Contents to Read and write. Then press Check again.";
   function ghError(err, fallback) {
+    if (err && err.status === 404) return CANT_SAVE.replace(" Then press Check again.", " Your changes stay here until then.");
     if (err && err.status === 401) return "GitHub stopped accepting the key. Sign out and in again.";
-    if (err && err.status === 403) return "This key isn't allowed to change the website. Make a key with Contents set to Read and write.";
+    if (err && err.status === 403) return CANT_SAVE.replace(" Then press Check again.", " Your changes stay here until then.");
     return (err && err.message) || fallback || "That didn't work. Your work is still here; try again in a minute.";
   }
 
@@ -393,7 +410,12 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
       var user = res[0], repo = res[1];
       if (user.login.toLowerCase() !== OWNER) throw new Error("This key belongs to " + user.login + ", not " + OWNER + ".");
       if (repo.permissions && repo.permissions.push === false) throw new Error("This key can't change the website.");
-      return true;
+      // A key can read this public repository without being allowed to save to it, so try a harmless save:
+      // an empty file object that nothing points to (always the same one, so it adds nothing new)
+      return gh("POST", R + "/git/blobs", { content: "", encoding: "utf-8" }).then(function () { return true; }, function (r) {
+        if (r && (r.status === 403 || r.status === 404)) { var e = new Error(CANT_SAVE); e.cantSave = true; throw e; }
+        throw new Error("Couldn't reach GitHub just now. Try again in a minute.");
+      });
     }, function (r) {
       throw new Error(r && r.status === 401 ? "GitHub didn't accept this key. Check that you copied all of it." : "Couldn't reach GitHub just now. Try again in a minute.");
     });
@@ -621,7 +643,8 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     // photos, GIFs and videos not yet published show from this browser
     out = out.replace(/(url\(|src=")\/assets\/(?:photos|video)\/(hand-[a-z0-9]+)(?:-\d+)?\.(?:jpg|webp|gif|mp4|webm|mov)/g, function (all, pre, name) { return blobUrls[name] ? pre + blobUrls[name] : all; });
     var style = "<style>[contenteditable]{outline:none;caret-color:#8b3a3a}" +
-      ".sticky-cta,.flh-chat{display:none!important}a,summary,button,label{cursor:text}.video-embed iframe{pointer-events:none}</style>";
+      ".sticky-cta,.flh-chat{display:none!important}a,summary,button,label{cursor:text}.video-embed iframe{pointer-events:none}" +
+      "main *::before,main *::after{pointer-events:none!important}</style>";   // a card whose link covers it (a::after over the whole card) shouldn't hide its words
     return out.replace(/<head>/i, '<head><base href="' + ORIGIN + path.replace(/[^/]*$/, "") + '">' + style);
   }
   function mine(path) { return pending.filter(function (e) { return e.page === path || e.page === "*"; }); }
@@ -693,6 +716,8 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   function target(node, wholeBox) {
     if (!node || node.nodeType !== 1) node = node && node.parentElement;
     if (!node || !current || !current.doc) return null;
+    var band = node.closest(".mantra-band");
+    if (band) return band;
     var vid = node.closest(".video-embed,video");
     if (vid) return vid.closest(".site-header,.site-footer") ? null : vid;
     if (wholeBox) return blockOf(node);
@@ -769,7 +794,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   function reposition() {
     var el = editing ? editing.el : picked || block;
     $("sel").className = block && !editing && !picked ? "block" : "";
-    box($("sel"), el); placeTools(el); box($("hover"), null);
+    box($("sel"), el); placeTools(el); box($("hover"), null); placeEdges(); placeGrip();
   }
 
   function tools(buttons) {
@@ -789,18 +814,19 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     if (editing && el === editing.el) return;
     finishEditing();
     if (!el) { var bx = boxAt(ev.target); if (bx) pickBlock(bx); else pick(null); return; }
-    if (ev.altKey || el.tagName === "VIDEO" || (el.classList && el.classList.contains("video-embed"))) { pickBlock(el); return; }
+    if (ev.altKey || el.tagName === "VIDEO" || (el.classList && (el.classList.contains("video-embed") || el.classList.contains("mantra-band")))) { pickBlock(el); return; }
     if (el.tagName === "IMG") { pick(el); return; }
     startEditing(el, ev.clientX, ev.clientY);
   }
 
   function pick(el) {
     picked = el; block = null;
-    if (!el) { $("sel").hidden = true; $("tools").hidden = true; return; }
+    if (!el) { $("sel").hidden = true; hideExtras(); $("tools").hidden = true; return; }
     tools([
       ["Replace photo", function () { choosePhoto(function (p) { askAlt(p, el.getAttribute("alt") || "", function (alt) { replacePhoto(el, p, alt); }); }); }],
       ["Crop or turn", function () { cropExisting(el); }],
       ["Describe photo", function () { editAlt(el); }],
+      ["Border", function () { border(el); }],
       ["Add below", function () { addBelow(anchorFor(el)); }],
       ["Select whole box", function () { pickBlock(blockOf(el, true)); }],
       ["Remove photo", function () { removeEl(el.closest("figure.photo") || el); }, "danger"],
@@ -812,14 +838,17 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   /* ---------- sections and boxes ---------- */
   function pickBlock(el) {
     finishEditing(); picked = null; block = el;
-    if (!el) { block = null; $("sel").hidden = true; $("tools").hidden = true; show("Sections can be moved, copied or coloured in the page itself, not in the menu or footer.", true); return; }
-    var name = el.classList.contains("video-embed") ? "Video" : el.tagName === "LI" && hasBlockInside(el) ? "Card" : (BLOCKS[el.tagName] || "Box");
+    if (!el) { block = null; $("sel").hidden = true; hideExtras(); $("tools").hidden = true; show("Sections can be moved, copied or coloured in the page itself, not in the menu or footer.", true); return; }
+    var isBand = el.classList.contains("mantra-band");
+    var name = isBand ? "Mantra band" : el.classList.contains("video-embed") ? "Video" : el.tagName === "LI" && hasBlockInside(el) ? "Card" : (BLOCKS[el.tagName] || "Box");
     var list = [["#" + name]];
-    var up = blockOf(el, true);
+    var up = isBand ? null : blockOf(el, true);
     if (up) list.push(["Bigger", function () { pickBlock(up); }]);
     list.push(["Move up", function () { moveBlock(el, -1); }], ["Move down", function () { moveBlock(el, 1); }], ["Copy", function () { copyBlock(el); }]);
-    if (!/^(VIDEO|FIGURE|P|H1|H2|H3|H4)$/.test(el.tagName) && !(el.tagName === "LI" && !hasBlockInside(el)) && !el.classList.contains("video-embed")) list.push(["Background", function () { background(el); }]);
-    list.push(["Add below", function () { addBelow(el); }], ["Remove", function () { removeEl(el); }, "danger"], ["Close", function () { pickBlock(null); $("sel").hidden = true; $("tools").hidden = true; }]);
+    if (isBand) list.push(["Band settings", function () { bandSettings(el); }]);
+    else if (!/^(VIDEO|FIGURE|P|H1|H2|H3|H4)$/.test(el.tagName) && !(el.tagName === "LI" && !hasBlockInside(el)) && !el.classList.contains("video-embed")) list.push(["Background", function () { background(el); }], ["Border", function () { border(el); }]);
+    if (!isBand) list.push(["Size and spacing", function () { spacing(el); }]);
+    list.push(["Add below", function () { addBelow(el); }], ["Remove", function () { removeEl(el); }, "danger"], ["Close", function () { pickBlock(null); $("sel").hidden = true; hideExtras(); $("tools").hidden = true; }]);
     tools(list); reposition();
   }
   function prevEl(el) { var s = el.previousElementSibling; while (s && /^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(s.tagName)) s = s.previousElementSibling; return s; }
@@ -862,7 +891,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   function addBelow(anchor) {
     if (!anchor || anchor.closest(".site-header,.site-footer")) { show("New things can't go in the menu or footer.", true); return; }
     var opts = [["text", "Paragraph", "Plain words"], ["h2", "Heading", "A section title"], ["h3", "Small heading", "A smaller title"], ["list", "Bullet list", "Points in a list"],
-      ["button", "Button", "Book, text us, a page"], ["photo", "Photo", "Or a GIF"], ["video", "Video", "YouTube, Vimeo or a file"]];
+      ["button", "Button", "Book, text us, a page"], ["photo", "Photo", "Or a GIF"], ["video", "Video", "YouTube, Vimeo or a file"], ["band", "Mantra band", "Medicine Buddha or Tara"]];
     modal("<h2 id='modal-h'>Add below</h2><div class='choices'>" + opts.map(function (o) { return "<button type='button' data-k='" + o[0] + "'>" + o[1] + "<small>" + o[2] + "</small></button>"; }).join("") +
       "</div><div class='row'><button type='button' data-no>Cancel</button></div>");
     topBox().querySelectorAll("[data-k]").forEach(function (b) {
@@ -871,6 +900,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
         if (k === "photo") return addPhotoBelow(anchor);
         if (k === "video") return addVideo(anchor);
         if (k === "button") return addButton(anchor);
+        if (k === "band") return addBand(anchor);
         var html = k === "text" ? "<p>New paragraph. Click here to write.</p>" : k === "h2" ? "<h2>New heading</h2>" : k === "h3" ? "<h3>New small heading</h3>" : "<ul class=\"checks\"><li>First point</li></ul>";
         insertAndEdit(anchor, html, k === "list" ? "Added a list" : k === "text" ? "Added words" : "Added a heading");
       };
@@ -1055,17 +1085,240 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     box2.querySelector("#m-fade").oninput = function () { state.fade = +this.value; box2.querySelector("#m-fade-n").textContent = this.value + "%"; preview(); };
     box2.querySelectorAll("input[name=m-w]").forEach(function (r) { r.onchange = function () { state.words = r.value; preview(); }; });
   }
+  /* ---------- mantra bands ---------- */
+  var BAND_SIZES = [["band-s", "Thin"], ["band-m", "Medium"], ["band-l", "Thick"], ["band-xl", "Extra thick"]];
+  var BAND_KINDS = [["band-mb", "Medicine Buddha"], ["band-tara", "Green Tara"]];
+  function bandHtml(kind, size, bg) {
+    return '<div class="mantra-band ' + kind + " " + size + '" aria-hidden="true"' + (bg ? ' style="background-color:' + escHtml(bg) + '"' : "") + '><span class="sr-only">Mantra band</span></div>';
+  }
+  function topLevel(el) { var x = el; while (x && x.parentElement && x.parentElement.tagName !== "MAIN" && x.parentElement !== current.doc.body) x = x.parentElement; return x && x.parentElement && x.parentElement.tagName === "MAIN" ? x : el; }
+  function addBand(anchor) {
+    var after = topLevel(anchor), loc = locate(after);
+    push(Object.assign({ kind: "insert", html: bandHtml("band-mb", "band-m", ""), label: "Added a mantra band" }, loc)); savePending();
+    refresh(true, function () { var a = domFind(loc), b = a && nextEl(a); if (b) { pickBlock(b); bandSettings(b); } });
+  }
+  function bandSettings(el) {
+    var loc = locate(el), cls = el.getAttribute("class") || "", style = el.getAttribute("style") || "";
+    var kind = (BAND_KINDS.filter(function (k) { return cls.indexOf(k[0]) >= 0; })[0] || BAND_KINDS[0])[0];
+    var size = (BAND_SIZES.filter(function (k) { return new RegExp("\\b" + k[0] + "\\b").test(cls); })[0] || BAND_SIZES[1])[0];
+    var bgNow = (/background-color:\s*([^;]+)/.exec(style) || [])[1] || "";
+    var near = function (sib) { if (!sib) return ""; var c = current.doc.defaultView.getComputedStyle(sib).backgroundColor; return c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent" ? c : ""; };
+    var below = near(nextEl(el)), above = near(prevEl(el));
+    var box2 = modal("<h2 id='modal-h'>Mantra band</h2>" +
+      "<label class='l'>Mantra</label><div class='radios'>" + BAND_KINDS.map(function (k) { return "<label><input type='radio' name='m-bk' value='" + k[0] + "'" + (k[0] === kind ? " checked" : "") + "> " + k[1] + "</label>"; }).join("") + "</div>" +
+      "<label class='l'>Size</label><div class='radios'>" + BAND_SIZES.map(function (k) { return "<label><input type='radio' name='m-bs' value='" + k[0] + "'" + (k[0] === size ? " checked" : "") + "> " + k[1] + "</label>"; }).join("") + "</div>" +
+      "<label class='l'>Behind the mantra</label><div class='radios'><label><input type='radio' name='m-bb' value=''" + (!bgNow ? " checked" : "") + "> The page's paper</label>" +
+      (below ? "<label><input type='radio' name='m-bb' value='" + below + "'" + (bgNow && bgNow === below ? " checked" : "") + "> The colour of the section below <span style='display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:-2px;background:" + below + "'></span></label>" : "") +
+      (above && above !== below ? "<label><input type='radio' name='m-bb' value='" + above + "'> The colour of the section above <span style='display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:-2px;background:" + above + "'></span></label>" : "") +
+      (bgNow && bgNow !== below && bgNow !== above ? "<label><input type='radio' name='m-bb' value='" + escHtml(bgNow) + "' checked> As it is now</label>" : "") +
+      "</div><p class='note'>To move the band, use Move up and Move down. Remove takes it off the page.</p>" +
+      "<div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Keep</button></div>",
+      function (b) {
+        restore();
+        var a = attrsNow(b);
+        if (a.class === cls && a.style === style) return;
+        push(Object.assign({ kind: "attrs", attrs: { class: a.class, style: a.style || null }, label: "Mantra band changed" }, loc));
+        savePending(); refresh(true); show("Band kept. Publish when you're ready.", false, 2500);
+      }, restore);
+    function attrsNow(b) {
+      var k = b.querySelector("input[name=m-bk]:checked").value, z = b.querySelector("input[name=m-bs]:checked").value, g = b.querySelector("input[name=m-bb]:checked").value;
+      var rest = cls.split(/\s+/).filter(function (c) { return c && c !== "mantra-band" && !/^band-/.test(c); });
+      return { class: ["mantra-band", k, z].concat(rest).join(" "), style: stripBg(style) + (g ? (stripBg(style) ? ";" : "") + "background-color:" + g : "") };
+    }
+    function preview() { var a = attrsNow(box2); el.setAttribute("class", a.class); if (a.style) el.setAttribute("style", a.style); else el.removeAttribute("style"); ensureEditorCss(); reposition(); }
+    function restore() { el.setAttribute("class", cls); if (style) el.setAttribute("style", style); else el.removeAttribute("style"); reposition(); }
+    box2.querySelectorAll("input[type=radio]").forEach(function (r) { r.onchange = preview; });
+  }
+
+  /* ---------- borders on photos, cards and boxes ---------- */
+  var PB_COLOURS = [["pb-gold", "Gold", "#c9973a"], ["pb-wood", "Wood green", "#4f6b55"], ["pb-fire", "Fire red", "#b4432f"], ["pb-water", "Water blue", "#2c4c85"], ["pb-metal", "Metal grey", "#8c9398"], ["pb-ink", "Ink", "#1e1b18"], ["pb-white", "White", "#ffffff"]];
+  var PB_WIDTHS = [["pb-w2", "Thin"], ["pb-w4", "Like the cards"], ["pb-w8", "Thick"]];
+  function border(el) {
+    var loc = locate(el), cls = el.getAttribute("class") || "";
+    var colour = (PB_COLOURS.filter(function (c) { return (" " + cls + " ").indexOf(" " + c[0] + " ") >= 0; })[0] || PB_COLOURS[0])[0];
+    var width = (PB_WIDTHS.filter(function (c) { return (" " + cls + " ").indexOf(" " + c[0] + " ") >= 0; })[0] || PB_WIDTHS[1])[0];
+    var has = /(^|\s)pb(\s|$)/.test(cls) ? "on" : /(^|\s)pb-none(\s|$)/.test(cls) ? "off" : "asis";
+    var what = el.tagName === "IMG" ? "photo" : blockName(el);
+    var box2 = modal("<h2 id='modal-h'>Border for this " + what + "</h2>" +
+      "<div class='radios'><label><input type='radio' name='m-pbo' value='on'" + (has !== "off" && has !== "asis" ? " checked" : "") + "> A border</label>" +
+      "<label><input type='radio' name='m-pbo' value='asis'" + (has === "asis" ? " checked" : "") + "> As the site has it</label>" +
+      "<label><input type='radio' name='m-pbo' value='off'" + (has === "off" ? " checked" : "") + "> No border at all</label></div>" +
+      "<label class='l'>Colour</label><div class='swatches' id='m-pbc'>" + PB_COLOURS.map(function (c) { return "<button type='button' title='" + c[1] + "' aria-label='" + c[1] + "' data-c='" + c[0] + "' style='background:" + c[2] + "' aria-pressed='" + (c[0] === colour) + "'></button>"; }).join("") + "</div>" +
+      "<label class='l'>Width</label><div class='radios'>" + PB_WIDTHS.map(function (w) { return "<label><input type='radio' name='m-pbw' value='" + w[0] + "'" + (w[0] === width ? " checked" : "") + "> " + w[1] + "</label>"; }).join("") + "</div>" +
+      "<div class='row'><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Keep</button></div>",
+      function (b) {
+        restore();
+        var c = classNow(b);
+        if (c === cls) return;
+        push(Object.assign({ kind: "attrs", attrs: { class: c || null }, label: "Border on a " + what + ": " + (el.tagName === "IMG" ? (el.getAttribute("alt") || "photo") : blockPreview(el)) }, loc));
+        savePending(); refresh(true); show("Border kept. Publish when you're ready.", false, 2500);
+      }, restore);
+    if (has === "asis") box2.querySelector("input[name=m-pbo][value=on]").checked = false;
+    function classNow(b) {
+      var o = b.querySelector("input[name=m-pbo]:checked").value, c = b.querySelector("#m-pbc [aria-pressed=true]"), w = b.querySelector("input[name=m-pbw]:checked").value;
+      var rest = cls.split(/\s+/).filter(function (x) { return x && !/^pb(-|$)/.test(x); });
+      if (o === "on") rest = rest.concat(["pb", c ? c.dataset.c : "pb-gold", w]);
+      if (o === "off") rest.push("pb-none");
+      return rest.join(" ");
+    }
+    function preview() { var c = classNow(box2); if (c) el.setAttribute("class", c); else el.removeAttribute("class"); ensureEditorCss(); }
+    function restore() { if (cls) el.setAttribute("class", cls); else el.removeAttribute("class"); }
+    box2.querySelectorAll("#m-pbc button").forEach(function (b) { b.onclick = function () { box2.querySelectorAll("#m-pbc button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); box2.querySelector("input[name=m-pbo][value=on]").checked = true; preview(); }; });
+    box2.querySelectorAll("input[type=radio]").forEach(function (r) { r.onchange = function () { if (r.name === "m-pbw") box2.querySelector("input[name=m-pbo][value=on]").checked = true; preview(); }; });
+  }
+
+  /* ---------- drag a section's top or bottom edge to change its space ---------- */
+  function placeEdges() {
+    var el = block, show2 = el && !editing && !picked && el.isConnected && !$("sel").hidden && !el.classList.contains("mantra-band") && el.tagName !== "LI" && el.tagName !== "P" && !/^H\d$/.test(el.tagName);
+    ["edge-top", "edge-bot"].forEach(function (id) { $(id).hidden = !show2; });
+    if (!show2) return;
+    var r = el.getBoundingClientRect(), f = $("frame").getBoundingClientRect(), s = $("stage").getBoundingClientRect();
+    var left = r.left + f.left - s.left, w = r.width;
+    $("edge-top").style.left = left + "px"; $("edge-top").style.width = w + "px"; $("edge-top").style.top = (r.top + f.top - s.top - 7) + "px";
+    $("edge-bot").style.left = left + "px"; $("edge-bot").style.width = w + "px"; $("edge-bot").style.top = (r.bottom + f.top - s.top - 7) + "px";
+  }
+  function wireEdges() {
+    ["edge-top", "edge-bot"].forEach(function (id) {
+      var h = $(id), side = id === "edge-top" ? "top" : "bottom", drag = null;
+      h.addEventListener("pointerdown", function (ev) {
+        if (!block) return;
+        ev.preventDefault(); h.setPointerCapture(ev.pointerId);
+        var cs = current.doc.defaultView.getComputedStyle(block);
+        drag = { el: block, y: ev.clientY, start: parseFloat(cs["padding" + (side === "top" ? "Top" : "Bottom")]) || 0, loc: locate(block), style: block.getAttribute("style") || "" };
+      });
+      h.addEventListener("pointermove", function (ev) {
+        if (!drag) return;
+        var dy = ev.clientY - drag.y, v = Math.max(0, Math.round((drag.start + (side === "top" ? -dy : dy)) / 4) * 4);
+        drag.v = v; drag.el.style.setProperty("padding-" + side, v + "px", "important");
+        var tip = $("edge-tip"); tip.hidden = false; tip.textContent = "Space " + (side === "top" ? "above" : "below") + ": " + v + " px";
+        tip.style.left = (ev.clientX - $("stage").getBoundingClientRect().left + 14) + "px"; tip.style.top = (ev.clientY - $("stage").getBoundingClientRect().top - 10) + "px";
+        reposition();
+      });
+      h.addEventListener("pointerup", function () {
+        if (!drag) return;
+        var d = drag; drag = null; $("edge-tip").hidden = true;
+        if (d.v === undefined || d.v === Math.round(d.start)) { if (d.style) d.el.setAttribute("style", d.style); else d.el.removeAttribute("style"); reposition(); return; }
+        var src = sourceOf(d.loc), tag = src ? src.slice(0, src.indexOf(">") + 1) : "", base = (SE.attr(tag, "style") || "");
+        var rest = base.split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x && !new RegExp("^padding-" + side + "\\s*:", "i").test(x); });
+        rest.push("padding-" + side + ":" + d.v + "px !important");
+        var last = pending[pending.length - 1];
+        if (last && last.kind === "attrs" && last.spacing && last.tag === d.loc.tag && last.text === d.loc.text && last.n === d.loc.n && last.page === d.loc.page) pending.pop();
+        push(Object.assign({ kind: "attrs", attrs: { style: rest.join(";") }, spacing: true, label: "Spacing changed: " + blockPreview(d.el) }, d.loc));
+        savePending(); recompute(); show("Space " + (side === "top" ? "above" : "below") + " set to " + d.v + " px. Publish when you're ready.", false, 2500);
+      });
+    });
+  }
+  wireEdges();
+
+  /* ---------- size and spacing ---------- */
+  var SP = [["max-width", "Width", 200, 1600, "Full"], ["min-height", "Height at least", 0, 1200, "Auto"], ["padding-top", "Space inside, top", 0, 240], ["padding-bottom", "Space inside, bottom", 0, 240],
+    ["padding-left", "Space inside, left", 0, 160], ["padding-right", "Space inside, right", 0, 160], ["margin-top", "Space above it", 0, 240], ["margin-bottom", "Space below it", 0, 240]];
+  function styleList(st) { return (st || "").split(";").map(function (x) { return x.trim(); }).filter(Boolean); }
+  function spacing(el) {
+    var loc = locate(el), src = sourceOf(loc), tag = src ? src.slice(0, src.indexOf(">") + 1) : "", base = SE.attr(tag, "style") || "";
+    var keep = el.getAttribute("style"), cs = current.doc.defaultView.getComputedStyle(el), val = {};
+    var ours = {}; styleList(base).forEach(function (d) { var k = d.split(":")[0].trim().toLowerCase(); if (SP.some(function (x) { return x[0] === k; })) ours[k] = parseFloat(d.split(":")[1]); });
+    SP.forEach(function (x) { val[x[0]] = ours[x[0]] !== undefined ? ours[x[0]] : null; });
+    var box2 = modal("<h2 id='modal-h'>Size and spacing</h2><p>Drag a slider to change it. Untouched ones stay as the site has them.</p>" +
+      SP.map(function (x, i) {
+        var now = x[0] === "max-width" ? (val[x[0]] !== null ? val[x[0]] : Math.round(el.getBoundingClientRect().width)) : x[0] === "min-height" ? (val[x[0]] !== null ? val[x[0]] : 0) : (val[x[0]] !== null ? val[x[0]] : Math.round(parseFloat(cs[x[0].replace(/-(\w)/, function (a, c) { return c.toUpperCase(); })]) || 0));
+        return "<div class='sp-row'><label for='m-sp" + i + "'>" + x[1] + "</label><input type='range' id='m-sp" + i + "' data-k='" + x[0] + "' min='" + x[2] + "' max='" + x[3] + "' step='4' value='" + Math.min(x[3], Math.max(x[2], now)) + "'><output id='m-spo" + i + "'>" + (val[x[0]] !== null ? val[x[0]] + " px" : x[4] || Math.round(now) + " px") + "</output></div>";
+      }).join("") +
+      "<div class='row'><button type='button' id='m-sp-reset'>As the site has it</button><button type='button' data-no>Cancel</button><button type='button' class='primary' data-yes>Keep</button></div>",
+      function () {
+        restore();
+        var st = styleNow();
+        if (st === base) return;
+        push(Object.assign({ kind: "attrs", attrs: { style: st || null }, label: "Size and spacing: " + blockPreview(el) }, loc));
+        savePending(); refresh(true); show("Kept. Publish when you're ready.", false, 2500);
+      }, restore, "wide");
+    function styleNow() {
+      var rest = styleList(base).filter(function (d) { var k = d.split(":")[0].trim().toLowerCase(); return !SP.some(function (x) { return x[0] === k; }) && k !== "margin-left" && k !== "margin-right"; });
+      SP.forEach(function (x) { if (val[x[0]] !== null) rest.push(x[0] + ":" + val[x[0]] + "px !important"); });
+      if (val["max-width"] !== null) rest.push("margin-left:auto !important", "margin-right:auto !important");
+      return rest.join(";");
+    }
+    function preview() { var st = styleNow(); var withBlobs = (keep || "").match(/background[^;]*blob:[^;]*/); if (st) el.setAttribute("style", st + (withBlobs ? ";" + withBlobs[0] : "")); else if (withBlobs) el.setAttribute("style", withBlobs[0]); else el.removeAttribute("style"); reposition(); }
+    function restore() { if (keep) el.setAttribute("style", keep); else el.removeAttribute("style"); reposition(); }
+    box2.querySelectorAll("input[type=range]").forEach(function (r, i) {
+      r.oninput = function () { val[r.dataset.k] = +r.value; box2.querySelector("#m-spo" + i).textContent = r.value + " px"; preview(); };
+    });
+    box2.querySelector("#m-sp-reset").onclick = function () { SP.forEach(function (x, i) { val[x[0]] = null; box2.querySelector("#m-spo" + i).textContent = x[4] || "As is"; }); preview(); };
+  }
+
+  /* ---------- drag a section, card or box to a new spot ---------- */
+  function hideExtras() { ["grip", "edge-top", "edge-bot", "drop-line"].forEach(function (id) { var e = $(id); if (e) e.hidden = true; }); }
+  function placeGrip() {
+    var g = $("grip"), el = block;
+    var ok = el && !editing && !picked && el.isConnected && !$("sel").hidden && (prevEl(el) !== null || nextEl(el) !== null);
+    if (!ok) { g.hidden = true; return; }
+    var r = el.getBoundingClientRect(), f = $("frame").getBoundingClientRect(), s = $("stage").getBoundingClientRect();
+    g.hidden = false;
+    g.style.left = Math.max(4, r.left + f.left - s.left + 6) + "px";
+    g.style.top = Math.max(4, r.top + f.top - s.top + 6) + "px";
+  }
+  function dropSpot(el, x, y) {   // the brother or sister element nearest the pointer, and which side of it
+    var sibs = [].filter.call(el.parentElement.children, function (c) { return c !== el && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(c.tagName) && c.getBoundingClientRect().height > 0; });
+    var best = null, bd = Infinity;
+    sibs.forEach(function (c) {
+      var r = c.getBoundingClientRect(), cx = Math.max(r.left, Math.min(x, r.right)), cy = Math.max(r.top, Math.min(y, r.bottom)), d = Math.hypot(x - cx, y - cy);
+      if (d < bd) { bd = d; best = c; }
+    });
+    if (!best) return null;
+    var r = best.getBoundingClientRect(), sameRow = y >= r.top && y <= r.bottom && r.width < el.parentElement.getBoundingClientRect().width * 0.9;
+    var before = sameRow ? x < r.left + r.width / 2 : y < r.top + r.height / 2;
+    return { sib: best, before: before, row: sameRow, r: r };
+  }
+  (function wireGrip() {
+    var g = $("grip"), line = $("drop-line"), drag = null;
+    g.addEventListener("pointerdown", function (ev) { if (!block) return; ev.preventDefault(); g.setPointerCapture(ev.pointerId); drag = { el: block }; });
+    g.addEventListener("pointermove", function (ev) {
+      if (!drag) return;
+      var f = $("frame").getBoundingClientRect(), s = $("stage").getBoundingClientRect(), x = ev.clientX - f.left, y = ev.clientY - f.top;
+      var vh = current.doc.defaultView.innerHeight;
+      if (y < 40) current.doc.defaultView.scrollBy(0, -18); else if (y > vh - 40) current.doc.defaultView.scrollBy(0, 18);
+      var spot = dropSpot(drag.el, x, y); drag.spot = spot;
+      g.style.left = (ev.clientX - s.left - 20) + "px"; g.style.top = (ev.clientY - s.top - 12) + "px";
+      if (!spot) { line.hidden = true; return; }
+      var r = spot.r; line.hidden = false;
+      if (spot.row) { line.style.width = "4px"; line.style.height = r.height + "px"; line.style.top = (r.top + f.top - s.top) + "px"; line.style.left = ((spot.before ? r.left - 6 : r.right + 2) + f.left - s.left) + "px"; }
+      else { line.style.height = "4px"; line.style.width = r.width + "px"; line.style.left = (r.left + f.left - s.left) + "px"; line.style.top = ((spot.before ? r.top - 6 : r.bottom + 2) + f.top - s.top) + "px"; }
+    });
+    g.addEventListener("pointerup", function () {
+      if (!drag) return;
+      var d = drag; drag = null; line.hidden = true;
+      var spot = d.spot;
+      if (!spot || (spot.before ? prevEl(spot.sib) === d.el : nextEl(spot.sib) === d.el)) { reposition(); return; }
+      moveTo(d.el, spot.sib, spot.before ? "before" : "after", "Moved: " + blockPreview(d.el));
+    });
+  })();
+  function moveTo(el, sib, where, label) {
+    var loc = locate(el), html = sourceOf(loc);
+    if (!html) { show("This one can't be moved here.", true); return; }
+    var group = uid();
+    push(Object.assign({ kind: "remove", group: group, label: label }, loc));
+    el.remove();
+    var sloc = locate(sib);
+    push(Object.assign({ kind: "insert", html: html, where: where, group: group, label: label }, sloc));
+    savePending();
+    refresh(true, function () { var s2 = domFind(sloc), moved = s2 && (where === "before" ? prevEl(s2) : nextEl(s2)); if (moved) pickBlock(moved); });
+    show("Moved. Publish when you're ready.", false, 2000);
+  }
+
   function ensureEditorCss() {   // the live site has these rules; the preview may load an older style sheet before publishing
     if (!current.doc || current.doc.getElementById("flh-ed-css")) return;
     var s = current.doc.createElement("style"); s.id = "flh-ed-css";
-    s.textContent = ".flh-bg{background-size:cover;background-position:center;background-repeat:no-repeat}.flh-bg-dark,.flh-bg-dark h1,.flh-bg-dark h2,.flh-bg-dark h3,.flh-bg-dark h4,.flh-bg-dark p,.flh-bg-dark li,.flh-bg-dark blockquote,.flh-bg-dark figcaption,.flh-bg-dark summary,.flh-bg-dark cite{color:#f4ecdf}.flh-bg-dark a:not(.btn){color:#e7cf9c}.flh-bg-light,.flh-bg-light h1,.flh-bg-light h2,.flh-bg-light h3,.flh-bg-light h4,.flh-bg-light p,.flh-bg-light li,.flh-bg-light blockquote,.flh-bg-light figcaption,.flh-bg-light summary,.flh-bg-light cite{color:#1e1b18}.flh-bg-light a:not(.btn){color:#8b3a3a}.video-embed{position:relative;aspect-ratio:16/9;margin:1.5rem 0 0;border-radius:12px;overflow:hidden;background:#1e1b18}.video-embed iframe,.video-embed video{position:absolute;inset:0;width:100%;height:100%;border:0}.video-file{display:block;width:100%;height:auto;margin:1.5rem 0 0;border-radius:12px;background:#1e1b18}.btn-row{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem}";
+    s.textContent = ".flh-bg{background-size:cover;background-position:center;background-repeat:no-repeat}.flh-bg-dark,.flh-bg-dark h1,.flh-bg-dark h2,.flh-bg-dark h3,.flh-bg-dark h4,.flh-bg-dark p,.flh-bg-dark li,.flh-bg-dark blockquote,.flh-bg-dark figcaption,.flh-bg-dark summary,.flh-bg-dark cite{color:#f4ecdf}.flh-bg-dark a:not(.btn){color:#e7cf9c}.flh-bg-light,.flh-bg-light h1,.flh-bg-light h2,.flh-bg-light h3,.flh-bg-light h4,.flh-bg-light p,.flh-bg-light li,.flh-bg-light blockquote,.flh-bg-light figcaption,.flh-bg-light summary,.flh-bg-light cite{color:#1e1b18}.flh-bg-light a:not(.btn){color:#8b3a3a}.video-embed{position:relative;aspect-ratio:16/9;margin:1.5rem 0 0;border-radius:12px;overflow:hidden;background:#1e1b18}.video-embed iframe,.video-embed video{position:absolute;inset:0;width:100%;height:100%;border:0}.video-file{display:block;width:100%;height:auto;margin:1.5rem 0 0;border-radius:12px;background:#1e1b18}.btn-row{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem}" +
+      ".mantra-band{display:block;height:var(--band-h,28px);background:var(--band-img) left center/auto var(--band-h,28px) repeat-x}.mantra-band.band-s{--band-h:22px}.mantra-band.band-m{--band-h:28px}.mantra-band.band-l{--band-h:40px}.mantra-band.band-xl{--band-h:56px}" +
+      ".mantra-band.band-mb{--band-img:url(" + ORIGIN + "/assets/photos/look/heri-medicine-buddha.png)}.mantra-band.band-tara{--band-img:url(" + ORIGIN + "/assets/photos/look/heri-tara.png)}" +
+      ".pb{box-shadow:0 0 0 var(--pb-w,4px) var(--pb-c,#c9973a)!important}.pb.pb-w2{--pb-w:2px}.pb.pb-w4{--pb-w:4px}.pb.pb-w8{--pb-w:8px}.pb.pb-gold{--pb-c:#c9973a}.pb.pb-wood{--pb-c:#4f6b55}.pb.pb-fire{--pb-c:#b4432f}.pb.pb-water{--pb-c:#2c4c85}.pb.pb-metal{--pb-c:#8c9398}.pb.pb-ink{--pb-c:#1e1b18}.pb.pb-white{--pb-c:#fff}.pb-none{box-shadow:none!important}";
     current.doc.head.appendChild(s);
   }
 
   /* ---------- text editing ---------- */
   function startEditing(el, x, y) {
     pick(null);
-    editing = { el: el, before: el.innerHTML, loc: locate(el), root: insertRootOf(el) };
+    editing = { el: el, before: el.innerHTML, beforeClean: clean(el), loc: locate(el), root: insertRootOf(el) };
     el.contentEditable = "true"; el.spellcheck = true;
     el.focus();
     var doc = current.doc;
@@ -1104,7 +1357,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     var ed = editing; editing = null;
     var el = ed.el; el.removeAttribute("contenteditable"); el.removeAttribute("spellcheck");
     current.doc.getSelection().removeAllRanges();
-    $("tools").hidden = true; $("sel").hidden = true;
+    $("tools").hidden = true; $("sel").hidden = true; hideExtras();
     var after = clean(el);
     if (ed.root) {   // words inside something added in this browser: change the addition itself
       var ins = ed.root.__insert;
@@ -1114,7 +1367,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
       ins.html = outerClean(ed.root); ins.at = now(); delete ins.fresh;
       savePending(); recompute(); return;
     }
-    if (after === ed.before) return;
+    if (after === ed.before || after === ed.beforeClean) return;   // only clicked, or only spacing differs: nothing changed
     if (!SE.norm(el.textContent)) { el.innerHTML = ed.before; removeEl(el); return; }
     el.innerHTML = after;
     var prior = el.__edit && pending.indexOf(el.__edit) >= 0 ? el.__edit : null;
@@ -1131,7 +1384,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
     if (!editing) return;
     var ed = editing; editing = null;
     ed.el.innerHTML = ed.before; ed.el.removeAttribute("contenteditable");
-    $("tools").hidden = true; $("sel").hidden = true;
+    $("tools").hidden = true; $("sel").hidden = true; hideExtras();
   }
   function addItem(li) {
     var root = editing && editing.root;
@@ -1147,7 +1400,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   }
 
   function onKey(ev) {
-    if (!editing) { if (ev.key === "Escape") { pick(null); pickBlock(null); $("sel").hidden = true; $("tools").hidden = true; } return; }
+    if (!editing) { if (ev.key === "Escape") { pick(null); pickBlock(null); $("sel").hidden = true; hideExtras(); $("tools").hidden = true; } return; }
     if (ev.key === "Escape") { ev.preventDefault(); finishEditing(); return; }
     if (ev.key === "Enter") {
       ev.preventDefault();
@@ -1209,7 +1462,7 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
         var root = insertRootOf(el);
         if (root === el) { pending.splice(pending.indexOf(el.__insert), 1); savePending(); refresh(true); return; }
         push(Object.assign({ kind: "remove", preview: what === "This photo" ? "a photo" : what === "This video" ? "a video" : short(SE.norm(el.textContent), 120) }, loc));
-        savePending(); pick(null); el.remove(); recompute(); $("sel").hidden = true; $("tools").hidden = true; block = null;
+        savePending(); pick(null); el.remove(); recompute(); $("sel").hidden = true; hideExtras(); $("tools").hidden = true; block = null;
         show("Removed. Publish when you're ready.", false, 2200);
       });
   }
@@ -2006,9 +2259,12 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
 
   $("signin-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var k = $("key").value.trim(); if (!k) return;
+    var k = $("key").value.trim(); if (!k) { if (store.getItem(KEY_STORE)) $("signin-retry").click(); return; }
     $("signin-msg").className = ""; $("signin-msg").textContent = "Checking…";
-    checkKey(k).then(function () { store.setItem(KEY_STORE, k); $("key").value = ""; startApp(); }, function (err) { token = ""; signedOut(err.message); });
+    checkKey(k).then(function () { store.setItem(KEY_STORE, k); $("key").value = ""; startApp(); }, function (err) {
+      if (err.cantSave) { store.setItem(KEY_STORE, k); $("key").value = ""; signedOut(err.message); $("signin-retry").hidden = false; return; }
+      token = store.getItem(KEY_STORE) || ""; signedOut(err.message);
+    });
   });
   $("page").addEventListener("change", function () { loadPage(this.value); });
   $("btn-view").addEventListener("click", function () { var on = $("stage").classList.toggle("phone"); this.textContent = on ? "Computer view" : "Phone view"; setTimeout(reposition, 250); });
@@ -2043,12 +2299,15 @@ h3.sub { font: 500 1.05rem Georgia, serif; margin: 1.2rem 0 .5rem; } h3.sub:firs
   window.addEventListener("hashchange", function () { var p = decodeURIComponent(location.hash.slice(1)); if (current && p && p !== current.path && SITE.pages.some(function (x) { return x.path === p; })) { $("page").value = p; loadPage(p); } });
   window.addEventListener("beforeunload", function () { finishEditing(); });
 
-  if (token) {
+  function boot() {
     checkKey(token).then(startApp, function (err) {
       if (/didn't accept/.test(err.message)) { store.removeItem(KEY_STORE); token = ""; signedOut(err.message); }
+      else if (err.cantSave) { signedOut(err.message + (pending.length ? " Your " + plural(pending.length, "unpublished change") + " are safe in this browser." : "")); $("signin-retry").hidden = false; }
       else { $("signin").hidden = true; $("app").hidden = false; $("loading").textContent = err.message; setTimeout(function () { location.reload(); }, 15000); }
     });
-  } else signedOut("");
+  }
+  $("signin-retry").addEventListener("click", function () { token = store.getItem(KEY_STORE) || ""; if (!token) return; $("signin-msg").className = ""; $("signin-msg").textContent = "Checking…"; boot(); });
+  if (token) boot(); else signedOut("");
 })();
 </script>
 </body>

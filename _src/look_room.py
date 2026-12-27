@@ -52,6 +52,11 @@ def apply(OUT, instant_redirect):
                   'srcset="/assets/photos/look/meet-tea-640.webp 640w, /assets/photos/look/meet-tea-1100.webp 1100w"', home)
     home = home.replace('width="702" height="1053" loading="lazy"></figure></div>',
                         'width="1409" height="1761" loading="lazy"></figure></div>', 1)
+    # Mantra bands as their own strips (the page editor can move and resize them): Medicine Buddha under the
+    # Trusted banner, Tara over Meet Roozbeh on its section colour
+    band = '<div class="mantra-band {}" aria-hidden="true"{}><span class="sr-only">Mantra band</span></div>'
+    home = home.replace('<section class="sand" aria-labelledby="ways-h">', band.format("band-mb band-l", "") + '<section class="sand" aria-labelledby="ways-h">', 1)
+    home = home.replace('<section class="deep-l" aria-labelledby="meet-h">', band.format("band-tara band-m", ' style="background-color:var(--earth)"') + '<section class="deep-l" aria-labelledby="meet-h">', 1)
     OUT["index.html"] = home
 
     # Hair growth page, built on the microneedling page's frame

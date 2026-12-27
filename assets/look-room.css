@@ -554,9 +554,6 @@ main section.visit { padding-block: clamp(2.5rem, 4.5vw, 3.5rem) !important; }
 .visit .visit-map iframe { height: 15rem !important; min-height: 0 !important; }
 .visit .split { align-items: start; }
 
-/* Tara mantra band across the top of the Meet Roozbeh section (his ask) */
-main section.deep-l[aria-labelledby="meet-h"] { position: relative; padding-top: calc(clamp(3rem, 6vw, 5rem) + 28px) !important; }
-main section.deep-l[aria-labelledby="meet-h"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; background: url("photos/look/heri-tara.png") left center / auto 28px repeat-x; }
 
 /* Clinic: map only, beside the details (his ask) */
 .visit .visit-map iframe { height: 20rem !important; }
@@ -592,8 +589,6 @@ main section.sand[aria-labelledby="ways-h"] { background-color: var(--paper) !im
 
 /* Services wider so the pictures are bigger; Medicine Buddha mantra band across the top */
 main section.sand[aria-labelledby="ways-h"] .wrap { width: min(80rem, 100% - 2 * var(--gutter)) !important; }
-main section.sand[aria-labelledby="ways-h"] { position: relative; padding-top: calc(clamp(3rem, 6vw, 4.5rem) + 28px) !important; }
-main section.sand[aria-labelledby="ways-h"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; background: url("photos/look/heri-medicine-buddha.png") left center / auto 28px repeat-x; }
 .ways .path::before { aspect-ratio: 4 / 3 !important; }
 
 /* Newsletter pink */
@@ -607,9 +602,6 @@ main section.visit a:not(.btn) { color: #f3d9cf !important; }
 
 /* Mantra placement, one of each: Tara across the header (protects the whole site),
    Medicine Buddha over the healer in the Meet Roozbeh section; services band removed */
-main section.sand[aria-labelledby="ways-h"]::before { content: none !important; }
-main section.sand[aria-labelledby="ways-h"] { padding-top: clamp(3rem, 6vw, 4.5rem) !important; }
-main section.deep-l[aria-labelledby="meet-h"]::before { background-image: url("photos/look/heri-medicine-buddha.png") !important; }
 
 /* His colour picks: tea card dark blue, hair card black, newsletter oxblood */
 .ways .path:nth-child(2) { --el: var(--water-deep) !important; }
@@ -636,12 +628,9 @@ main section.signup-band, .signup-band { background-color: var(--oxblood) !impor
 }
 @media (hover: hover) { .ways .path:nth-child(1):hover { box-shadow: 0 0 0 4px var(--earth), 0 14px 30px rgba(30,27,24,.18); } }
 
-/* Meet Roozbeh: back to the Tara mantra over his section (his first ask) */
-main section.deep-l[aria-labelledby="meet-h"]::before { background-image: url("photos/look/heri-tara.png") !important; }
 
-/* Medicine Buddha band full width right under the Trusted banner (his ask); healing card keeps only its gold edge */
-main section.sand[aria-labelledby="ways-h"] { position: relative; padding-top: calc(clamp(2.5rem, 4.5vw, 3.75rem) + 40px) !important; }
-main section.sand[aria-labelledby="ways-h"]::before { content: "" !important; display: block !important; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: url("photos/look/heri-medicine-buddha.png") left center / auto 40px repeat-x; }
+/* Healing card keeps only its gold edge */
+main section.sand[aria-labelledby="ways-h"] { padding-top: clamp(2.5rem, 4.5vw, 3.75rem) !important; }
 .ways .path:nth-child(1) { background: var(--el) !important; padding-top: .9rem !important; }
 
 /* Facial and Hair: Ming lady (Chen Hongshou circle, after ancient masters; Cleveland Museum of Art, CC0) on a white card for metal (his ask) */
@@ -682,3 +671,18 @@ main section.sand[aria-labelledby="ways-h"] .wrap { width: min(88rem, 100% - 2 *
 /* No Tara band under the header (his ask, Dec 26): a thin line keeps the header apart from the page */
 .site-header, .site-header:is(*) { margin-bottom: 0 !important; box-shadow: 0 1px 0 #d6cbb2 !important; }
 .site-header::after { content: none !important; display: none !important; }
+/* Mantra bands as their own strips between sections, so the page editor can move, resize and swap them (Dec 27).
+   Medicine Buddha sits right under the Trusted banner and Tara over Meet Roozbeh, as he placed them. */
+.mantra-band { display: block; height: var(--band-h, 28px); background: var(--band-img) left center / auto var(--band-h, 28px) repeat-x; }
+.mantra-band.band-s { --band-h: 22px; } .mantra-band.band-m { --band-h: 28px; } .mantra-band.band-l { --band-h: 40px; } .mantra-band.band-xl { --band-h: 56px; }
+.mantra-band.band-mb { --band-img: url("photos/look/heri-medicine-buddha.png"); }
+.mantra-band.band-tara { --band-img: url("photos/look/heri-tara.png"); }
+.mantra-band .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+main section.deep-l[aria-labelledby="meet-h"] { padding-top: clamp(3rem, 6vw, 5rem) !important; }
+
+/* Borders the page editor puts on photos, cards and boxes: pb, a width and a colour (gold is the cards' edge) */
+.pb { box-shadow: 0 0 0 var(--pb-w, 4px) var(--pb-c, var(--earth)) !important; }
+.pb.pb-w2 { --pb-w: 2px; } .pb.pb-w4 { --pb-w: 4px; } .pb.pb-w8 { --pb-w: 8px; }
+.pb.pb-gold { --pb-c: var(--earth); } .pb.pb-wood { --pb-c: var(--wood); } .pb.pb-fire { --pb-c: var(--fire); } .pb.pb-water { --pb-c: var(--water); }
+.pb.pb-metal { --pb-c: var(--metal); } .pb.pb-ink { --pb-c: #1e1b18; } .pb.pb-white { --pb-c: #fff; }
+.pb-none { box-shadow: none !important; }
