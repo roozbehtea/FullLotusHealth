@@ -589,3 +589,18 @@ main section.sand[aria-labelledby="ways-h"] { background-color: var(--paper) !im
 @media (hover: hover) { .ways .path:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(30,27,24,.18); } }
 @media (prefers-reduced-motion: reduce) { .ways .path { transition: none; } }
 .ways .path:focus-within { outline: 3px solid var(--earth); outline-offset: 3px; }
+
+/* Services wider so the pictures are bigger; Medicine Buddha mantra band across the top */
+main section.sand[aria-labelledby="ways-h"] .wrap { width: min(80rem, 100% - 2 * var(--gutter)) !important; }
+main section.sand[aria-labelledby="ways-h"] { position: relative; padding-top: calc(clamp(3rem, 6vw, 4.5rem) + 28px) !important; }
+main section.sand[aria-labelledby="ways-h"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; background: url("photos/look/heri-medicine-buddha.png") left center / auto 28px repeat-x; }
+.ways .path::before { aspect-ratio: 4 / 3 !important; }
+
+/* Newsletter pink */
+main section.signup-band, .signup-band { background-color: var(--pink) !important; background-image: none !important; }
+
+/* The clinic on Cracked Pepper */
+main section.visit { background-color: var(--pepper) !important; color: #fff; }
+main section.visit h2, main section.visit p, main section.visit li { color: #fff !important; }
+main section.visit .eyebrow { color: #e8c27a !important; }
+main section.visit a:not(.btn) { color: #f3d9cf !important; }
