@@ -542,3 +542,7 @@ main section.deep-l[aria-labelledby="meet-h"] .eyebrow { color: #5a3a12 !importa
 main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo { max-width: 28rem; }
 main section.deep-l[aria-labelledby="meet-h"] .meet-photo .photo img { aspect-ratio: 4 / 5; border-radius: 16px; object-fit: cover; object-position: 60% 40%; }
 main section.deep-l[aria-labelledby="meet-h"] .split { align-items: center; }
+
+/* Front door photo smaller (his ask) */
+.visit-door { max-width: 18rem; }
+.visit-door img { aspect-ratio: 1 / 1; object-position: 35% 55%; border-radius: 12px; }
