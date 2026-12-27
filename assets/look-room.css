@@ -532,3 +532,8 @@ main section.wash-g[aria-labelledby="reviews-h"] h2 { color: #fff; }
 main section.wash-g[aria-labelledby="reviews-h"] .eyebrow { color: #e8c27a; }
 main section.wash-g[aria-labelledby="reviews-h"] .rv-card { border-color: transparent; }
 main section.wash-g[aria-labelledby="reviews-h"] .rv-nav button { background: #f8f3e7; color: var(--wall); }
+
+/* Meet Roozbeh on gold (his ask) */
+main section.deep-l[aria-labelledby="meet-h"] { background-color: var(--earth) !important; background-image: none !important; color: #1e1b18; }
+main section.deep-l[aria-labelledby="meet-h"] h2, main section.deep-l[aria-labelledby="meet-h"] p { color: #1e1b18 !important; }
+main section.deep-l[aria-labelledby="meet-h"] .eyebrow { color: #5a3a12 !important; }
