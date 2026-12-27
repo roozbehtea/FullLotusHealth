@@ -511,3 +511,7 @@ main section.visit .eyebrow { color: var(--oxblood); }
 .ways .path::before { filter: sepia(.18) saturate(.92) contrast(1.04) brightness(.97); }
 .hh-photo img, .meet-photo img, .visit figure img, .hero-band.has-room::after { filter: sepia(.1) saturate(.95) contrast(1.03); }
 .ways .path::before { box-shadow: inset 0 0 0 1px rgba(30, 27, 24, .06); }
+
+/* Card illustration: ink and wash herb still life (Midjourney, his prompt) */
+.ways .path:nth-child(1) { --el-img: url("photos/look/way-herbs-ink.webp"); }
+.ways .path:nth-child(1)::before { filter: none; background-color: #ebe3d0; }
