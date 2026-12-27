@@ -567,3 +567,8 @@ main section.cta, section.cta { background-color: var(--oxblood) !important; bac
 section.cta h2, section.cta p { color: #fff !important; }
 section.cta .btn { background: #fff !important; border-color: #fff !important; color: var(--oxblood) !important; }
 section.cta .btn.ghost { background: transparent !important; color: #fff !important; border-color: #fff !important; }
+
+/* Book buttons in oxblood everywhere (his ask); closing section moves to the green wall so they still stand out */
+a.btn[href*="book-online"], a.btn[href*="/book"] { background: var(--oxblood) !important; border-color: var(--oxblood) !important; color: #fff !important; }
+a.btn[href*="book-online"]:hover, a.btn[href*="/book"]:hover { background: var(--oxblood-deep) !important; border-color: var(--oxblood-deep) !important; }
+main section.cta, section.cta { background-color: var(--wall) !important; }
