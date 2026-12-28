@@ -3322,6 +3322,9 @@ validate_structured_data()
 import look_room
 look_room.apply(OUT, instant_redirect)
 
+import home_room
+home_room.apply(OUT)
+
 # Hand edits made in the private page editor (edit.fulllotushealth.com, source in _src/edit/), then the
 # list of pages it offers. /edit forwards there.
 import site_edits

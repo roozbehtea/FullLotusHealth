@@ -1,0 +1,61 @@
+/* The home page as a tea room. Everything is under .hr so other pages are untouched. */
+.hr { --ox: #8b3a3a; --gold-line: #c9973a; --hr-ink: #26231f; --leaf: #25392e; --cream: #f4eedf; font: 1.1875rem/1.65 "Alegreya", Georgia, serif; color: var(--hr-ink); }
+.hr-w { width: min(75rem, 100% - 2.5rem); margin-inline: auto; }
+.hr img { display: block; width: 100%; height: auto; }
+.hr figure { margin: 0; }
+.hr figcaption { font-style: italic; font-size: 0.92rem; padding-top: 0.8rem; max-width: 30em; }
+.hr h1, .hr h2 { font-family: "Shippori Mincho", serif; font-weight: 500; line-height: 1.14; text-wrap: balance; color: inherit; }
+.hr h1 { font-size: clamp(2.7rem, 5.6vw, 5.2rem); letter-spacing: -0.02em; margin: 0; }
+.hr h2 { font-size: clamp(2rem, 3.4vw, 3.1rem); margin: 0 0 0.6em; }
+.hr h2::after { content: ""; display: block; width: 3.5rem; height: 3px; background: var(--gold-line); margin-top: 0.45em; }
+.hr p { color: inherit; margin: 0 0 0.9em; max-width: 34em; }
+.hr a:not(.btn) { color: inherit; text-underline-offset: 0.22em; }
+.hr .btn { background: var(--ox); border-color: var(--ox); color: #fff; }
+.hr .btn:hover { background: #732f2f; border-color: #732f2f; color: #fff; }
+.hr-act { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; margin-top: 1.8rem !important; }
+.hr-hero { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: center; padding-block: 2.5rem 5rem; }
+.hr-hero h1 + p { margin-top: 1.5rem; }
+.hr .hr-where, .hr .hr-since { font-size: 1rem; }
+.hr .pb-rating { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0.6rem; margin: 1.4rem 0 0.2rem; }
+.hr .pb-rating a { display: inline-flex; align-items: center; min-height: 44px; }
+.hr .pb-rating .stars { color: var(--gold-line); }
+.hr-piece { display: grid; grid-template-columns: 6fr 5fr; gap: 5rem; align-items: center; padding-block: 6rem; }
+.hr-flip { grid-template-columns: 4fr 6fr; }
+.hr-flip > figure { order: 2; }
+.hr-door { grid-template-columns: 4fr 6fr; }
+.hr-hung img { border: 12px solid var(--cream); outline: 2px solid var(--gold-line); box-shadow: 0 24px 40px -22px rgba(40, 30, 10, 0.5); }
+.hr .hr-go { font-weight: 700; color: var(--ox); }
+.hr-tea { background: var(--leaf); color: var(--cream); }
+.hr-tea img { border: 2px solid var(--gold-line); }
+.hr-meet { background: #e4dac2; border-block: 3px solid var(--gold-line); }
+.hr .creds { font-size: 0.95rem; }
+
+/* notes on the tea table */
+.hr-notes { background: var(--ox); color: #f8f1e0; padding-block: 4.5rem 3rem; }
+.hr-notes h2 { margin-bottom: 1.2em; }
+.hr-board { background: url("photos/look/note-wood.webp") center / cover no-repeat; border-block: 3px solid var(--gold-line); margin-bottom: 1.5rem; }
+.hr ul.hr-track { display: flex; align-items: center; gap: 2.2rem; list-style: none; margin: 0; padding: 3rem 0.5rem 3.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hr-track li { flex: 0 0 min(23rem, 74vw); min-height: 25rem; margin: 0; padding: 2.8rem 2.3rem; display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; rotate: -1.4deg; color: #1d1b19; background: center / 100% 100% no-repeat; filter: drop-shadow(0 2px 2px rgba(30, 12, 0, 0.4)) drop-shadow(0 14px 14px rgba(30, 12, 0, 0.42)); }
+.hr-track li:nth-child(even) { rotate: 1.1deg; }
+.hr-track li:nth-child(4n+1) { background-image: url("photos/look/note-1.webp"); }
+.hr-track li:nth-child(4n+2) { background-image: url("photos/look/note-2.webp"); }
+.hr-track li:nth-child(4n+3) { background-image: url("photos/look/note-3.webp"); }
+.hr-track li:nth-child(4n+4) { background-image: url("photos/look/note-4.webp"); }
+.hr-track blockquote { margin: 0; padding: 0; border: 0; }
+.hr-track p, .hr-track cite { font: 400 1.5rem/1.62 "La Belle Aurore", cursive; font-style: normal; }
+.hr-track cite { display: block; text-align: right; margin-top: 1.4rem; }
+.hr-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+.hr-nav button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--cream); background: rgba(20, 10, 4, 0.3); color: var(--cream); font-size: 1.2rem; cursor: pointer; }
+.hr-nav button:disabled { opacity: 0.35; cursor: default; }
+.hr-nav a { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; }
+.hr :focus-visible { outline: 2px solid var(--gold-line); outline-offset: 3px; }
+
+@media (max-width: 54rem) {
+  .hr { font-size: 1.125rem; }
+  .hr-hero, .hr-piece, .hr-flip, .hr-door { grid-template-columns: 1fr; gap: 2.2rem; }
+  .hr-flip > figure { order: 0; }
+  .hr-hero > figure { order: -1; }
+  .hr-hero { padding-block: 1.5rem 3.5rem; }
+  .hr-piece { padding-block: 3.5rem; }
+  .hr-board { background-image: url("photos/look/note-wood-tall.webp"); }
+}
